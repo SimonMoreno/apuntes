@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2A4D">
+<title>Calendario de vacunación 2026: práctica para el oral</title>
+<style>:root{--bg:#F4F6FA;--card:#fff;--ink:#1F2A4D;--ink2:#46527A;--mute:#6E7896;--rule:#DCE2EE;--field:#EEF1F7;
+--amb:#E8B13C;--amb-soft:#FCF1D8;--amb-ink:#5A3D00;--ok:#1C7A4C;--ok-soft:#E1F3E9;--bad:#B5302A;--bad-soft:#FBE5E3;--warn:#9A6400;--warn-soft:#FDF0D3;
+--r:16px;--sh:0 1px 0 rgba(31,42,77,.06),0 8px 22px -14px rgba(31,42,77,.35);--safe:env(safe-area-inset-bottom,0px);
+--font:"SF Pro Rounded",ui-rounded,"Nunito","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1426;--card:#18203A;--ink:#E8ECF7;--ink2:#B7C0DA;--mute:#8E98B6;--rule:#2B3556;--field:#1F2846;
+--amb:#F2C25C;--amb-soft:#3A2E12;--amb-ink:#F2C25C;--ok:#5ACB92;--ok-soft:#173426;--bad:#F28A80;--bad-soft:#3B1E1D;--warn:#F2C25C;--warn-soft:#3A2E12;--sh:0 8px 22px -14px rgba(0,0,0,.8);color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px;border-radius:8px}
+main:focus{outline:none}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top-in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:56px}
+.top a.home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.logo svg{width:20px;height:20px}
+.top b{font-weight:780;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{display:block;font-size:12.5px;color:var(--mute);font-weight:600;line-height:1}
+main{max-width:820px;margin:0 auto;padding:18px 16px calc(40px + var(--safe))}
+h1{font-size:clamp(28px,7.5vw,42px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 10px;font-weight:820}
+h2{font-size:20px;margin:28px 0 12px;font-weight:780}
+p{margin:0 0 12px}.lead{color:var(--ink2);max-width:58ch}.muted{color:var(--mute)}.small{font-size:14.5px}
+.mark{background:var(--amb);color:#2A1D00;border-radius:4px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);font-weight:740;font-size:16px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.amb{background:var(--amb);border-color:var(--amb);color:#2A1D00}
+.btn.ghost{border-color:var(--rule);color:var(--ink2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+/* carnet */
+.carnet{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:14px 14px 10px;position:relative;margin-top:14px}
+.carnet-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.carnet-h b{font-size:15px}.carnet-h span{font-size:13.5px;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot{color:inherit;text-decoration:none;border:1.5px dashed var(--rule);border-radius:12px;min-height:72px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:transparent;position:relative;overflow:hidden}
+.slot b{font-size:13.5px;line-height:1.15;font-weight:760}
+.slot i{font-style:normal;font-size:12px;color:var(--mute)}
+.slot.s1{border-style:solid;border-color:var(--bad);background:var(--bad-soft)}
+.slot.s2{border-style:solid;border-color:var(--warn);background:var(--warn-soft)}
+.slot.s3{border-style:solid;border-color:var(--ok)}
+.slot.s3::after{content:"✓";position:absolute;right:-6px;bottom:-12px;width:52px;height:52px;border-radius:50%;border:3px solid var(--ok);color:var(--ok);display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-14deg);opacity:.85}
+.modes{display:grid;gap:10px;margin-top:6px}
+@media(min-width:700px){.modes{grid-template-columns:1fr 1fr}}
+.mode{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:14px;box-shadow:var(--sh);color:inherit;text-decoration:none}
+.mode .ic{width:44px;height:44px;border-radius:12px;background:var(--field);display:grid;place-items:center}
+.mode .ic svg{width:24px;height:24px}
+.mode.hero{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg)}
+.mode.hero .ic{background:var(--amb);color:#2A1D00}
+.mode.hero span{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.mode b{display:block;font-size:17px;font-weight:780;line-height:1.25}
+.mode span{font-size:14.5px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+/* runner */
+.bar{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.meter{flex:1;height:8px;border-radius:9px;background:var(--field);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--amb);border-radius:9px;transition:width .3s}
+.bar span{font-weight:760;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:15px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);display:grid;place-items:center;flex:none}
+.x svg{width:20px;height:20px}
+.prompt{font-size:14.5px;color:var(--mute);margin:0 0 4px}
+.age{font-size:clamp(34px,10vw,52px);font-weight:850;letter-spacing:-.02em;line-height:1.05;margin:0 0 14px}
+.age small{display:block;font-size:15px;font-weight:650;color:var(--mute);letter-spacing:0;margin-top:6px}
+.ans{position:relative}
+textarea{width:100%;min-height:140px;border-radius:14px;border:1.5px solid var(--rule);background:var(--field);padding:14px 56px 14px 14px;font-size:17px;line-height:1.5;resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+.mic{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.mic svg{width:22px;height:22px}.mic.on{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 25%,transparent)}}
+.acts{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.res{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.res li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;border-radius:12px;padding:10px 12px;border:1.5px solid var(--rule);background:var(--card)}
+.res li .s{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px}
+.res li b{display:block;font-size:15.5px;line-height:1.3}
+.res li span{font-size:13.5px;color:var(--ink2);line-height:1.35;display:block}
+.res li.ok{border-color:var(--ok);background:var(--ok-soft)} .res li.ok .s{background:var(--ok);color:#fff}
+.res li.miss{border-color:var(--bad);background:var(--bad-soft)} .res li.miss .s{background:var(--bad);color:#fff}
+.res li.extra{border-color:var(--warn);background:var(--warn-soft)} .res li.extra .s{background:var(--warn);color:#fff}
+.res li.bonus{border-style:dashed}
+.res li.bonus .s{background:var(--field);color:var(--ink2)}
+.tog{border:1px solid currentColor;background:transparent;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;min-height:32px}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.score b{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--rule);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;font-weight:700;font-size:15px;text-align:left;line-height:1.2}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.chip.miss{background:transparent;border-color:var(--bad);border-style:dashed;color:var(--bad)}
+.vac{font-size:clamp(28px,8vw,40px);font-weight:850;line-height:1.1;margin:0 0 6px;letter-spacing:-.015em}
+/* facts */
+.fact{font-size:21px;font-weight:760;line-height:1.3;margin:0 0 14px}
+.reveal{margin-top:12px;border-radius:12px;background:var(--amb-soft);padding:12px 14px;font-size:16.5px;font-weight:650;color:var(--ink)}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rate button{min-height:54px;border-radius:12px;border:1.5px solid var(--rule);background:var(--card);font-weight:760;font-size:15px}
+.rate .r0{border-color:var(--bad);color:var(--bad)}.rate .r1{border-color:var(--warn);color:var(--warn)}.rate .r2{border-color:var(--ok);color:var(--ok)}
+/* study */
+.seg{display:flex;background:var(--field);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 8px;font-weight:720;font-size:15px;color:var(--ink2);min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.study{display:grid;gap:10px;margin-top:14px}
+.sc{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.sc>button{width:100%;text-align:left;border:0;background:transparent;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800;font-size:17px;min-height:52px}
+.sc>button span{font-size:13px;font-weight:700;color:var(--mute)}
+.sc>ul{list-style:none;margin:0;padding:0 14px 12px;display:grid;gap:6px}
+.sc>ul>li{display:grid;grid-template-columns:10px 1fr;gap:10px;font-size:15px;line-height:1.35}
+.sc>ul>li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--amb);margin-top:6px}
+.sc>ul>li.z::before{background:transparent;border:2px solid var(--amb)}
+.sc>ul>li b{font-weight:760}.sc>ul>li span{color:var(--ink2)}
+.sc.hid>ul{display:none}
+.sc .cover{padding:0 14px 14px;color:var(--mute);font-size:14.5px}
+.sc:not(.hid) .cover{display:none}
+.vt{font-size:13px;color:var(--mute)}
+.sumt{width:100%;border-collapse:collapse;font-size:15px}
+.sumt td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.sumt td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.sumt small{display:block;color:var(--bad);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safe));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:650;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1.5px solid}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.seg button{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="home" href="#/"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></svg></span><span><b>Calendario 2026</b><small>NCD · práctica para el oral</small></span></a></div></header>
+<main id="main" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>const V={
+ bcg:{n:'BCG',t:'Bacteria viva atenuada',p:'Formas graves de tuberculosis',re:/\bbcg\b|tuberculosis/},
+ hb:{n:'Hepatitis B',t:'Recombinante',re:/hepatitis ?b\b|\bhep ?b\b|\bhb\b|\bhbv\b/},
+ neumo:{n:'Neumococo conjugada',t:'Conjugada',p:'Meningitis, neumonía y sepsis por neumococo',re:/neumococ|\bneumo\b|\bpcv|prevenar/},
+ quint:{n:'Quíntuple (pentavalente)',t:'Combinada: toxoides + conjugada + recombinante',p:'Difteria, tétanos, tos convulsa, hepatitis B y Hib',re:/quintuple|pentavalente|dtp ?- ?hb/},
+ ipv:{n:'IPV (Salk)',t:'Virus inactivado',p:'Poliomielitis',re:/\bipv\b|salk|polio/},
+ rota:{n:'Rotavirus',t:'Virus vivo atenuado',re:/rota/},
+ meningo:{n:'Meningococo',t:'Conjugada',re:/meningoc|\bmeningo\b|menacwy|menveo/},
+ gripe:{n:'Antigripal',t:'Virus inactivado',re:/gripe|antigripal|influenza/},
+ ha:{n:'Hepatitis A',t:'Virus inactivado',re:/hepatitis ?a\b|\bhep ?a\b|\bhav\b/},
+ tv:{n:'Triple viral',t:'Virus vivos atenuados',p:'Sarampión, rubéola y paperas',re:/triple viral|\bsrp\b|\bmmr\b|sarampion/},
+ vari:{n:'Varicela',t:'Virus vivo atenuado',re:/varicela/},
+ dtp:{n:'Triple bacteriana celular (DTP)',t:'',p:'Difteria, tétanos y tos convulsa',re:/triple bacteriana celular|\bdtp\b(?! ?- ?hb)/,tb:1},
+ dtpa:{n:'Triple bacteriana acelular (dTpa)',t:'Toxoides + acelular',p:'Difteria, tétanos y tos convulsa',re:/triple bacteriana acelular|\bdtpa\b|\bdtap\b/,tb:1},
+ vph:{n:'VPH',t:'Recombinante (VLP)',p:'Virus del papiloma humano',re:/\bvph\b|\bhpv\b|papiloma/},
+ dt:{n:'Doble bacteriana (dT)',t:'Toxoide',p:'Difteria y tétanos',re:/doble bacteriana|\bdt\b/},
+ vsr:{n:'Virus sincicial respiratorio (VSR)',t:'',p:'Bronquiolitis y neumonía hasta los 6 meses del bebé',re:/\bvsr\b|sincicial|sincitial|abrysvo/},
+ fa:{n:'Fiebre amarilla',t:'Virus vivo atenuado',zone:1,re:/amarilla|\bfa\b/},
+ fha:{n:'Fiebre hemorrágica argentina',t:'Virus vivo atenuado',zone:1,re:/hemorragica|\bfha\b|candid/}
+};
+/* filas del calendario 2026: [vacuna, detalle, bonus (zona de riesgo)] */
+const ROWS=[
+ {id:'rn',l:'Recién nacido',v:[['bcg','Única dosis, antes del egreso de la maternidad'],['hb','Dosis neonatal, en las primeras 12 h']]},
+ {id:'m2',l:'2 meses',v:[['neumo','1.ª dosis'],['quint','1.ª dosis'],['ipv','1.ª dosis'],['rota','1.ª dosis (antes de las 14 semanas y 6 días)']]},
+ {id:'m3',l:'3 meses',v:[['meningo','1.ª dosis']]},
+ {id:'m4',l:'4 meses',v:[['neumo','2.ª dosis'],['quint','2.ª dosis'],['ipv','2.ª dosis'],['rota','2.ª dosis (antes de las 24 semanas)']]},
+ {id:'m5',l:'5 meses',v:[['meningo','2.ª dosis']]},
+ {id:'m6',l:'6 meses',v:[['quint','3.ª dosis'],['ipv','3.ª dosis'],['gripe','Dosis anual de 6 a 24 meses (la 1.ª vez, 2 dosis separadas ≥ 4 semanas)']]},
+ {id:'m12',l:'12 meses',v:[['neumo','Refuerzo'],['ha','Única dosis'],['tv','1.ª dosis'],['gripe','Dosis anual (6 a 24 meses)']]},
+ {id:'m15',l:'15 meses',v:[['meningo','Refuerzo'],['vari','1.ª dosis'],['quint','1.er refuerzo (15–18 meses)'],['tv','2.ª dosis (15–18 meses)'],['gripe','Dosis anual (6 a 24 meses)']]},
+ {id:'m18',l:'18 meses',v:[['quint','1.er refuerzo (15–18 meses)'],['tv','2.ª dosis (15–18 meses)'],['gripe','Dosis anual (6 a 24 meses)'],['fa','1.ª dosis, residentes en zonas de riesgo',1]]},
+ {id:'m24',l:'24 meses',v:[['gripe','Dosis anual (última edad del tramo 6–24 meses)']]},
+ {id:'a5',l:'5 años (nacidos en 2021)',v:[['ipv','Refuerzo'],['tv','2.ª dosis (nacidos 2021 a 1.er semestre de 2024, en el año que cumplen 5)'],['vari','2.ª dosis'],['dtp','2.º refuerzo']]},
+ {id:'a11',l:'11 años (nacidos en 2015)',v:[['meningo','Única dosis'],['dtpa','Refuerzo'],['vph','Única dosis (varones y mujeres)'],['hb','Iniciar o completar esquema'],['fa','Refuerzo si la 1.ª fue antes de los 2 años (zona de riesgo)',1]]},
+ {id:'a15',l:'A partir de los 15 años',v:[['hb','Iniciar o completar esquema'],['tv','Iniciar o completar esquema'],['fha','Única dosis en zona de riesgo',1]]},
+ {id:'adu',l:'Adultos',v:[['hb','Iniciar o completar esquema'],['neumo','Única dosis (≥ 65 años)'],['gripe','Dosis anual (≥ 65 años)'],['tv','Iniciar o completar esquema'],['dt','Refuerzo cada 10 años'],['fha','Única dosis en zona de riesgo',1]]},
+ {id:'emb',l:'Embarazadas',v:[['hb','Iniciar o completar esquema'],['gripe','Una dosis en cada embarazo, cualquier trimestre'],['dtpa','Una dosis desde la semana 20, en cada embarazo'],['vsr','Única dosis, semanas 32 a 36,6, en temporada de VSR']]},
+ {id:'pue',l:'Puérperas',v:[['hb','Iniciar o completar esquema'],['gripe','Si no la recibió en el embarazo: antes del alta, hasta 10 días posparto'],['tv','Iniciar o completar esquema']]},
+ {id:'ps',l:'Personal de salud',v:[['hb','Iniciar o completar esquema'],['gripe','Dosis anual'],['tv','Iniciar o completar esquema'],['dtpa','Una dosis si asiste a menores de 12 meses; revacunar cada 5 años']]}
+];
+const FACTS=[
+ ['¿Hasta cuándo se da la BCG del recién nacido?','Antes del egreso de la maternidad.'],
+ ['¿En qué plazo se da la hepatitis B neonatal?','En las primeras 12 horas de vida.'],
+ ['Rotavirus: ¿límite para la 1.ª dosis?','Antes de las 14 semanas y 6 días (tres meses y medio).'],
+ ['Rotavirus: ¿límite para la 2.ª dosis?','Antes de las 24 semanas (6 meses).'],
+ ['Antigripal de 6 a 24 meses: ¿cuántas dosis la primera vez?','2 dosis separadas al menos 4 semanas.'],
+ ['Neumococo y antigripal en adultos: ¿a quiénes?','A los adultos de 65 años o más.'],
+ ['Antigripal en el embarazo: ¿cuándo?','En cada embarazo, en cualquier trimestre.'],
+ ['Antigripal en puérperas: ¿cuándo?','Si no la recibieron en el embarazo: antes del alta y hasta 10 días después del parto.'],
+ ['dTpa en el embarazo: ¿cuándo?','Desde la semana 20, en cada embarazo, sin importar la dosis previa.'],
+ ['VSR en el embarazo: ¿cuándo?','Única dosis entre las semanas 32 y 36,6, en la temporada de circulación del VSR.'],
+ ['¿Qué previene la VSR que recibe la embarazada?','Bronquiolitis y neumonía del bebé hasta los 6 meses.'],
+ ['dTpa en el personal de salud: ¿a quiénes y cada cuánto?','Al que asiste a menores de 12 meses; revacunar cada 5 años.'],
+ ['Doble bacteriana (dT) en adultos: ¿cada cuánto?','Refuerzo cada 10 años.'],
+ ['Fiebre amarilla: ¿cuándo y a quiénes?','1.ª dosis a los 18 meses en residentes de zonas de riesgo; refuerzo a los 11 años si la 1.ª fue antes de los 2 años.'],
+ ['Fiebre hemorrágica argentina: ¿cuándo y a quiénes?','Única dosis desde los 15 años en residentes o trabajadores con riesgo en zona de riesgo.'],
+ ['VPH: ¿cuándo y a quiénes?','Única dosis a los 11 años, a varones y mujeres.'],
+ ['Hepatitis B: ¿cómo es el esquema si hay que iniciarlo?','3 dosis: la 1.ª, la 2.ª al mes y la 3.ª a los 6 meses de la primera.'],
+ ['Triple viral «iniciar o completar»: ¿quiénes?','Quienes no tengan 2 dosis de triple viral (o 1 de triple viral + 1 de doble viral) después del año, nacidos después de 1965.'],
+ ['¿Quiénes reciben la 2.ª triple viral a los 5 años?','Los nacidos en 2021, 2022, 2023 y el 1.er semestre de 2024, en el año en que cumplen 5. Desde entonces la 2.ª dosis va a los 15–18 meses.'],
+ ['¿Qué vacunas del calendario son a gérmenes vivos atenuados?','BCG, rotavirus, triple viral, varicela, fiebre amarilla y fiebre hemorrágica argentina.'],
+ ['¿Qué previene la quíntuple?','Difteria, tétanos, tos convulsa, hepatitis B y Haemophilus influenzae b.'],
+ ['¿Qué previene el neumococo conjugado?','Meningitis, neumonía y sepsis por neumococo.'],
+ ['¿Qué previene la triple viral?','Sarampión, rubéola y paperas.'],
+ ['¿Hace falta orden médica para vacunarse?','No: son gratuitas en centros de salud y hospitales públicos y no requieren orden médica.']
+];
+</script>
+<script>(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-');
+const pct=x=>Math.round(x*100), DAY=864e5, IV=[0,1,3,7,14,30];
+const ROW=Object.fromEntries(ROWS.map(r=>[r.id,r]));
+const main=$('#main');
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={x:'<path d="M6 6l12 12M18 6 6 18"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ oral:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',age:'<circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',note:'<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'};
+
+/* storage */
+const KEY='ncd-vac-2026';let S={ages:{},vacs:{},facts:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+function rec(bag,id,s){const r=S[bag][id]||{n:0,box:0};r.n++;r.s=s;if(s>=.999){r.box=Math.min(5,r.box+1);r.due=Date.now()+IV[r.box]*DAY;}else{r.box=0;r.due=Date.now();}S[bag][id]=r;save();}
+const weight=(bag,id)=>{const r=S[bag][id];if(!r)return 1.6+Math.random();return (r.due<=Date.now()?2:0)+(1-r.s)*2+Math.random()*.6;};
+const toastEl=$('#toast');let tt;function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2000);}
+
+/* matcher */
+function detect(text,row){
+  let t=norm(text).replace(/dtp ?- ?hb ?- ?hib/g,' quintuple ');
+  const f=new Set(Object.keys(V).filter(k=>V[k].re.test(t)));
+  const warn=new Set();
+  if(/triple bacteriana|\bdpt\b/.test(t)&&!f.has('dtp')&&!f.has('dtpa')){
+    const exp=row.v.find(([k])=>V[k].tb);
+    if(exp){f.add(exp[0]);warn.add(exp[0]);} else f.add('dtp');
+  }
+  return {f,warn};
+}
+function grade(row,text){
+  const {f,warn}=detect(text,row);
+  const items=row.v.map(([k,d,b])=>({k,d,b:!!b,st:f.has(k)?'ok':(b?'bonus':'miss'),warn:warn.has(k)}));
+  const extras=[...f].filter(k=>!row.v.some(([x])=>x===k)).map(k=>({k,st:'extra'}));
+  return {items,extras};
+}
+function scoreOf(g){const req=g.items.filter(i=>!i.b);const ok=req.filter(i=>i.st==='ok').length;const ex=g.extras.filter(e=>e.st==='extra').length;return ok/Math.max(1,req.length+ex);}
+
+/* speech */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micBtn(ta){
+  if(!SR) return '';
+  return `<button class="mic" type="button" aria-label="Responder en voz alta">${ic(I.mic)}</button>`;
+}
+function wireMic(box){
+  const b=$('.mic',box), ta=$('textarea',box); if(!b) return;
+  let r=null;
+  b.onclick=()=>{
+    if(r){ r.stop(); return; }
+    try{ r=new SR(); }catch(e){ toast('El micrófono no está disponible: usá el dictado del teclado'); return; }
+    r.lang='es-AR'; r.interimResults=false; r.continuous=true;
+    r.onresult=e=>{ for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) ta.value=(ta.value?ta.value.trim()+', ':'')+e.results[i][0].transcript.trim(); };
+    r.onerror=e=>{ toast(e.error==='not-allowed'?'Permití el micrófono o usá el dictado del teclado':'No se pudo escuchar: probá de nuevo'); };
+    r.onend=()=>{ r=null; b.classList.remove('on'); b.setAttribute('aria-label','Responder en voz alta'); };
+    try{ r.start(); b.classList.add('on'); b.setAttribute('aria-label','Dejar de escuchar'); }catch(e){ r=null; toast('No se pudo iniciar el micrófono'); }
+  };
+}
+
+/* router */
+let RUN=null;
+function route(){
+  const h=location.hash.replace(/^#\/?/,''); const [p,q]=h.split('?');
+  window.scrollTo(0,0);
+  if(p==='oral') startAges('exam');
+  else if(p==='edades') startAges('practice', q&&ROW[q]?[q]:null);
+  else if(p==='cuando') startVacs();
+  else if(p==='letra') startFacts();
+  else if(p==='estudiar') viewStudy();
+  else viewHome();
+  main.focus({preventScroll:true});
+}
+addEventListener('hashchange',route);
+const go=h=>{ if(location.hash===h) route(); else location.hash=h; };
+
+/* home */
+function slotCls(id){const r=S.ages[id];if(!r)return '';return r.s>=.999?'s3':r.s>=.5?'s2':'s1';}
+function viewHome(){
+  const done=ROWS.filter(r=>S.ages[r.id]&&S.ages[r.id].s>=.999).length;
+  main.innerHTML=`<h1>Calendario Nacional de Vacunación <span class="mark">2026</span></h1>
+  <p class="lead">Te dicen una edad y respondés qué vacunas corresponden, sin opciones ni pistas, como en el oral. Escribilo o decilo en voz alta.</p>
+  <section class="carnet" aria-label="Tu carnet: edades dominadas">
+   <div class="carnet-h"><b>Tu carnet</b><span>${done} de ${ROWS.length} edades sin errores</span></div>
+   <div class="slots">${ROWS.map(r=>`<a class="slot ${slotCls(r.id)}" href="#/edades?${r.id}" aria-label="Practicar ${esc(r.l)}"><b>${esc(r.l.replace(/ \(.*\)/,''))}</b><i>${S.ages[r.id]?'Último: '+pct(S.ages[r.id].s)+'%':'Sin practicar'}</i></a>`).join('')}</div>
+   <div class="legend"><span><i style="border-color:var(--ok)"></i>Sin errores</span><span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>Incompleta</span><span><i style="border-color:var(--bad);background:var(--bad-soft)"></i>A repasar</span></div>
+  </section>
+  <h2>Elegí cómo practicar</h2>
+  <div class="modes">
+   <a class="mode hero" href="#/oral"><span class="ic">${ic(I.oral)}</span><div><b>Simulacro de oral</b><span>6 edades al azar, sin correcciones hasta el final. Prioriza las que te cuestan.</span></div></a>
+   <a class="mode" href="#/edades"><span class="ic">${ic(I.age)}</span><div><b>Edad por edad</b><span>Las 17 edades en orden, con corrección después de cada una.</span></div></a>
+   <a class="mode" href="#/cuando"><span class="ic">${ic(I.cal)}</span><div><b>¿Cuándo se da?</b><span>Al revés: te digo la vacuna y marcás todas las edades.</span></div></a>
+   <a class="mode" href="#/letra"><span class="ic">${ic(I.note)}</span><div><b>Letra chica</b><span>Plazos, límites y notas al pie que suelen repreguntar.</span></div></a>
+   <a class="mode" href="#/estudiar"><span class="ic">${ic(I.book)}</span><div><b>Estudiar el calendario</b><span>Ordenado por edad o por vacuna, con opción de tapar las respuestas.</span></div></a>
+  </div>
+  <p class="small muted" style="margin-top:22px">Fuente: Calendario Nacional de Vacunación 2026, Ministerio de Salud. Tu progreso queda guardado en este navegador.</p>`;
+}
+
+/* ages runner */
+function startAges(mode,only){
+  let ids;
+  if(only) ids=only;
+  else if(mode==='exam') ids=shuffle(ROWS.map(r=>[weight('ages',r.id),r.id]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1]));
+  else ids=ROWS.map(r=>r.id);
+  RUN={mode,ids,i:0,ans:[],grades:[]};
+  ageQ();
+}
+function barHTML(i,n,label){return `<div class="bar"><button class="x" id="qx" aria-label="Salir">${ic(I.x)}</button><span class="meter"><i style="width:${i/n*100}%"></i></span><span>${label||`${i+1}/${n}`}</span></div>`;}
+function ageQ(){
+  if(RUN.i>=RUN.ids.length) return RUN.mode==='exam'?examSummary():practiceEnd();
+  const r=ROW[RUN.ids[RUN.i]];
+  main.innerHTML=`${barHTML(RUN.i,RUN.ids.length)}
+  <div class="card"><p class="prompt">${RUN.mode==='exam'?'Simulacro de oral':'¿Qué vacunas se dan…'}</p>
+   <h1 class="age">${esc(r.l)}${RUN.mode==='exam'?'<small>Decí todas las vacunas de esta edad, con su dosis si la sabés.</small>':''}</h1>
+   <div class="ans">${'<textarea aria-label="Tu respuesta" placeholder="Por ejemplo: quíntuple 1.ª dosis, …" autocapitalize="sentences"></textarea>'}${micBtn()}</div>
+   <div class="acts"><button class="btn ghost" id="qNo">No me acuerdo</button><button class="btn pri" id="qOk">${RUN.mode==='exam'?(RUN.i+1<RUN.ids.length?'Siguiente edad':'Terminar y corregir'):'Corregir'}</button></div>
+   <div id="qRes" aria-live="polite"></div></div>`;
+  const box=$('.card'); wireMic(box);
+  $('#qx').onclick=()=>{ if(RUN.mode==='exam'&&RUN.ans.length){ examSummary(); } else go('#/'); };
+  const ta=$('textarea');
+  if(matchMedia('(min-width:900px)').matches) ta.focus();
+  const submit=(text)=>{
+    if(RUN.mode==='exam'){ RUN.ans.push(text); RUN.i++; ageQ(); return; }
+    const g=grade(r,text); showGrade(r,g,$('#qRes'),true);
+    ta.readOnly=true; $('.acts').remove(); $('#qRes').insertAdjacentHTML('beforeend',`<div class="acts"><span></span><button class="btn amb" id="qNext">${RUN.i+1<RUN.ids.length?'Siguiente edad':'Ver resultado'}</button></div>`);
+    RUN.grades.push({id:r.id,g});
+    $('#qNext').onclick=()=>{ rec('ages',r.id,scoreOf(g)); RUN.i++; ageQ(); };
+    $('#qNext').focus({preventScroll:true});
+    $('#qRes').scrollIntoView({block:'nearest',behavior:'smooth'});
+  };
+  $('#qOk').onclick=()=>{ if(!ta.value.trim()){ toast('Escribí o decí tu respuesta, o tocá «No me acuerdo»'); return; } submit(ta.value); };
+  $('#qNo').onclick=()=>submit('');
+}
+function showGrade(r,g,el,live){
+  const draw=()=>{
+    const all=g.items.concat(g.extras);
+    el.innerHTML=`<ul class="res">${all.map((it,j)=>{ const v=V[it.k];
+      const sym={ok:'✓',miss:'✗',extra:'!',bonus:'+'}[it.st]||'·';
+      const sub=it.st==='extra'?'No va en esta edad':it.st==='bonus'?`${esc(it.d)} · no se descuenta si no la nombrás`:esc(it.d)+(it.warn?' · aclarar si es celular o acelular':'');
+      const t=it.st==='miss'?`<button class="tog" data-j="${j}">La dije</button>`:it.st==='extra'?`<button class="tog" data-j="${j}">No la dije</button>`:(it.fixed?`<button class="tog" data-j="${j}">Deshacer</button>`:'');
+      return `<li class="${it.st}${it.b?' bonus':''}"><span class="s" aria-hidden="true">${sym}</span><div><b>${esc(v.n)}</b><span>${sub}</span></div>${t}</li>`; }).join('')}</ul>
+      <div class="score"><span>${g.items.filter(i=>!i.b&&i.st==='ok').length} de ${g.items.filter(i=>!i.b).length} vacunas${g.extras.filter(e=>e.st==='extra').length?` · ${g.extras.filter(e=>e.st==='extra').length} de más`:''}</span><b>${pct(scoreOf(g))}%</b></div>`;
+    $$('.tog',el).forEach(b=>b.onclick=()=>{ const all=g.items.concat(g.extras); const it=all[+b.dataset.j];
+      if(it.st==='miss'){ it.st='ok'; it.fixed='miss'; } else if(it.st==='extra'){ it.st='gone'; it.fixed='extra'; } else if(it.fixed){ it.st=it.fixed; delete it.fixed; }
+      if(it.st==='gone'){ g.extras=g.extras.filter(e=>e!==it); }
+      draw(); if(!live) rec('ages',r.id,scoreOf(g)); });
+  };
+  draw();
+}
+function practiceEnd(){
+  const gs=RUN.grades, avg=gs.length?gs.reduce((a,x)=>a+scoreOf(x.g),0)/gs.length:0;
+  main.innerHTML=`<h1>${avg>=.9?'Excelente':avg>=.7?'Vas bien':'A seguir'}</h1><p class="lead">Promedio: <b>${pct(avg)}%</b> en ${gs.length} edad${gs.length!==1?'es':''}.</p>
+  <div class="card">${resultTable(gs)}</div>
+  <div class="row" style="margin-top:16px">${gs.some(x=>scoreOf(x.g)<.999)?'<button class="btn amb" id="again">Repetir las que fallé</button>':''}<a class="btn" href="#/">Inicio</a></div>`;
+  if($('#again')) $('#again').onclick=()=>{ RUN={mode:'practice',ids:gs.filter(x=>scoreOf(x.g)<.999).map(x=>x.id),i:0,ans:[],grades:[]}; ageQ(); };
+}
+function resultTable(gs){
+  return `<table class="sumt"><tbody>${gs.map(x=>{ const r=ROW[x.id], miss=x.g.items.filter(i=>i.st==='miss').map(i=>V[i.k].n), ex=x.g.extras.filter(e=>e.st==='extra').map(e=>V[e.k].n);
+    return `<tr><td><b>${esc(r.l)}</b>${miss.length?`<small>Faltó: ${esc(miss.join(', '))}</small>`:''}${ex.length?`<small style="color:var(--warn)">De más: ${esc(ex.join(', '))}</small>`:''}</td><td>${pct(scoreOf(x.g))}%</td></tr>`; }).join('')}</tbody></table>`;
+}
+function examSummary(){
+  const gs=RUN.ans.map((t,k)=>{ const r=ROW[RUN.ids[k]]; const g=grade(r,t); rec('ages',r.id,scoreOf(g)); return {id:r.id,g,t}; });
+  const avg=gs.length?gs.reduce((a,x)=>a+scoreOf(x.g),0)/gs.length:0;
+  main.innerHTML=`<h1>Corrección del simulacro</h1><p class="lead">Promedio: <b>${pct(avg)}%</b>. Abrí cada edad para ver el detalle; si la corrección automática no reconoció algo que dijiste, marcalo.</p>
+  <div class="study">${gs.map((x,k)=>`<div class="sc hid" data-k="${k}"><button aria-expanded="false">${esc(ROW[x.id].l)}<span>${pct(scoreOf(x.g))}%</span></button><div class="cover">${x.t.trim()?`Respondiste: «${esc(x.t.trim())}»`:'No respondiste'}</div><div class="det" style="padding:0 14px 14px;display:none"></div></div>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><button class="btn amb" id="again">Otro simulacro</button><a class="btn" href="#/">Inicio</a></div>`;
+  $$('.sc').forEach(c=>{ const k=+c.dataset.k, x=gs[k], det=$('.det',c), b=$('button',c);
+    b.onclick=()=>{ const open=det.style.display==='none'; det.style.display=open?'block':'none'; b.setAttribute('aria-expanded',open); c.classList.toggle('hid',!open);
+      if(open&&!det.dataset.r){ det.dataset.r=1; det.insertAdjacentHTML('afterbegin',`<p class="small muted" style="margin:0">${x.t.trim()?`Respondiste: «${esc(x.t.trim())}»`:'No respondiste'}</p>`); const d=document.createElement('div'); det.appendChild(d); showGrade(ROW[x.id],x.g,d,false); const o=new MutationObserver(()=>{ $('span',b).textContent=pct(scoreOf(x.g))+'%'; }); o.observe(d,{childList:true,subtree:true}); } };
+  });
+  $('#again').onclick=()=>startAges('exam');
+}
+
+/* vaccine → ages */
+const VK=Object.keys(V);
+function startVacs(){ RUN={ids:shuffle(VK.map(k=>[weight('vacs',k),k]).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1])),i:0,res:[]}; vacQ(); }
+function vacQ(){
+  if(RUN.i>=RUN.ids.length){ const avg=RUN.res.reduce((a,x)=>a+x,0)/RUN.res.length; main.innerHTML=`<h1>Listo</h1><p class="lead">Promedio: <b>${pct(avg)}%</b> en ${RUN.res.length} vacunas.</p><div class="row"><button class="btn amb" id="again">Otra ronda</button><a class="btn" href="#/">Inicio</a></div>`; $('#again').onclick=startVacs; return; }
+  const k=RUN.ids[RUN.i], v=V[k], exp=new Set(ROWS.filter(r=>r.v.some(([x])=>x===k)).map(r=>r.id)), sel=new Set();
+  main.innerHTML=`${barHTML(RUN.i,RUN.ids.length)}<div class="card"><p class="prompt">¿En qué edades o grupos se da…</p><h1 class="vac">${esc(v.n)}</h1>${v.zone?'<p class="small muted">Solo en zonas de riesgo.</p>':''}
+  <p class="small muted" style="margin:10px 0">Marcá todas las que correspondan.</p><div class="chips" id="vc">${ROWS.map(r=>`<button class="chip" data-r="${r.id}" aria-pressed="false">${esc(r.l)}</button>`).join('')}</div>
+  <div class="acts"><button class="btn ghost" id="vNo">No me acuerdo</button><button class="btn pri" id="vOk">Corregir</button></div><div id="vRes" aria-live="polite"></div></div>`;
+  $('#qx').onclick=()=>go('#/');
+  $('#vc').onclick=e=>{ const b=e.target.closest('.chip'); if(!b||b.disabled) return; const id=b.dataset.r; sel.has(id)?sel.delete(id):sel.add(id); b.setAttribute('aria-pressed',sel.has(id)); };
+  const check=()=>{ let ok=0,bad=0; $$('#vc .chip').forEach(b=>{ const id=b.dataset.r, e=exp.has(id), s=sel.has(id); b.disabled=true; b.removeAttribute('aria-pressed'); if(e&&s){ b.classList.add('ok'); ok++; } else if(s){ b.classList.add('bad'); bad++; } else if(e) b.classList.add('miss'); });
+    const sc=Math.max(0,(ok-bad)/exp.size); RUN.res.push(sc); rec('vacs',k,sc);
+    $('#vRes').innerHTML=`<ul class="res">${ROWS.filter(r=>exp.has(r.id)).map(r=>`<li class="${sel.has(r.id)?'ok':'miss'}"><span class="s">${sel.has(r.id)?'✓':'✗'}</span><div><b>${esc(r.l)}</b><span>${esc(r.v.find(([x])=>x===k)[1])}</span></div><span></span></li>`).join('')}</ul>
+    <p class="small muted" style="margin-top:10px">${v.t?`Tipo: ${esc(v.t)}. `:''}${v.p?`Previene: ${esc(v.p)}.`:''}</p><div class="score"><span>${ok} de ${exp.size}${bad?` · ${bad} de más`:''}</span><b>${pct(sc)}%</b></div>`;
+    $('.acts').remove(); $('#vRes').insertAdjacentHTML('beforeend',`<div class="acts"><span></span><button class="btn amb" id="vNext">${RUN.i+1<RUN.ids.length?'Siguiente vacuna':'Ver resultado'}</button></div>`);
+    $('#vNext').onclick=()=>{ RUN.i++; vacQ(); }; $('#vRes').scrollIntoView({block:'nearest',behavior:'smooth'}); };
+  $('#vOk').onclick=()=>{ if(!sel.size){ toast('Marcá al menos una edad, o tocá «No me acuerdo»'); return; } check(); };
+  $('#vNo').onclick=()=>{ sel.clear(); check(); };
+}
+
+/* facts */
+function startFacts(){ RUN={ids:shuffle(FACTS.map((f,k)=>[weight('facts',k),k]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1])),i:0,res:[]}; factQ(); }
+function factQ(){
+  if(RUN.i>=RUN.ids.length){ const avg=RUN.res.reduce((a,x)=>a+x,0)/RUN.res.length; main.innerHTML=`<h1>Listo</h1><p class="lead">Te salieron bien ${RUN.res.filter(x=>x===1).length} de ${RUN.res.length}.</p><div class="row"><button class="btn amb" id="again">Otra ronda</button><a class="btn" href="#/">Inicio</a></div>`; $('#again').onclick=startFacts; return; }
+  const k=RUN.ids[RUN.i], [q,a]=FACTS[k];
+  main.innerHTML=`${barHTML(RUN.i,RUN.ids.length)}<div class="card"><p class="prompt">Letra chica</p><p class="fact">${esc(q)}</p><div class="ans"><textarea aria-label="Tu respuesta" placeholder="Respondé antes de mirar" style="min-height:96px"></textarea>${micBtn()}</div>
+  <div class="acts"><span></span><button class="btn pri" id="fShow">Ver la respuesta</button></div><div id="fRes" aria-live="polite"></div></div>`;
+  wireMic($('.card')); $('#qx').onclick=()=>go('#/');
+  $('#fShow').onclick=()=>{ $('textarea').readOnly=true; $('.acts').remove();
+    $('#fRes').innerHTML=`<div class="reveal">${esc(a)}</div><p class="small muted" style="margin:12px 0 0">¿Lo sabías?</p><div class="rate"><button class="r0" data-s="0">No</button><button class="r1" data-s=".5">A medias</button><button class="r2" data-s="1">Sí</button></div>`;
+    $('.rate').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const s=+b.dataset.s; RUN.res.push(s); rec('facts',k,s); RUN.i++; factQ(); }; };
+}
+
+/* study */
+let ST={by:'age',hide:false};
+function viewStudy(){
+  main.innerHTML=`<h1>Estudiar el calendario</h1><p class="lead">Leé por edad, que es como lo preguntan. Con «Tapar» cada tarjeta se oculta: decí la respuesta y tocá para verla.</p>
+  <div class="row sp"><div class="seg" style="flex:1;max-width:360px"><button data-by="age" aria-pressed="${ST.by==='age'}">Por edad</button><button data-by="vac" aria-pressed="${ST.by==='vac'}">Por vacuna</button></div>
+  <button class="btn ${ST.hide?'pri':'ghost'}" id="hide" aria-pressed="${ST.hide}" style="min-height:46px">${ST.hide?'Destapar':'Tapar'}</button></div>
+  <div class="study" id="st"></div>`;
+  const st=$('#st');
+  if(ST.by==='age') st.innerHTML=ROWS.map(r=>`<div class="sc ${ST.hide?'hid':''}"><button aria-expanded="${!ST.hide}">${esc(r.l)}${ST.hide?'':`<span>${r.v.filter(x=>!x[2]).length}${r.v.some(x=>x[2])?' + zona':''}</span>`}</button><div class="cover">Tocá para ver</div><ul>${r.v.map(([k,d,b])=>`<li class="${b?'z':''}"><div><b>${esc(V[k].n)}</b> <span>${esc(d)}</span></div></li>`).join('')}</ul></div>`).join('');
+  else st.innerHTML=Object.keys(V).map(k=>{ const v=V[k], rs=ROWS.filter(r=>r.v.some(([x])=>x===k)); return `<div class="sc ${ST.hide?'hid':''}"><button aria-expanded="${!ST.hide}">${esc(v.n)}${ST.hide?'':`<span>${rs.length}</span>`}</button><div class="cover">Tocá para ver</div><ul>${rs.map(r=>`<li><div><b>${esc(r.l)}</b> <span>${esc(r.v.find(([x])=>x===k)[1])}</span></div></li>`).join('')}${v.t||v.p?`<li style="grid-template-columns:1fr" class="vt">${v.t?`Tipo: ${esc(v.t)}. `:''}${v.p?`Previene: ${esc(v.p)}.`:''}</li>`:''}</ul></div>`; }).join('');
+  $$('.seg button').forEach(b=>b.onclick=()=>{ ST.by=b.dataset.by; viewStudy(); });
+  $('#hide').onclick=()=>{ ST.hide=!ST.hide; viewStudy(); };
+  $$('.sc>button',st).forEach(b=>b.onclick=()=>{ if(!ST.hide) return; const c=b.parentElement; c.classList.toggle('hid'); b.setAttribute('aria-expanded',!c.classList.contains('hid')); });
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ const b=$('#qOk')||$('#qNext')||$('#vOk')||$('#vNext')||$('#fShow'); if(b){ e.preventDefault(); b.click(); } } });
+route();
+})();
+</script>
+</body>
+</html>
