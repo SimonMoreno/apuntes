@@ -147,22 +147,20 @@ html[data-theme="dark"] .btn.p1,html[data-theme="dark"] .btn.p2{color:#0f1218}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
 
 /* ---------- Home ---------- */
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:42px 40px;color:#fff;
-  background:radial-gradient(1200px 400px at 110% -20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,#25307a 0%,#3d3fa3 45%,#6b3fb8 100%);box-shadow:var(--shadow-3)}
-.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(120deg,transparent 30%,#000);pointer-events:none}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:40px;color:#f3f4ff;background-color:#232c70;
+  background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;box-shadow:var(--shadow-2)}
 .hero h1{font-size:clamp(1.8rem,4.2vw,3rem);font-weight:700;max-width:16ch}
 .hero p{max-width:58ch;opacity:.92;font-size:1.02rem}
-.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;position:relative;z-index:1}
 .hero .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:14px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.countdown div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 6px;text-align:center;backdrop-filter:blur(6px)}
-.countdown b{display:block;font-family:var(--font-head);font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1}
-.countdown span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .hero-cta .btn{border-color:rgba(255,255,255,.35)}
 .hero-cta .btn.light{background:#fff;color:#2b2f78}
 .hero-cta .btn.glass{background:rgba(255,255,255,.12);color:#fff}
-.exam-meta{font-size:.86rem;opacity:.9;margin-top:12px;text-align:center}
+.bosque{margin:0;min-width:0}.bosque figcaption{font-family:var(--font-head);font-weight:600;font-size:1.05rem;margin-bottom:8px}.bosque p{font-size:.84rem;margin:4px 0 0}
+#bosque svg{display:block;width:100%;height:auto;overflow:visible}#bosque text{font:500 12.500px var(--font-body);fill:#e4e7ff}#bosque .eje{text-anchor:middle;font-size:11px;fill:#b9c0f2}#bosque .tot{font-weight:700;fill:#ffd27a}
+#bosque a{outline-offset:0}#bosque .toca{fill:transparent}#bosque a path{stroke-width:2;fill:none;transition:d .5s}#bosque .nulo{stroke:#ffffff70;stroke-dasharray:3 4}
+#bosque .p1 path{stroke:#6fe0d6}#bosque .p1 rect:not(.toca){fill:#6fe0d6}#bosque .p2 path{stroke:#cbb4ff}#bosque .p2 rect:not(.toca){fill:#cbb4ff}#bosque a:not(.sig) path{opacity:.6}#bosque a:hover text{fill:#fff;text-decoration:underline}#bosque a:hover .toca{fill:#ffffff12}.rombo{fill:#ffd27a}
 @media (max-width:860px){.hero{padding:28px 22px;border-radius:22px}.hero-grid{grid-template-columns:1fr}}
 
 .grid{display:grid;gap:18px}
@@ -600,6 +598,93 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:.8em;padding:1px 6px;b
   .diagram{padding:10px}
 }
 
+/* ---------- módulo común: colores de PIAS ---------- */
+:root{--ap-acc:var(--brand);--ap-acc-ink:#fff;--ap-pan:var(--surface-2);--ap-card:var(--surface);--ap-ink:var(--ink);--ap-mut:var(--muted);--ap-line:var(--line);--ap-ok:var(--ok);--ap-okb:var(--ok-soft);--ap-no:var(--bad);--ap-nob:var(--bad-soft);--ap-r:12px;--ap-head:var(--font-head)}
+html[data-theme="dark"]{--ap-acc-ink:#10142b}
+.practica{margin-top:30px;padding-top:4px;border-top:1px dashed var(--line-2)}.practica>h3{margin-top:22px!important}
+.ap-forest{display:block;width:100%;max-width:420px;margin:12px 0 0}.ap-forest path{stroke-width:2;fill:none}.ap-forest .eje{stroke:var(--line-2)}.ap-forest .nulo{stroke:var(--muted);stroke-dasharray:3 4}.ap-forest .ic{stroke:var(--brand)}.ap-forest rect{fill:var(--brand)}.ap-forest text{font:500 11px var(--font-body);text-anchor:middle;fill:var(--muted)}
+.pie{padding-top:26px;padding-bottom:26px;text-align:center}
+@media(max-width:640px){.topic{--ap-sang:0px}}
+/* ===== Módulo común. Cada materia define las variables --ap-* ===== */
+.ap,.ap-hlt,.ap-aviso,.ap-tp,.ap-firma{--_a:var(--ap-acc,#2f3c8f);--_ai:var(--ap-acc-ink,#fff);--_p:var(--ap-pan,#f2f2f2);--_c:var(--ap-card,#fff);--_i:var(--ap-ink,#222);--_m:var(--ap-mut,#666);--_l:var(--ap-line,#ddd);--_ok:var(--ap-ok,#1f7a4c);--_okb:var(--ap-okb,#e2f5ea);--_no:var(--ap-no,#b3303a);--_nob:var(--ap-nob,#fbe6e6);--_r:var(--ap-r,14px);--_h:var(--ap-head,inherit)}
+.ap{color:var(--_i);min-width:0}
+.ap *,.ap *::before{box-sizing:border-box}
+.ap button,.ap input,.ap select,.ap textarea{font:inherit;color:inherit}
+.ap button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap h3,.ap h4{font-family:var(--_h);margin:0;line-height:1.25;color:var(--_i)}
+.ap h3{font-size:1.3em}.ap h3::before,.ap h4::before{content:none!important}.ap h3:focus{outline:0}.ap h4{font-size:1em;margin:18px 0 6px}
+.ap p{margin:0}
+.ap-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ap-ay{color:var(--_m);font-size:.92em;line-height:1.5}
+.ap-cabeza{margin-bottom:12px}.ap-hechas{font-size:.92em;color:var(--_m);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.ap-hechas b{color:var(--_i)}.ap-hechas span{display:inline-flex;gap:4px}.ap-hechas i{width:14px;height:6px;border-radius:3px;background:var(--_l)}.ap-hechas i.on{background:var(--_a)}
+.ap-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ap .ap-tab{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px 6px 11px;border-radius:12px;border:1.5px solid var(--_l);background:var(--_c);font-size:.92em;font-weight:600;line-height:1.2;transition:border-color .15s,background .15s}
+.ap .ap-tab .ap-i{color:var(--_a);width:18px;height:18px}.ap .ap-tab small{font-size:.86em;color:var(--_m);font-variant-numeric:tabular-nums}.ap .ap-tab small:empty{display:none}
+.ap .ap-tab:hover{border-color:var(--_a)}
+.ap .ap-tab[aria-pressed=true]{background:var(--_a);border-color:var(--_a);color:var(--_ai)}.ap .ap-tab[aria-pressed=true] :is(.ap-i,small){color:inherit}
+.ap-box{background:var(--_p);border:1px solid var(--_l);border-radius:calc(var(--_r) + 4px);padding:22px clamp(14px,3vw,28px) 24px}
+.ap-cab{display:flex;align-items:center;gap:12px;color:var(--_m);font-size:.88em;margin-bottom:12px;font-variant-numeric:tabular-nums}.ap-cab>span:last-child{margin-left:auto}
+.ap-av{flex:1;height:5px;border-radius:3px;background:var(--_l);overflow:hidden}.ap-av u{display:block;height:100%;background:var(--_a);border-radius:3px}
+.ap .ap-q{font-size:1.12em;line-height:1.45;font-weight:600;margin:4px 0 16px;color:var(--_i)}
+.ap-ops{display:grid;gap:9px}.ap-ops.vf{grid-template-columns:1fr 1fr}.ap-ops.cortas{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.ap .ap-op{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;text-align:left;min-height:50px;padding:11px 15px;border-radius:var(--_r);border:1.5px solid var(--_l);background:var(--_c);line-height:1.4;font-weight:450;transition:border-color .15s,box-shadow .15s}
+.ap .ap-op>i{font-style:normal;font-weight:700;font-size:.85em;width:26px;height:26px;border-radius:8px;background:var(--_p);display:grid;place-items:center;flex:none}.ap .ap-op>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ap .ap-op:hover:enabled{border-color:var(--_a)}.ap .ap-op:disabled{cursor:default;opacity:1}.ap .ap-op.sel{border-color:var(--_a);box-shadow:inset 0 0 0 1.5px var(--_a)}.ap .ap-op.ido{opacity:.55}.ap .ap-op.hit{opacity:.7}
+.ap .good,.ap .ap-op.hit{background:var(--_okb);border-color:var(--_ok)}.ap .bad{background:var(--_nob);border-color:var(--_no)}
+.ap .ap-op small{font-weight:700;font-size:.82em}.ap .good small{color:var(--_ok)}.ap .bad small{color:var(--_no)}
+.ap-fb{margin:14px 0 0;padding:12px 16px;border-radius:var(--_r);background:var(--_c);border:1px solid var(--_l);line-height:1.5}
+.ap-rw{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ap-rw:empty{display:none}
+.ap .ap-bt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:var(--_r);border:1.5px solid var(--_a);background:var(--_a);color:var(--_ai);font-weight:650;line-height:1.25}
+.ap .ap-bt.sec{background:var(--_c);color:var(--_i);border-color:var(--_l)}.ap .ap-bt:hover:enabled{filter:brightness(1.07)}.ap .ap-bt.sec:hover:enabled{border-color:var(--_a);filter:none}.ap .ap-bt:active:enabled{transform:scale(.98)}.ap .ap-bt:disabled{opacity:.45;cursor:default}
+.ap-nl{display:inline-block;font-size:.84em;font-weight:700;padding:0 8px;border-radius:8px;background:var(--_p);border:1px solid var(--_l);color:var(--_a);text-decoration:none;white-space:nowrap}
+.ap-fin{display:flex;gap:18px;align-items:center}.ap-fin p{color:var(--_m);margin-top:4px}
+.ap-aro{--v:0;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--_p) 78%,transparent 80%),conic-gradient(var(--_a) calc(var(--v)*1%),var(--_l) 0)}.ap-aro b{font-variant-numeric:tabular-nums}
+.ap-ul{padding-left:20px;margin:6px 0}.ap-ul li{margin:8px 0;line-height:1.45}
+.ap .ap-card{width:100%;min-height:210px;display:grid;place-content:center;gap:12px;text-align:center;border-radius:calc(var(--_r) + 4px);border:1.5px solid var(--_l);background:var(--_c);padding:24px;font-size:1.18em;line-height:1.4}.ap .ap-card b{font-family:var(--_h);font-weight:650}.ap .ap-card small{font-size:.76em;color:var(--_m)}.ap .ap-card.vuelta{border-color:var(--_a);animation:ap-gi .3s}
+@keyframes ap-gi{from{transform:perspective(700px) rotateX(35deg);opacity:.3}}
+.ap-pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.ap-pp>div{display:grid;gap:9px;align-content:start}.ap .ap-pp .ap-op{min-height:58px;font-size:.94em;padding:9px 12px}
+.ap-sh{animation:ap-sh .35s}@keyframes ap-sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ap-z{margin-top:12px}.ap-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:18px}.ap-bins>div{background:var(--_c);border:1px solid var(--_l);border-radius:var(--_r);padding:10px 14px}.ap-bins h4{margin:0 0 4px}.ap-bins ul{margin:0;padding-left:18px;font-size:.92em;line-height:1.4}.ap .ap-bins li.bad{background:none;color:var(--_no)}
+.ap-ol{margin:12px 0;padding-left:28px}.ap-ol:empty{display:none}.ap-ol li{margin:6px 0;line-height:1.45}.ap-m{display:grid;gap:9px;margin-top:12px}
+.ap .ap-cz{line-height:2.5;margin-top:8px}.ap-cz input{width:var(--w,5em);max-width:100%;min-height:40px;padding:2px 8px;margin:0 2px;border:0;border-bottom:2.5px solid var(--_a);background:var(--_c);text-align:center;font-size:max(16px,1em)!important;border-radius:8px 8px 0 0}.ap-sol{font-weight:700;color:var(--_ok);margin:0 5px}
+.ap .ap-tx{line-height:2.1;margin-top:12px}.ap .ap-tz{display:inline;border:0;background:var(--_c);border-radius:6px;padding:4px 7px;line-height:1.6;text-align:left;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ap .ap-tz:hover:enabled{box-shadow:0 0 0 1.5px var(--_a)}.ap .ap-tz.ok{background:var(--_okb)}.ap-tz del{color:var(--_no)}.ap-tz ins{color:var(--_ok);font-weight:700;text-decoration:none}
+.ap-hc{border-left:4px solid var(--_a);background:var(--_c);border-radius:4px var(--_r) var(--_r) 4px;padding:12px 16px;line-height:1.55}.ap-hc>b{font-size:.86em;color:var(--_a)}
+.ap-ps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:22px}
+.ap-ck{list-style:none;padding:0;margin:6px 0}.ap-ck label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--_l);cursor:pointer;line-height:1.45}.ap-ck input{width:22px;height:22px;flex:none;accent-color:var(--_a);margin:1px 0 0}.ap .n{margin-top:12px;font-weight:650}
+/* circuito y centro de práctica */
+.ap-cir{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ap-cir i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--_l);color:var(--_m);background:var(--_c)}.ap-cir i.on{border-color:var(--_a);color:var(--_a);box-shadow:0 0 0 2px var(--_a)}.ap-cir i.ya{background:var(--_a);border-color:var(--_a);color:var(--_ai)}.ap-cir .ap-i{width:17px;height:17px}.ap .ap-paso{font-size:.92em;color:var(--_m);margin-bottom:16px}
+.ap-modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.ap .ap-modo{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:4px 12px;text-align:left;padding:16px;border-radius:calc(var(--_r) + 2px);border:1.5px solid var(--_l);background:var(--_c)}.ap .ap-modo .ap-i{width:24px;height:24px;color:var(--_a);grid-row:1/3}.ap .ap-modo b{font-family:var(--_h);font-size:1.05em;line-height:1.3}.ap .ap-modo span{font-size:.88em;color:var(--_m);line-height:1.45}.ap .ap-modo:hover{border-color:var(--_a)}.ap .ap-modo[aria-pressed=true]{border-color:var(--_a);box-shadow:inset 0 0 0 1.5px var(--_a)}
+.ap-cfg{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;margin:18px 0}.ap-cfg .ap-rw{margin:0}.ap-cfg .ap-ay{flex-basis:100%}.ap-cfg .ap-ay:empty{display:none}.ap-fl{display:grid;gap:6px;font-size:.92em;font-weight:600}.ap-fl select{min-height:46px;border-radius:var(--_r);border:1.5px solid var(--_l);background:var(--_c);padding:6px 12px;max-width:min(320px,80vw);font-size:16px}
+.ap-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--_p);border:1px solid var(--_l);border-radius:var(--_r);padding:3px}.ap .ap-seg button{min-width:44px;min-height:40px;padding:4px 12px;border:0;border-radius:calc(var(--_r) - 4px);background:none;font-weight:600}.ap .ap-seg button[aria-pressed=true]{background:var(--_a);color:var(--_ai)}.ap .ap-seg button.good{box-shadow:inset 0 0 0 2px var(--_ok);background:var(--_okb);color:var(--_ok)}.ap .ap-seg button.bad{background:var(--_nob);color:var(--_no)}
+/* talleres */
+.ap-tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.ap .ap-tc{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:start;text-align:left;padding:18px;border-radius:calc(var(--_r) + 4px);border:1px solid var(--_l);background:var(--_c);color:var(--_i);text-decoration:none;transition:transform .2s,border-color .2s}.ap .ap-tc:hover{border-color:var(--_a);transform:translateY(-2px)}.ap .ap-tc b{font-family:var(--_h);font-size:1.08em;line-height:1.3}.ap .ap-tc>span:last-child{color:var(--_m);font-size:.9em;line-height:1.45;grid-column:2}
+.ap-tg{grid-row:1/3;width:46px;height:46px;border-radius:13px;background:var(--_p);color:var(--_a);display:grid;place-items:center;font-weight:750;font-family:var(--_h);font-size:1.05em}.ap-tg.largo{font-size:.8em;letter-spacing:-.02em}.ap-tg svg{width:25px;height:25px}
+.ap-th{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}.ap-th+.ap-ay{margin-bottom:14px;max-width:70ch}
+.ap-esc{display:grid;margin-top:14px}.ap-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--_l)}.ap-fila>span{font-weight:600;line-height:1.35;flex:1 1 170px}.ap .ap-tot{margin-top:14px;line-height:1.5}
+.ap-num{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ap-num input{width:130px;min-height:48px;font-size:1.15em!important;text-align:center;border-radius:var(--_r);border:1.5px solid var(--_l);background:var(--_c)}
+.ap-rit{display:grid;justify-items:center;gap:18px;text-align:center}.ap .ap-pulso{width:180px;height:180px;border-radius:50%;border:4px solid var(--_a);background:var(--_c);display:grid;place-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}.ap-pulso b{font:700 3.1em/1 var(--_h);font-variant-numeric:tabular-nums}.ap-pulso span{font-size:.85em;color:var(--_m)}.ap-pulso.lat{animation:ap-la .22s}@keyframes ap-la{40%{transform:scale(.93)}}
+.ap-esca{position:relative;width:min(340px,100%);height:10px;border-radius:5px;background:var(--_l)}.ap-esca i{position:absolute;inset:0 auto;background:var(--_ok);border-radius:5px}.ap-esca u{position:absolute;top:-5px;left:0;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--_i);transition:left .15s}
+/* tapar */
+.ap-tp{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;background:none;padding:0 6px;font:inherit;font-size:.88em;color:var(--_m);cursor:pointer}.ap-tp:hover,.ap-tp[aria-pressed=true]{color:var(--_a)}
+.ap-tapada{cursor:pointer;color:transparent!important;background-image:repeating-linear-gradient(-45deg,var(--ap-line,#ddd) 0 7px,var(--ap-pan,#eee) 7px 14px)!important;user-select:none;-webkit-user-select:none}.ap-tapada *{color:transparent!important;background:none!important;border-color:transparent!important;pointer-events:none}
+/* subrayador */
+mark.ap-hl,q.ap-hl{color:#1c2230!important}mark.ap-hl{border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ap-hl-y{background:#ffe57a!important}.ap-hl-g{background:#b6efc2!important}.ap-hl-p{background:#ffc4dc!important}.ap-hl-b{background:#b3dcff!important}
+.ap-tapada mark.ap-hl,.tapa :is(td,li):not(.ver) mark.ap-hl{color:transparent!important;background:none!important}
+.ap-hlt{position:absolute;z-index:120;display:flex;gap:4px;padding:6px;border-radius:14px;background:var(--_i);color:var(--_c);box-shadow:0 10px 30px #0005}.ap-hlt[hidden]{display:none}.ap-hlt button{min-width:40px;height:40px;border:0;border-radius:10px;background:none;color:inherit;font:600 14px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 8px}.ap-hlt button[hidden]{display:none}.ap-hlt button:hover{background:#8885}.ap-hlt i{width:24px;height:24px;border-radius:50%}
+/* respaldo */
+dialog.ap-dlg{display:none;border:0;padding:0;border-radius:calc(var(--_r) + 8px);background:var(--_c);color:var(--_i);width:min(560px,calc(100vw - 24px));max-width:none;max-height:min(86vh,760px);margin:auto;overflow:hidden;box-shadow:0 24px 70px #0006;font-size:16px;line-height:1.5}dialog.ap-dlg[open]{display:flex;flex-direction:column}dialog.ap-dlg::backdrop{background:#0a1018a8}
+.ap-dh{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 12px 22px;border-bottom:1px solid var(--_l)}.ap-dh h2{font:650 1.3em/1.2 var(--_h);margin:0}.ap .ap-x{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:26px;line-height:1}.ap .ap-x:hover{background:var(--_p)}
+.ap-dc{overflow-y:auto;padding:18px 22px 24px;display:grid;gap:26px}.ap-dc section{display:grid;gap:8px;min-width:0}.ap-dc section>.ap-rw{margin-top:6px}.ap-dc h3{font-size:1.1em}.ap-dc textarea{width:100%;border-radius:var(--_r);border:1.5px solid var(--_l);background:var(--_p);padding:10px 12px;font:14px/1.4 ui-monospace,Consolas,monospace;resize:vertical}.ap-dc [role=status]:not(:empty){font-weight:550}
+.ap-res{list-style:none;margin:4px 0;padding:0;font-weight:400}.ap-res li{display:flex;flex-wrap:wrap;gap:0 10px;padding:6px 0;border-bottom:1px solid var(--_l);margin:0}.ap-res b{min-width:150px}.ap-res span{color:var(--_m);font-size:.93em}
+.ap-aviso{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:200;background:var(--_a);color:var(--_ai);padding:12px 22px;border-radius:30px;font-weight:650;box-shadow:0 8px 30px #0005}
+.ap-firma{color:var(--_m);font-size:.86rem;line-height:1.5}
+.ap-firma a,.ap-firma button{font:inherit;color:inherit;background:none;border:0;padding:10px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ap-firma :is(a,button):hover{color:var(--_a)}
+.ap :focus-visible,.ap-tp:focus-visible,.ap-hlt :focus-visible,mark.ap-hl:focus-visible,.ap-firma :focus-visible{outline:3px solid var(--_a);outline-offset:2px}
+@media(max-width:640px){.ap-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--ap-sang,0px)*-1);padding:3px var(--ap-sang,0px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ap-tabs::-webkit-scrollbar{display:none}.ap .ap-tab{white-space:nowrap;flex:none}.ap-box{padding:18px 14px 20px}.ap .ap-pp .ap-op{padding:8px 10px;font-size:.88em}.ap-pp{gap:8px}.ap-modos{grid-template-columns:1fr 1fr;gap:9px}.ap .ap-modo{padding:13px;grid-template-columns:1fr}.ap .ap-modo .ap-i{grid-row:auto}.ap .ap-modo span{font-size:.82em}.ap-res b{min-width:0;flex-basis:100%}}
+@media print{.ap-act,.ap-tp,.ap-hlt{display:none!important}}
+@media(prefers-reduced-motion:reduce){.ap *{animation:none!important;transition:none!important}}
 </style>
 <script>
 /* JS disponible: modo app. Si la app no termina de iniciar, volver a modo lectura. */
@@ -651,7 +736,7 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
   <nav class="topnav" aria-label="Secciones principales">
     <a href="#inicio" data-view="inicio"><svg width="17" height="17"><use href="#i-home"/></svg>Inicio</a>
     <a href="#estudiar" data-view="estudiar"><svg width="17" height="17"><use href="#i-book"/></svg>Estudiar</a>
-    <a href="#repaso" data-view="repaso"><svg width="17" height="17"><use href="#i-bolt"/></svg>Repaso rápido</a>
+    <a href="#repaso" data-view="repaso"><svg width="17" height="17"><use href="#i-compass"/></svg>Talleres</a>
     <a href="#practicar" data-view="practicar"><svg width="17" height="17"><use href="#i-target"/></svg>Practicar</a>
     <a href="#cuaderno" data-view="cuaderno"><svg width="17" height="17"><use href="#i-note"/></svg>Mi cuaderno</a>
   </nav>
@@ -665,7 +750,7 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
 <nav class="bottomnav" aria-label="Navegación inferior">
   <a href="#inicio" data-view="inicio"><svg><use href="#i-home"/></svg>Inicio</a>
   <a href="#estudiar" data-view="estudiar"><svg><use href="#i-book"/></svg>Estudiar</a>
-  <a href="#repaso" data-view="repaso"><svg><use href="#i-bolt"/></svg>Repaso</a>
+  <a href="#repaso" data-view="repaso"><svg><use href="#i-compass"/></svg>Talleres</a>
   <a href="#practicar" data-view="practicar"><svg><use href="#i-target"/></svg>Practicar</a>
   <a href="#cuaderno" data-view="cuaderno"><svg><use href="#i-note"/></svg>Cuaderno</a>
 </nav>
@@ -686,6 +771,8 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
       <button data-lh="1.55" aria-pressed="false">Compacto</button><button data-lh="1.7" aria-pressed="true">Normal</button><button data-lh="1.95" aria-pressed="false">Amplio</button>
     </div></div>
   <p class="muted" style="font-size:.82rem;margin-bottom:0">Tip: seleccioná cualquier texto del resumen para <b>subrayarlo</b> con colores y guardarlo en tu cuaderno. Todo se guarda en este navegador.</p>
+  <button type="button" class="btn small" data-respaldo style="margin-top:12px;width:100%">Pasar mi progreso a otro navegador</button>
+  <p class="ap-firma" style="margin:10px 0 0">Hecho por Simón Moreno</p>
 </div>
 
 <!-- ================= BUSCADOR ================= -->
@@ -722,20 +809,18 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
     <div class="hero-grid">
       <div>
         <span class="eyebrow"><svg width="15" height="15"><use href="#i-clock"/></svg> Final escrito · individual · opción múltiple</span>
-        <h1 id="homeTitle">Todo PIAS, ordenado para aprobar el final</h1>
+        <h1 id="homeTitle">Todo PIAS, ordenado para el final</h1>
         <p>Resumen de toda la materia construido a partir de las hojas de ruta, la bibliografía, las claves de respuesta y los parciales anteriores. Subrayá, guardá lo importante y practicá con preguntas como las del examen.</p>
         <div class="hero-cta">
-          <a class="btn light" href="#estudiar">Empezar a estudiar</a>
-          <a class="btn glass" href="#practicar">Hacer un simulacro</a>
+          <a class="btn light" id="seguir" href="#estudiar">Empezar a estudiar</a>
+          <a class="btn glass" href="#practicar">Practicar</a>
         </div>
       </div>
-      <div>
-        <div class="countdown" id="countdown" aria-live="off">
-          <div><b id="cdD">–</b><span>días</span></div><div><b id="cdH">–</b><span>horas</span></div>
-          <div><b id="cdM">–</b><span>min</span></div><div><b id="cdS">–</b><span>seg</span></div>
-        </div>
-        <p class="exam-meta">Lunes 21 de diciembre · 13:30 h · Sedes Ayacucho y Martilleros<br>50 preguntas · 90 minutos</p>
-      </div>
+      <figure class="bosque">
+        <figcaption>Tu evidencia, tema por tema</figcaption>
+        <div id="bosque"></div>
+        <p>Cada línea es un tema. Se achica y se aleja del 0 cuando lo estudiás y practicás.</p>
+      </figure>
     </div>
   </div>
 
@@ -792,7 +877,7 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
   <nav class="quick-links" aria-label="Atajos de estudio">
     <a class="ql reveal" href="#estudiar/t9"><span class="ico" style="background:var(--p1-soft);color:var(--p1)"><svg><use href="#i-layers"/></svg></span><b>Diseños de estudio</b><small>El tema que más preguntas reparte en la Parte 1.</small></a>
     <a class="ql reveal" href="#repaso/wizard"><span class="ico" style="background:var(--brand-soft);color:var(--brand)"><svg><use href="#i-compass"/></svg></span><b>¿Qué diseño es?</b><small>Asistente paso a paso para identificar el diseño de un resumen.</small></a>
-    <a class="ql reveal" href="#repaso/flash"><span class="ico" style="background:var(--p2-soft);color:var(--p2)"><svg><use href="#i-repeat"/></svg></span><b>Tarjetas de memoria</b><small>Conceptos clave para dar vuelta y repasar.</small></a>
+    <a class="ql reveal" href="#practicar/cards"><span class="ico" style="background:var(--p2-soft);color:var(--p2)"><svg><use href="#i-repeat"/></svg></span><b>Tarjetas de memoria</b><small id="hoyTarj">Conceptos clave para dar vuelta y repasar.</small></a>
     <a class="ql reveal" href="#practicar"><span class="ico" style="background:var(--accent-soft);color:var(--accent)"><svg><use href="#i-clock"/></svg></span><b>Simulacro de 90 min</b><small>50 preguntas con las mismas reglas de aprobación.</small></a>
   </nav>
 
@@ -1513,35 +1598,15 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
      ===================================================== -->
 <section class="view" id="view-repaso" aria-labelledby="repTitle">
 <div class="wrap">
-  <div class="section-title" style="margin-top:6px"><div><h2 id="repTitle">Repaso rápido</h2><p>Herramientas para los últimos días: tarjetas, asistente de diseños, clasificador de variables y la hoja de 5 minutos.</p></div></div>
+  <div class="section-title" style="margin-top:6px"><div><h2 id="repTitle">Talleres</h2><p>Ejercicios prácticos para entrenar el ojo: reconocer diseños, clasificar variables, leer resultados y más.</p></div></div>
   <div class="seg" role="tablist" aria-label="Herramientas de repaso" id="repTabs" style="margin-bottom:18px">
-    <button role="tab" data-rt="flash" aria-pressed="true">Tarjetas</button>
+    <button role="tab" data-rt="talleres" aria-pressed="true">Todos</button>
     <button role="tab" data-rt="wizard" aria-pressed="false">¿Qué diseño es?</button>
     <button role="tab" data-rt="drill" aria-pressed="false">Clasificar variables</button>
     <button role="tab" data-rt="sheet" aria-pressed="false">Hoja de 5 minutos</button>
   </div>
 
-  <div class="rt" id="rt-flash">
-    <div class="row" style="margin-bottom:8px">
-      <div class="field" style="margin:0;min-width:220px"><label for="fcTopic" class="sr-only">Tema de las tarjetas</label>
-        <select id="fcTopic"><option value="all">Todos los temas</option></select></div>
-      <button class="btn small" id="fcShuffle"><svg><use href="#i-repeat"/></svg>Mezclar</button>
-      <button class="btn small ghost" id="fcOnlyHard">Solo las que marqué “repasar”</button>
-    </div>
-    <div class="fc-stage">
-      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Tarjeta. Presioná Enter o espacio para dar vuelta">
-        <div class="face front"><span class="chip topic-tag" id="fcTag"></span><h3 id="fcFront"></h3><span class="hint">Tocá o presioná espacio para ver la respuesta</span></div>
-        <div class="face back"><div id="fcBack"></div></div>
-      </div>
-    </div>
-    <div class="fc-controls">
-      <button class="btn" id="fcPrev" aria-label="Tarjeta anterior">← Anterior</button>
-      <button class="btn" id="fcAgain" style="border-color:var(--bad);color:var(--bad)">Repasar de nuevo</button>
-      <button class="btn" id="fcKnow" style="border-color:var(--ok);color:var(--ok)">¡La sé!</button>
-      <button class="btn" id="fcNext" aria-label="Tarjeta siguiente">Siguiente →</button>
-    </div>
-    <p class="fc-count" id="fcCount" aria-live="polite"></p>
-  </div>
+  <div class="rt" id="rt-talleres"><div id="talleres"></div></div>
 
   <div class="rt" id="rt-wizard" hidden>
     <div class="grid g2" style="align-items:start">
@@ -1602,7 +1667,9 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
 <section class="view" id="view-practicar" aria-labelledby="pracTitle">
 <div class="wrap" id="practiceWrap">
   <div id="practiceHome">
-    <div class="section-title" style="margin-top:6px"><div><h2 id="pracTitle">Practicar opción múltiple</h2><p>Preguntas originales con el formato del final, basadas en la bibliografía, las claves de respuesta y los parciales anteriores. Cada una tiene su explicación.</p></div></div>
+    <div class="section-title" style="margin-top:6px"><div><h2 id="pracTitle">Practicar</h2><p>Mezclá temas y tipos de ejercicio. Para practicar un solo tema, entrá al tema y bajá hasta el final.</p></div></div>
+    <div id="hub"></div>
+    <div class="section-title"><div><h2>Como en el examen</h2><p>Preguntas originales con el formato del final, basadas en la bibliografía y los parciales anteriores. Cada una tiene su explicación.</p></div></div>
     <div class="mode-grid">
       <article class="mode feature">
         <span class="ico" style="background:linear-gradient(135deg,var(--p1),var(--p2))"><svg><use href="#i-clock"/></svg></span>
@@ -1640,7 +1707,7 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
 <section class="view" id="view-cuaderno" aria-labelledby="nbTitle">
 <div class="wrap">
   <div class="section-title" style="margin-top:6px"><div><h2 id="nbTitle">Mi cuaderno</h2><p>Todo lo que subrayaste, los conceptos que marcaste con ★ y tus notas, en un solo lugar.</p></div>
-    <div class="row no-print"><button class="btn small" id="exportNb"><svg><use href="#i-down"/></svg>Descargar .txt</button><button class="btn small ghost" id="clearNb"><svg><use href="#i-trash"/></svg>Borrar todo</button></div></div>
+    <div class="row no-print"><button class="btn small" id="exportNb"><svg><use href="#i-down"/></svg>Descargar .txt</button><button class="btn small" data-respaldo>Pasar a otro navegador</button><button class="btn small ghost" id="clearNb"><svg><use href="#i-trash"/></svg>Borrar todo</button></div></div>
   <div class="grid g2" style="align-items:start">
     <div>
       <div class="row" style="margin-bottom:6px"><h3 style="font-size:1.15rem">Subrayados</h3><span class="spacer"></span>
@@ -1662,9 +1729,540 @@ if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh'
 </div>
 </section>
 
+<footer class="wrap pie no-print"><div class="ap-firma"><span>Hecho por Simón Moreno</span> · <button type="button" data-respaldo>Pasar mi progreso a otro navegador</button><a data-portada hidden>Otras materias</a></div></footer>
 </main>
 
 <script>
+/* ===========================================================
+   Módulo común de los apuntes (PIAS, NCD, Desgaste)
+   Motor de actividades, talleres, tapar cuadros, subrayador y respaldo.
+   Todo el texto de los datos se trata como HTML ya escapado.
+   =========================================================== */
+window.AP = (function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const plano = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.textContent; };
+const nor = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const mez = a => { a = a.slice(); for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uno = a => a[Math.random() * a.length | 0];
+const ent = (a, b) => a + (Math.random() * (b - a + 1) | 0);
+const dia = (m = 0) => { const d = new Date(); d.setDate(d.getDate() + m); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const el = (tag, cls, html) => { const x = document.createElement(tag); if (cls) x.className = cls; if (html != null) x.innerHTML = html; return x; };
+const boton = (txt, sec, f) => { const b = el('button', 'ap-bt' + (sec ? ' sec' : ''), txt); b.type = 'button'; b.onclick = f; return b; };
+const foco = x => x && x.focus({ preventScroll: true });
+const aLaVista = x => { if (x.getBoundingClientRect().top < 70) { const y = x.getBoundingClientRect().top + scrollY - 130; scrollTo({ top: y }); } };
+const TR = {
+  mc: 'M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10', vf: 'M4 12l4 4 6-9M15 9l5 6M20 9l-5 6', pares: 'M4 7h5M4 17h5M15 7h5M15 17h5M9 7l6 10M9 17l6-10',
+  clasif: 'M4 5h16M6 5v5h5V5M13 5v5h5V5M4 20h16M4 14h16', orden: 'M5 6h1v5M4 20h3l-3-4h3M11 8h9M11 17h9', cloze: 'M4 8h7M15 8h5M4 16h3M11 16h9M11 19h9',
+  error: 'M12 4l9 16H3zM12 10v4M12 17v.2', caso: 'M6 3h9l4 4v14H6zM9 12h7M9 16h5', cards: 'M4 8h12v12H4zM8 8V4h12v12h-4', oral: 'M9 4h6v9H9zM6 11a6 6 0 0 0 12 0M12 17v4',
+  circuito: 'M5 12a7 7 0 0 1 12-5l2 2M19 12a7 7 0 0 1-12 5l-2-2M19 5v4h-4M5 19v-4h4', taller: 'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-2.500 2.500-2.500-.500-.500-2.500z'
+};
+const icono = k => `<svg class="ap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${TR[k] || TR.mc}"/></svg>`;
+const NOMBRE = { mc: 'Opción múltiple', vf: 'Verdadero o falso', pares: 'Parejas', clasif: 'Clasificar', orden: 'Ordenar', cloze: 'Completar', error: 'Encontrá el error', caso: 'Caso por pasos', cards: 'Tarjetas', oral: 'Oral' };
+const ORDEN = Object.keys(NOMBRE);
+
+/* atajos para escribir actividades: cloze con {respuesta|alternativa} y errores con [mal=>bien] */
+const Z = (t, s, e) => ({ t, x: s.split(/(\{[^}]+\})/).filter(Boolean).reduce((a, p) => { const m = p.match(/^\{(.+)\}$/); if (m) { if (!a.length || a[a.length - 1][1]) a.push(['', m[1]]); else a[a.length - 1][1] = m[1]; } else a.push([p]); return a; }, []), e });
+const X = (s, e) => ({ s: s.split(/(\[[^\]]+=>[^\]]+\])/).filter(Boolean).map(p => { const m = p.match(/^\[(.+)=>(.+)\]$/); return m ? [m[1], m[2]] : p; }), e });
+const VF = (q, v, e) => ({ q, v: !!v, e });
+
+/* ===========================================================
+   MOTOR DE ACTIVIDADES
+   ctx: { S:()=>estado con act y srs, save, link(n)->{href,t}, unidad:'Núcleo', resp(x,ok) }
+   Firma común de cada actividad: (caja, datos, id, done)
+   =========================================================== */
+function motor(ctx) {
+  const S = () => ctx.S();
+  const cab = (i, t, x = '') => `<div class="ap-cab"><span>${i} de ${t}</span><i class="ap-av"><u style="width:${(i - 1) / t * 100}%"></u></i><span>${x}</span></div>`;
+  const nl = n => { const l = n != null && ctx.link(n); return l ? ` <a class="ap-nl" href="${l.href}">${esc(l.t)}</a>` : ''; };
+  const marca = (id, ok, tot) => { if (!id || !tot) return; const b = S().act[id]; if (!b || ok / tot >= b.ok / b.tot) S().act[id] = { ok, tot }; ctx.save(); };
+
+  function fin(c, ok, tot, otra, ex = '', id, done) {
+    marca(id, ok, tot);
+    if (done) return done(ok, tot);
+    const r = tot ? ok / tot : 0;
+    c.innerHTML = `<div class="ap-fin"><div class="ap-aro" style="--v:${Math.round(r * 100)}"><b>${ok}/${tot}</b></div><div><h3 tabindex="-1">${r === 1 ? 'Todo bien' : r >= .7 ? 'Vas bien' : 'A repasar'}</h3><p>${r === 1 ? 'Probá contarlo en voz alta con una pregunta de oral.' : r >= .7 ? 'Repasá lo que falló y seguí.' : 'Conviene releer el tema antes de volver a intentar.'}</p></div></div>${ex}<div class="ap-rw"></div>`;
+    $('.ap-rw', c).append(boton('Empezar de nuevo', false, otra));
+    foco($('h3', c));
+  }
+
+  /* opción múltiple y verdadero/falso: {q,o:[correcta,…],e} o {q,v,e} */
+  function preg(c, Q, id, done) {
+    let i = 0, ok = 0; const mal = [], L = mez(Q);
+    const va = () => {
+      const x = L[i], vf = 'v' in x, O = vf ? [['Verdadero', x.v], ['Falso', !x.v]] : mez(x.o.map((o, j) => [o, j === 0]));
+      c.innerHTML = cab(i + 1, L.length, ok ? ok + ' bien' : '') + `<p class="ap-q">${x.q}</p><div class="ap-ops${vf ? ' vf' : ''}">` + O.map((o, j) => `<button type="button" class="ap-op">${vf ? '' : `<i>${'abcdef'[j]}</i>`}<span>${o[0]}</span></button>`).join('') + '</div><div role="status"></div>';
+      const B = $$('.ap-op', c);
+      B.forEach((b, j) => b.onclick = () => {
+        const g = O[j][1]; if (g) ok++; else mal.push(x);
+        if (ctx.resp) ctx.resp(x, g);
+        B.forEach((d, m) => { d.disabled = true; if (O[m][1]) { d.classList.add('good'); d.insertAdjacentHTML('beforeend', '<small>Correcta</small>'); } else if (m === j) { d.classList.add('bad'); d.insertAdjacentHTML('beforeend', '<small>Tu respuesta</small>'); } });
+        const st = $('[role=status]', c);
+        st.innerHTML = `<div class="ap-fb"><strong>${g ? 'Bien.' : 'No es esa.'}</strong> ${x.e || ''}${nl(x.n)}</div><div class="ap-rw"></div>`;
+        const s = boton(i + 1 < L.length ? 'Siguiente' : done ? 'Seguir' : 'Ver resultado', false, () => {
+          i++;
+          if (i < L.length) { va(); aLaVista(c); foco($('.ap-op', c)); return; }
+          fin(c, ok, L.length, () => preg(c, Q, id), mal.length ? '<h4>Para repasar</h4><ul class="ap-ul">' + mal.map(m => `<li>${m.q} <strong>${'v' in m ? (m.v ? 'Verdadero' : 'Falso') : m.o[0]}.</strong>${nl(m.n)}</li>`).join('') + '</ul>' : '', id, done);
+          if (mal.length && !done) $('.ap-rw', c).append(boton('Solo las que fallé', true, () => preg(c, mal)));
+        });
+        $('.ap-rw', st).append(s); foco(s);
+      });
+    };
+    va();
+  }
+
+  /* tarjetas con repetición espaciada: C = [{n,c:[frente,dorso],k}] */
+  function tarj(c, C, otra) {
+    const L = mez(C), tot = L.length, rep = new Set(); let i = 0, bien = 0;
+    const va = () => {
+      if (i >= L.length) { ctx.save(); return fin(c, bien, tot, otra || (() => tarj(c, C)), '<p>Las que no sabías vuelven mañana. Las otras, más adelante.</p>'); }
+      const x = L[i], l = ctx.link(x.n);
+      c.innerHTML = cab(i + 1, L.length, l ? esc(l.t) : '') + `<button type="button" class="ap-card"><b>${x.c[0]}</b><small>Pensá la respuesta y tocá para verla</small></button><div class="ap-rw"></div>`;
+      const b = $('.ap-card', c);
+      b.onclick = () => {
+        if (b.dataset.r) return; b.dataset.r = 1; b.classList.add('vuelta');
+        b.innerHTML = `<small>${x.c[0]}</small><span aria-live="polite">${x.c[1]}</span>`;
+        [['No la sabía', 0], ['Dudé', 1], ['La sabía', 2]].forEach(([t, v]) => $('.ap-rw', c).append(boton(t, v !== 2, () => {
+          const o = S().srs[x.k] || { b: 0 };
+          if (!rep.has(x.k)) { o.b = v === 0 ? 0 : v === 1 ? Math.max(1, o.b) : Math.min(5, o.b + 1); o.d = dia([1, 2, 4, 8, 15, 30][o.b]); S().srs[x.k] = o; if (v === 2) bien++; }
+          if (v === 0 && !rep.has(x.k)) { rep.add(x.k); L.push(x); }
+          ctx.save(); i++; va(); foco($('.ap-card', c));
+        })));
+      };
+    };
+    va();
+  }
+
+  const sacude = (B, cls = 'bad') => B.forEach(x => { x.classList.remove('ap-sh'); void x.offsetWidth; x.classList.add('ap-sh', cls); setTimeout(() => x.classList.remove('ap-sh', cls), 450); });
+  const sig = (i, n, done) => i + 1 < n ? 'Siguiente' : done ? 'Seguir' : 'Ver resultado';
+
+  /* parejas: [{t,p:[[a,b],…]}] */
+  function pares(c, P, id, done) {
+    let i = 0, ok = 0; const tot = P.reduce((a, p) => a + p.p.length, 0);
+    const va = () => {
+      const p = P[i], err = new Set(); let n = 0;
+      c.innerHTML = (P.length > 1 ? cab(i + 1, P.length) : '') + `<h3>${esc(p.t || 'Uní las parejas')}</h3><p class="ap-ay">Tocá uno de la izquierda y después su pareja.</p><div class="ap-pp"><div></div><div></div></div><div class="ap-rw"></div>`;
+      const [a, b] = $$('.ap-pp>div', c);
+      const mk = (j, s, d) => { const x = el('button', 'ap-op', `<span>${p.p[j][s]}</span>`); x.type = 'button'; x._j = j; x.setAttribute('aria-pressed', 'false'); d.append(x); return x; };
+      const ix = p.p.map((_, j) => j), A = mez(ix).map(j => mk(j, 0, a)), B = mez(ix).map(j => mk(j, 1, b));
+      const quita = x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); };
+      const pr = () => {
+        const l = A.find(x => x.classList.contains('sel')), r = B.find(x => x.classList.contains('sel')); if (!l || !r) return;
+        quita(l); quita(r);
+        if (l._j === r._j || p.p[l._j][1] === p.p[r._j][1]) {
+          if (l._j !== r._j) { const o = B.find(x => x._j === l._j); if (o) o._j = r._j; r._j = l._j; }
+          [l, r].forEach(x => { x.classList.add('hit'); x.disabled = true; }); n++; if (!err.has(l._j)) ok++;
+          if (n === p.p.length) { const s = boton(sig(i, P.length, done), false, () => { i++; i < P.length ? va() : fin(c, ok, tot, () => pares(c, P, id), '', id, done); }); $('.ap-rw', c).append(s); foco(s); }
+        } else { err.add(l._j); sacude([l, r]); }
+      };
+      [A, B].forEach(G => G.forEach(x => x.onclick = () => { const w = x.classList.contains('sel'); G.forEach(quita); if (!w) { x.classList.add('sel'); x.setAttribute('aria-pressed', 'true'); } pr(); }));
+    };
+    va();
+  }
+
+  /* clasificar: [{t,c:[categorías],i:[[texto,idx],…],e}] */
+  function clasif(c, C, id, done) {
+    let i = 0, ok = 0; const tot = C.reduce((a, x) => a + x.i.length, 0);
+    const va = () => {
+      const x = C[i], L = mez(x.i); let j = 0, aviso = '';
+      c.innerHTML = (C.length > 1 ? cab(i + 1, C.length) : '') + `<h3>${esc(x.t)}</h3><div class="ap-z"></div><div class="ap-bins">${x.c.map(k => `<div><h4>${esc(k)}</h4><ul></ul></div>`).join('')}</div>`;
+      const z = $('.ap-z', c);
+      const it = () => {
+        if (j >= L.length) {
+          z.innerHTML = aviso + (x.e ? `<div class="ap-fb">${x.e}</div>` : '') + '<div class="ap-rw"></div>';
+          const s = boton(sig(i, C.length, done), false, () => { i++; i < C.length ? va() : fin(c, ok, tot, () => clasif(c, C, id), '', id, done); });
+          $('.ap-rw', z).append(s); foco(s); return;
+        }
+        z.innerHTML = `<p class="ap-q" aria-live="polite">${L[j][0]}</p><div class="ap-rw"></div><div role="status">${aviso}</div>`;
+        x.c.forEach((k, m) => $('.ap-rw', z).append(boton(esc(k), true, () => {
+          const [t, g] = L[j], li = el('li', g === m ? '' : 'bad', t); if (g === m) ok++;
+          $$('.ap-bins ul', c)[g].append(li);
+          aviso = g === m ? '' : `<div class="ap-fb">«${t}» iba en <strong>${esc(x.c[g])}</strong>.</div>`; j++; it(); foco($('.ap-bt', z));
+        })));
+      };
+      it();
+    };
+    va();
+  }
+
+  /* ordenar: [{t,i:[…en orden…],e}] */
+  function orden(c, O, id, done) {
+    let i = 0, ok = 0; const tot = O.reduce((a, o) => a + o.i.length, 0);
+    const va = () => {
+      const o = O[i]; let n = 0, f = false;
+      c.innerHTML = (O.length > 1 ? cab(i + 1, O.length) : '') + `<h3>${esc(o.t)}</h3><p class="ap-ay">Tocalos en el orden correcto.</p><ol class="ap-ol"></ol><div class="ap-m"></div><div class="ap-rw"></div>`;
+      mez(o.i.map((t, j) => [t, j])).forEach(([t, j]) => {
+        const b = el('button', 'ap-op', `<span>${t}</span>`); b.type = 'button';
+        b.onclick = () => {
+          if (j !== n && o.i[n] !== t) { f = true; sacude([b]); return; }
+          b.remove(); $('.ap-ol', c).append(el('li', '', t)); if (!f) ok++; f = false; n++;
+          if (n === o.i.length) { if (o.e) $('.ap-m', c).innerHTML = `<div class="ap-fb">${o.e}</div>`; const s = boton(sig(i, O.length, done), false, () => { i++; i < O.length ? va() : fin(c, ok, tot, () => orden(c, O, id), '', id, done); }); $('.ap-rw', c).append(s); foco(s); }
+          else foco($('.ap-m .ap-op', c));
+        };
+        $('.ap-m', c).append(b);
+      });
+    };
+    va();
+  }
+
+  /* completar: [{t,x:[[texto,'resp|alternativa'],…],e}] */
+  const num = s => nor(s).replace(/[%\s.]/g, '').replace(/[–—]/g, '-');
+  function cloze(c, C, id, done) {
+    c.innerHTML = C.map(k => `<h3>${esc(k.t || 'Completá')}</h3><p class="ap-cz">${k.x.map(([a, r]) => a + (r ? `<input data-r="${esc(r)}" style="--w:${Math.min(16, Math.max(4, r.split('|')[0].length + 2.5))}ch" aria-label="Completar" autocomplete="off" autocapitalize="off" spellcheck="false">` : '')).join('')}</p>`).join('') + '<div role="status"></div><div class="ap-rw"></div>';
+    const I = $$('input', c), rw = $('.ap-rw', c);
+    const b = boton('Corregir', false, () => {
+      let ok = 0;
+      I.forEach(x => { const g = x.dataset.r.split('|').some(r => num(r) === num(x.value)); x.disabled = true; x.classList.add(g ? 'good' : 'bad'); if (g) ok++; else x.insertAdjacentHTML('afterend', `<span class="ap-sol">${esc(x.dataset.r.split('|')[0])}</span>`); });
+      marca(id, ok, I.length);
+      $('[role=status]', c).innerHTML = `<div class="ap-fb"><strong>${ok} de ${I.length}.</strong> ${C.map(k => k.e || '').join(' ')}</div>`;
+      b.remove(); const s = boton(done ? 'Seguir' : 'Empezar de nuevo', false, () => done ? done(ok, I.length) : cloze(c, C, id)); rw.append(s); foco(s);
+    });
+    rw.append(b);
+    I.forEach((x, k) => x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); I[k + 1] ? I[k + 1].focus() : b.click(); } });
+  }
+
+  /* encontrá el error: [{q,s:[texto | [mal,bien], …],e}] */
+  function error(c, E, id, done) {
+    let i = 0, ok = 0; const cuenta = x => x.s.filter(Array.isArray).length, tot = E.reduce((a, x) => a + cuenta(x), 0);
+    const va = () => {
+      const x = E[i], T = cuenta(x); let n = 0, vidas = 0;
+      const trozos = []; x.s.forEach(s => { if (Array.isArray(s)) trozos.push(s); else (s.match(/[^,.;:]+[,.;:]*\s*/g) || [s]).forEach(p => trozos.push(p)); });
+      c.innerHTML = (E.length > 1 ? cab(i + 1, E.length) : '') + `<h3>Encontrá ${T > 1 ? 'los ' + T + ' errores' : 'el error'}</h3><p class="ap-ay">Tocá la parte del texto que está mal.</p><p class="ap-tx"></p><div role="status"></div><div class="ap-rw"></div>`;
+      const p = $('.ap-tx', c);
+      const cierra = () => { $('[role=status]', c).innerHTML = x.e ? `<div class="ap-fb">${x.e}</div>` : ''; $$('button', p).forEach(b => b.disabled = true); const rw = $('.ap-rw', c); rw.innerHTML = ''; const s = boton(sig(i, E.length, done), false, () => { i++; i < E.length ? va() : fin(c, ok, tot, () => error(c, E, id), '', id, done); }); rw.append(s); foco(s); };
+      trozos.forEach(s => {
+        const mal = Array.isArray(s), txt = mal ? s[0] : s;
+        if (!plano(txt).replace(/[\s.,;:]/g, '')) { p.append(document.createTextNode(plano(txt))); return; }
+        const b = el('button', 'ap-tz', txt); b.type = 'button'; if (mal) b._ok = s[1];
+        b.onclick = () => { if (mal) { b.disabled = true; b.innerHTML = `<del>${s[0]}</del> <ins>${s[1]}</ins>`; b.classList.add('ok'); n++; if (vidas < T) ok++; if (n === T) cierra(); } else { vidas++; sacude([b]); } };
+        p.append(b, ' ');
+      });
+      $('.ap-rw', c).append(boton('Mostrar', true, () => { $$('.ap-tz', p).forEach(b => { if (b._ok && !b.classList.contains('ok')) { b.innerHTML = `<del>${b.innerHTML}</del> <ins>${b._ok}</ins>`; b.classList.add('ok'); } }); cierra(); }));
+    };
+    va();
+  }
+
+  /* caso por pasos: [{q,p:[{q,o:[…],c,e}]}] */
+  function caso(c, K, id, done) {
+    let i = 0, ok = 0; const tot = K.reduce((a, k) => a + k.p.length, 0);
+    const va = () => {
+      const k = K[i]; let j = 0; c.innerHTML = (K.length > 1 ? cab(i + 1, K.length) : '') + `<div class="ap-hc"><b>Caso</b><p>${k.q}</p></div><ol class="ap-ps"></ol><div class="ap-rw"></div>`;
+      const paso = () => {
+        const s = k.p[j], li = el('li', '', `<p class="ap-q">${s.q}</p><div class="ap-ops"></div><div role="status"></div>`); $('.ap-ps', c).append(li);
+        const L = mez(s.o.map((o, m) => [o, m === s.c]));
+        const B = L.map(([o, g]) => { const b = el('button', 'ap-op', `<span>${o}</span>`); b.type = 'button'; b.onclick = () => {
+          if (g) ok++; B.forEach((d, m) => { d.disabled = true; if (L[m][1]) d.classList.add('good'); else if (d === b) d.classList.add('bad'); else d.classList.add('ido'); });
+          $('[role=status]', li).innerHTML = `<div class="ap-fb"><strong>${g ? 'Bien.' : 'No.'}</strong> ${s.e || ''}</div>`; j++;
+          if (j < k.p.length) { paso(); foco($('li:last-child .ap-op', c)); }
+          else { const f = boton(sig(i, K.length, done), false, () => { i++; i < K.length ? va() : fin(c, ok, tot, () => caso(c, K, id), '', id, done); }); $('.ap-rw', c).append(f); foco(f); }
+        }; return b; });
+        $('.ap-ops', li).append(...B);
+      };
+      paso();
+    };
+    va();
+  }
+
+  /* oral: una pregunta con puntos clave {q,c:[…],e} */
+  let reloj;
+  function una(c, x, pie, sigTxt) {
+    clearInterval(reloj); let t0;
+    c.innerHTML = `${pie || ''}<p class="ap-q">${x.q}</p><p class="ap-ay">Contestá en voz alta, como en la mesa. Después compará.</p><div class="ap-rw"></div><div class="r"></div>`;
+    const a = boton('Contar el tiempo', true, () => { if (t0) return; t0 = Date.now(); const p = () => { if (!a.isConnected) return clearInterval(reloj); const s = (Date.now() - t0) / 1000 | 0; a.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; }; p(); reloj = setInterval(p, 1000); });
+    const b = boton('Ver los puntos clave', false, () => {
+      clearInterval(reloj); b.remove(); if (!t0) a.remove(); else a.disabled = true;
+      const r = $('.r', c);
+      r.innerHTML = `<h4>¿Qué dijiste?</h4><ul class="ap-ck">${x.c.map(k => `<li><label><input type="checkbox"><span>${k}</span></label></li>`).join('')}</ul>${x.e ? `<div class="ap-fb"><strong>Para seguir hablando:</strong> ${x.e}</div>` : ''}<p class="n" role="status"></p><div class="ap-rw"></div>`;
+      const n = () => { const k = $$('input:checked', r).length; $('.n', r).textContent = `${k} de ${x.c.length} puntos`; return k; };
+      r.onchange = n; n(); $('.ap-rw', r).append(boton(sigTxt, false, () => c._ok(n(), x.c.length)));
+    });
+    $('.ap-rw', c).append(a, b);
+  }
+  function oral(c, Q, id, done) {
+    let i = 0, ok = 0, tot = 0;
+    const va = () => { una(c, Q[i], cab(i + 1, Q.length), sig(i, Q.length, done)); c._ok = (k, t) => { ok += k; tot += t; i++; if (i < Q.length) { va(); aLaVista(c); } else fin(c, ok, tot, () => oral(c, Q, id), '', id, done); }; };
+    va();
+  }
+
+  const FN = { mc: preg, vf: preg, pares, clasif, orden, cloze, error, caso, oral };
+  const clave = (n, c) => n + '|' + plano(c[0]);
+
+  /* caja con pestañas al final de cada tema */
+  function montar(cont, act, n, base) {
+    const T = ORDEN.filter(k => act[k] && act[k].length);
+    cont.classList.add('ap', 'ap-act');
+    cont.innerHTML = '<div class="ap-cabeza"><p class="ap-hechas"></p></div><div class="ap-tabs" role="group" aria-label="Tipos de actividad"></div><div class="ap-box"></div>';
+    const t = $('.ap-tabs', cont), box = $('.ap-box', cont);
+    const pinta = k => {
+      let h = 0; const con = T.filter(x => x !== 'cards');
+      $$('button', t).forEach(b => { if (k) b.setAttribute('aria-pressed', String(b.dataset.k === k)); const s = S().act[`${base}-${b.dataset.k}`]; if (s) h++; b.classList.toggle('hecha', !!s); $('small', b).textContent = s ? `${s.ok}/${s.tot}` : ''; });
+      $('.ap-hechas', cont).innerHTML = `<b>${h} de ${con.length}</b> actividades hechas <span aria-hidden="true">${con.map(x => `<i class="${S().act[`${base}-${x}`] ? 'on' : ''}"></i>`).join('')}</span>`;
+    };
+    const abre = k => { pinta(k); if (k === 'cards') tarj(box, act.cards.map(c => ({ n, c, k: clave(n, c) }))); else FN[k](box, act[k], `${base}-${k}`); };
+    T.forEach(k => { const b = el('button', 'ap-tab', `${icono(k)}<span>${NOMBRE[k]}</span><small></small>`); b.type = 'button'; b.dataset.k = k; b.onclick = () => { abre(k); }; t.append(b); });
+    new MutationObserver(() => { if ($('.ap-fin,.ap-sol,.ap-cz .good', box)) pinta(); }).observe(box, { childList: true, subtree: true });
+    if (T.length) abre(T[0]);
+    return { abre };
+  }
+
+  /* circuito: ejercicios cortos de distinto tipo, uno atrás de otro. U=[{n,act}] */
+  function circuito(c, U, cant, otra) {
+    const por = {}; ['pares', 'clasif', 'orden', 'cloze', 'error', 'caso'].forEach(k => { const L = U.flatMap(u => (u.act[k] || []).map(x => ({ n: u.n, x }))); if (L.length) por[k] = mez(L); });
+    const Q = mez(U.flatMap(u => [...(u.act.mc || []), ...(u.act.vf || [])].map(x => Object.assign({}, x, { n: u.n }))));
+    const pasos = []; let tipos = mez(Object.keys(por));
+    while (pasos.length < cant) {
+      if (pasos.length % 2 === 0 && Q.length) { pasos.push({ k: 'mc', d: Q.splice(0, 3) }); continue; }
+      tipos = tipos.filter(k => por[k].length);
+      if (!tipos.length) { if (!Q.length) break; pasos.push({ k: 'mc', d: Q.splice(0, 3) }); continue; }
+      const k = tipos.shift(); tipos.push(k); const e = por[k].pop(); pasos.push({ k, n: e.n, d: [e.x] });
+    }
+    let i = 0; const R = [];
+    const va = () => {
+      if (i >= pasos.length) { const ok = R.reduce((a, r) => a + r[0], 0), tot = R.reduce((a, r) => a + r[1], 0); return fin(c, ok, tot, otra, '<h4>Paso a paso</h4><ul class="ap-ul">' + pasos.map((p, j) => `<li>${p.k === 'mc' ? 'Preguntas mezcladas' : NOMBRE[p.k]}${nl(p.n)}: <strong>${R[j][0]} de ${R[j][1]}</strong></li>`).join('') + '</ul>'); }
+      const p = pasos[i];
+      c.innerHTML = `<div class="ap-cir">${pasos.map((q, j) => `<i class="${j < i ? 'ya' : j === i ? 'on' : ''}">${icono(q.k)}</i>`).join('')}</div><p class="ap-paso">Paso ${i + 1} de ${pasos.length}: ${p.k === 'mc' ? 'preguntas' : NOMBRE[p.k].toLowerCase()}${nl(p.n)}</p><div class="ap-in"></div>`;
+      FN[p.k]($('.ap-in', c), p.d, null, (ok, tot) => { R.push([ok, tot]); i++; va(); aLaVista(c); });
+    };
+    va();
+  }
+
+  /* centro de práctica: cfg={U:[{n,act}],amb:[[valor,texto]],filtra:v->U[],oralExtra:[[v,t,preguntas]],modos:[…]} */
+  function hub(cont, cfg) {
+    const M = [['circuito', 'Circuito', 'Ejercicios cortos de todos los tipos, uno atrás de otro.', [5, 8, 12], 'pasos'],
+      ['oral', 'Simulacro de oral', 'Preguntas abiertas: hablá, controlá el tiempo y marcá lo que dijiste.', [3, 5, 8], 'preguntas'],
+      ['mc', 'Preguntas mezcladas', 'Opción múltiple y verdadero o falso. Al final ves qué repasar.', [10, 20, 40], 'preguntas'],
+      ['cards', 'Tarjetas', 'Primero las que te toca repasar hoy, después las nuevas.', [15, 30, 60], 'tarjetas']].filter(m => !cfg.modos || cfg.modos.includes(m[0]));
+    let modo = cfg.modo || M[0][0], amb = cfg.amb[0][0], cant = {};
+    cont.classList.add('ap');
+    cont.innerHTML = '<div class="ap-modos" role="group" aria-label="Modo de práctica"></div><div class="ap-cfg"></div><div class="ap-run"></div>';
+    const [ms, cf, run] = cont.children;
+    M.forEach(m => { const b = el('button', 'ap-modo', `${icono(m[0])}<b>${m[1]}</b><span>${m[2]}</span>`); b.type = 'button'; b.dataset.m = m[0]; b.onclick = () => { modo = m[0]; pinta(); }; ms.append(b); });
+    const todas = () => cfg.U.flatMap(u => (u.act.cards || []).map(c => ({ n: u.n, c, k: clave(u.n, c) })));
+    const pinta = () => {
+      const m = M.find(x => x[0] === modo), A = cfg.amb.concat(modo === 'oral' && cfg.oralExtra ? cfg.oralExtra.map(o => [o[0], o[1]]) : []);
+      if (!A.some(a => a[0] === amb)) amb = A[0][0]; if (!cant[modo]) cant[modo] = m[3][0];
+      $$('.ap-modo', ms).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modo)));
+      let info = '';
+      if (modo === 'cards') { const T = todas(), h = dia(), v = T.filter(x => S().srs[x.k] && S().srs[x.k].d <= h).length, s = T.filter(x => S().srs[x.k]).length; info = `Hoy te tocan ${v}. Ya viste ${s} de ${T.length}.`; }
+      cf.innerHTML = `<label class="ap-fl">Temas<select>${A.map(a => `<option value="${esc(a[0])}"${a[0] === amb ? ' selected' : ''}>${esc(a[1])}</option>`).join('')}</select></label><div class="ap-fl"><span id="ap-can">Cantidad de ${m[4]}</span><div class="ap-seg" role="group" aria-labelledby="ap-can">${m[3].map(n => `<button type="button" aria-pressed="${cant[modo] === n}">${n}</button>`).join('')}</div></div><div class="ap-rw"></div><p class="ap-ay">${info}</p>`;
+      $('select', cf).onchange = e => { amb = e.target.value; };
+      $$('.ap-seg button', cf).forEach((b, i) => b.onclick = () => { cant[modo] = m[3][i]; $$('.ap-seg button', cf).forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+      $('.ap-rw', cf).append(boton('Empezar', false, arranca));
+    };
+    function arranca() {
+      const ex = (cfg.oralExtra || []).find(o => o[0] === amb), U = ex ? cfg.U : cfg.filtra(amb), N = cant[modo];
+      run.className = 'ap-run ap-box'; run.innerHTML = '';
+      if (!U.length) { run.innerHTML = `<div class="ap-fb">${cfg.nada || 'No hay temas en esa selección.'}</div>`; return; }
+      if (modo === 'circuito') circuito(run, U, N, arranca);
+      if (modo === 'mc') preg(run, mez(U.flatMap(u => [...(u.act.mc || []), ...(u.act.vf || [])].map(x => Object.assign({}, x, { n: u.n })))).slice(0, N));
+      if (modo === 'cards') { const h = dia(), ns = new Set(U.map(u => u.n)), C = todas().filter(x => ns.has(x.n)), s = x => S().srs[x.k]; tarj(run, [...mez(C.filter(x => s(x) && s(x).d <= h)), ...mez(C.filter(x => !s(x))), ...mez(C.filter(x => s(x) && s(x).d > h))].slice(0, N), () => { pinta(); arranca(); }); }
+      if (modo === 'oral') {
+        const Q = mez(ex ? ex[2] : U.flatMap(u => (u.act.oral || []).map(x => Object.assign({}, x, { n: u.n })))), P = [], vis = new Set(), n = Math.min(N, Q.length);
+        Q.forEach(x => { if (P.length < n && !vis.has(x.n)) { vis.add(x.n); P.push(x); } }); Q.forEach(x => { if (P.length < n && !P.includes(x)) P.push(x); });
+        let i = 0; const R = [];
+        const va = () => { const l = P[i].n != null && ctx.link(P[i].n); una(run, P[i], cab(i + 1, P.length, l ? esc(l.t) : 'Integración'), i + 1 < P.length ? 'Siguiente pregunta' : 'Ver resultado'); run._ok = (k, t) => { R.push([k, t]); i++; if (i < P.length) { va(); aLaVista(run); } else fin(run, R.reduce((a, r) => a + r[0], 0), R.reduce((a, r) => a + r[1], 0), arranca, '<h4>Puntos que nombraste</h4><ul class="ap-ul">' + P.map((p, j) => `<li>${p.q} <strong>${R[j][0]} de ${R[j][1]}.</strong>${nl(p.n)}</li>`).join('') + '</ul>'); }; };
+        va();
+      }
+      setTimeout(() => { const y = run.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: 'auto' }); }, 0);
+    }
+    pinta();
+    return { modo: m => { if (M.some(x => x[0] === m)) { modo = m; pinta(); } } };
+  }
+
+  const vencidas = U => { const h = dia(); return U.flatMap(u => (u.act.cards || []).map(c => clave(u.n, c))).filter(k => S().srs[k] && S().srs[k].d <= h).length; };
+  return { cab, fin, preg, tarj, pares, clasif, orden, cloze, error, caso, oral, una, montar, circuito, hub, vencidas, clave };
+}
+
+/* ===========================================================
+   TALLERES: prácticas propias de cada materia
+   =========================================================== */
+function taller(cont, L, abrirId) {
+  cont.classList.add('ap', 'ap-taller');
+  const lista = () => {
+    cont.innerHTML = '<div class="ap-tl"></div>';
+    L.forEach(t => { const b = el(t.href ? 'a' : 'button', 'ap-tc', `<span class="ap-tg${/^\w{3,}$/.test(t.g || '') ? ' largo' : ''}" aria-hidden="true">${t.g || icono('taller')}</span><b>${t.t}</b><span>${t.d}</span>`); if (t.href) b.href = t.href; else { b.type = 'button'; b.onclick = () => abre(t); } $('.ap-tl', cont).append(b); });
+  };
+  const abre = (t, sinFoco) => {
+    cont.innerHTML = `<div class="ap-th"><h3 tabindex="-1">${t.t}</h3></div><p class="ap-ay">${t.i || t.d}</p><div class="ap-box"></div>`;
+    $('.ap-th', cont).prepend(boton('← Talleres', true, () => { lista(); foco($('.ap-tc', cont)); }));
+    t.f($('.ap-box', cont)); if (!sinFoco) { foco($('h3', cont)); aLaVista(cont); }
+  };
+  const t = L.find(x => x.id === abrirId && x.f); t ? abre(t, true) : lista();
+}
+const racha = c => { let b = 0, t = 0, r = 0; return { suma(ok) { t++; if (ok) { b++; r++; } else r = 0; }, html: () => `<div class="ap-cab"><span>${t ? `${b} de ${t} bien` : 'Sin límite: practicá lo que quieras'}</span><span>${r > 1 ? `Racha de ${r}` : ''}</span></div>` }; };
+/* preguntas rápidas. cfg={L:[{q,k|o,e}], et:[etiquetas], gen:()=>item}. Con et, k es el índice; sin et, o[0] es la correcta */
+function rapido(c, cfg) {
+  const R = racha(); let cola = [];
+  const va = () => {
+    let x; if (cfg.gen) x = cfg.gen(); else { if (!cola.length) cola = mez(cfg.L); x = cola.pop(); }
+    const O = cfg.et && !x.o ? cfg.et.map((t, j) => [t, j === x.k]) : (cfg.fijo ? x.o.map((t, j) => [t, j === x.k]) : mez(x.o.map((t, j) => [t, j === 0])));
+    c.innerHTML = R.html() + (cfg.p ? `<p class="ap-ay">${cfg.p}</p>` : '') + `<div class="ap-q">${x.q}</div><div class="ap-ops${O.length > 3 && O.every(o => plano(o[0]).length < 26) ? ' cortas' : ''}"></div><div role="status"></div>`;
+    const B = O.map(([t, g]) => { const b = el('button', 'ap-op', `<span>${t}</span>`); b.type = 'button'; b.onclick = () => {
+      R.suma(g); B.forEach((d, m) => { d.disabled = true; if (O[m][1]) d.classList.add('good'); else if (d === b) d.classList.add('bad'); else d.classList.add('ido'); });
+      $('.ap-cab', c).outerHTML = R.html(); $('[role=status]', c).innerHTML = `<div class="ap-fb"><strong>${g ? 'Bien.' : 'No es esa.'}</strong> ${x.e || ''}</div><div class="ap-rw"></div>`;
+      const s = boton('Otra', false, () => { va(); aLaVista(c); foco($('.ap-op', c)); }); $('[role=status] .ap-rw', c).append(s); foco(s);
+    }; return b; });
+    $('.ap-ops', c).append(...B);
+  };
+  va();
+}
+/* puntuar una escala. cfg={cr:[{n,o:[…],d}], gen:()=>({q,v:[…]}), lee:(tot,v)=>html} */
+function puntaje(c, cfg) {
+  const va = () => {
+    const x = cfg.gen(), v = cfg.cr.map(() => null);
+    c.innerHTML = `<div class="ap-hc"><b>${cfg.rot || 'Situación'}</b><p>${x.q}</p></div><div class="ap-esc">${cfg.cr.map((k, i) => `<div class="ap-fila" role="group" aria-label="${esc(k.n)}"><span>${k.n}</span><div class="ap-seg">${k.o.map((o, j) => `<button type="button" data-i="${i}" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div></div>`).join('')}</div><p class="ap-tot" role="status">Marcá cada renglón</p><div class="ap-rw"></div>`;
+    const tot = () => v.reduce((a, b) => a + (b || 0), 0), falta = () => v.filter(z => z === null).length;
+    const cor = boton('Corregir', false, () => {
+      let ok = 0; $$('.ap-fila', c).forEach((f, i) => { const g = v[i] === x.v[i]; if (g) ok++; $$('button', f).forEach((b, j) => { b.disabled = true; if (j === x.v[i]) b.classList.add('good'); else if (j === v[i]) b.classList.add('bad'); }); });
+      const T = x.v.reduce((a, b) => a + b, 0); $('.ap-tot', c).innerHTML = `<strong>${ok} de ${v.length} renglones bien.</strong> ${cfg.lee(T, x.v)}`;
+      cor.remove(); const s = boton('Otro caso', false, () => { va(); aLaVista(c); }); $('.ap-rw', c).append(s); foco(s);
+    });
+    cor.disabled = true; $('.ap-rw', c).append(cor);
+    $('.ap-esc', c).onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; v[+b.dataset.i] = +b.dataset.j; $$('button', b.parentNode).forEach(z => z.setAttribute('aria-pressed', String(z === b))); cor.disabled = !!falta(); $('.ap-tot', c).textContent = falta() ? `Te faltan ${falta()}` : cfg.suma ? cfg.suma(tot()) : `Tu puntaje: ${tot()}`; };
+  };
+  va();
+}
+/* cálculo numérico. cfg.gen()->{q,a,tol,u,e} */
+function calculo(c, cfg) {
+  const R = racha();
+  const va = () => {
+    const x = cfg.gen(); c.innerHTML = R.html() + `<div class="ap-q">${x.q}</div><form class="ap-num"><input inputmode="decimal" autocomplete="off" aria-label="Tu respuesta"><span>${x.u || ''}</span><button class="ap-bt">Corregir</button></form><div role="status"></div>`;
+    const f = $('form', c), I = $('input', c);
+    f.onsubmit = e => { e.preventDefault(); if (I.disabled) return; const n = parseFloat(I.value.replace(',', '.')); if (isNaN(n)) { I.focus(); return; } const g = Math.abs(n - x.a) <= (x.tol || 0) + 1e-9; R.suma(g); I.disabled = true; I.classList.add(g ? 'good' : 'bad'); $('button', f).remove(); $('.ap-cab', c).outerHTML = R.html(); $('[role=status]', c).innerHTML = `<div class="ap-fb"><strong>${g ? 'Bien.' : `Era ${String(x.a).replace('.', ',')} ${x.u || ''}.`}</strong> ${x.e || ''}</div><div class="ap-rw"></div>`; const s = boton('Otro', false, () => { va(); foco($('input', c)); }); $('[role=status] .ap-rw', c).append(s); foco(s); };
+  };
+  va();
+}
+/* ritmo: tocá al compás. cfg={min,max,ok,lento,rapido} */
+function ritmo(c, cfg) {
+  let T = [], tic, au;
+  c.innerHTML = `<div class="ap-rit"><button type="button" class="ap-pulso"><b>–</b><span>por minuto</span></button><div class="ap-esca" aria-hidden="true"><i style="left:${cfg.min / 2}%;width:${(cfg.max - cfg.min) / 2}%"></i><u></u></div><p role="status">Tocá el círculo (o la barra espaciadora) con el ritmo de tus compresiones.</p></div><div class="ap-rw"></div>`;
+  const b = $('.ap-pulso', c), n = $('b', b), u = $('u', c), p = $('p', c);
+  b.addEventListener('pointerdown', () => golpe()); b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); golpe(); } });
+  function golpe() { const t = performance.now(); if (T.length && t - T[T.length - 1] > 2500) T = []; T.push(t); if (T.length > 9) T.shift(); b.classList.remove('lat'); void b.offsetWidth; b.classList.add('lat'); if (T.length < 4) { p.textContent = 'Seguí tocando…'; return; } const f = Math.round(60000 * (T.length - 1) / (t - T[0])); n.textContent = f; u.style.left = Math.min(100, f / 2) + '%'; b.classList.toggle('good', f >= cfg.min && f <= cfg.max); p.textContent = f < cfg.min ? cfg.lento : f > cfg.max ? cfg.rapido : cfg.ok; }
+  const m = boton('Escuchar el ritmo correcto', true, () => { if (tic) { clearInterval(tic); tic = 0; m.textContent = 'Escuchar el ritmo correcto'; return; } try { au = au || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } m.textContent = 'Parar'; tic = setInterval(() => { if (!m.isConnected) return clearInterval(tic); const o = au.createOscillator(), g = au.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.18, au.currentTime); g.gain.exponentialRampToValueAtTime(.001, au.currentTime + .07); o.connect(g).connect(au.destination); o.start(); o.stop(au.currentTime + .08); }, 60000 / cfg.tic); });
+  $('.ap-rw', c).append(m);
+}
+
+/* ===========================================================
+   TAPAR CUADROS PARA MEMORIZAR
+   =========================================================== */
+function tapar(w, sel = 'td') {
+  if (w._tap || !$(sel, w)) return; w._tap = 1;
+  const cel = $$('tbody tr', w).flatMap(tr => { const h = $('th', tr); return $$('td', tr).filter((td, i) => (h || i > 0 || tr.children.length === 1) && td.textContent.trim()); });
+  if (!cel.length) return;
+  const b = el('button', 'ap-tp', '<svg class="ap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 6 12 6s9.500 6 9.500 6S18 18 12 18 2.500 12 2.500 12zM4 20L20 4"/></svg><span>Tapar para memorizar</span>'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  const ver = x => { x.classList.remove('ap-tapada'); ['tabindex', 'role', 'aria-label'].forEach(a => x.removeAttribute(a)); };
+  b.onclick = () => { const t = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(t)); $('span', b).textContent = t ? 'Destapar todo' : 'Tapar para memorizar'; cel.forEach(x => { if (t) { x.classList.add('ap-tapada'); x.tabIndex = 0; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Celda tapada. Tocá para ver'); } else ver(x); }); };
+  w.addEventListener('click', e => { const x = e.target.closest('.ap-tapada'); if (x) { e.preventDefault(); ver(x); } });
+  w.addEventListener('keydown', e => { const x = e.target.closest('.ap-tapada'); if (x && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ver(x); } });
+  w.insertAdjacentElement('afterend', b);
+}
+
+/* ===========================================================
+   SUBRAYADOR por selección
+   cfg={raiz:()=>el, sel, grupo:'.sec', lista:()=>[], guarda, toast}
+   =========================================================== */
+function subrayador(cfg) {
+  const nodos = b => { const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) a.push(n); return a; };
+  const largo = b => nodos(b).reduce((a, t) => a + t.data.length, 0);
+  const pos = (b, node, off) => { let t = 0; for (const n of nodos(b)) { if (n === node) return t + off; t += n.data.length; } const r = document.createRange(); r.setStart(b, 0); try { r.setEnd(node, off); } catch (e) { return t; } return r.toString().length; };
+  const envuelve = (b, s, e, id, c) => { let p = 0; for (const t of nodos(b)) { const L = t.data.length, a = Math.max(s, p), z = Math.min(e, p + L); if (a < z) { let n = t; if (a > p) n = n.splitText(a - p); if (z < p + L) n.splitText(z - a); const m = el('mark', 'ap-hl ap-hl-' + c); m.dataset.id = id; m.tabIndex = 0; m.setAttribute('aria-label', 'Texto subrayado. Enter para editar'); n.parentNode.insertBefore(m, n); m.appendChild(n); } p += L; } };
+  const quita = id => $$(`mark.ap-hl[data-id="${id}"]`).forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); m.remove(); p.normalize(); });
+  let B = [], rango = null, activa = null;
+  const tb = el('div', 'ap-hlt', [['y', 'Amarillo'], ['g', 'Verde'], ['p', 'Rosa'], ['b', 'Celeste']].map(c => `<button type="button" data-c="${c[0]}" aria-label="Subrayar en ${c[1].toLowerCase()}"><i class="ap-hl-${c[0]}"></i></button>`).join('') + '<button type="button" data-c="x" aria-label="Quitar el subrayado" hidden>Quitar</button>'); tb.setAttribute('role', 'toolbar'); tb.setAttribute('aria-label', 'Subrayar'); tb.hidden = true; document.body.append(tb);
+  const oculta = () => { tb.hidden = true; rango = activa = null; };
+  const muestra = (r, marca) => { tb.hidden = false; $('[data-c=x]', tb).hidden = !marca; const w = tb.offsetWidth, h = tb.offsetHeight; tb.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8)) + scrollX + 'px'; tb.style.top = (r.top < 130 ? r.bottom + 10 : r.top - h - 10) + scrollY + 'px'; };
+  function aplica() { oculta(); const R = cfg.raiz(); B = R ? $$(cfg.sel, R).filter(b => !b.querySelector(cfg.sel) && !b.closest('.ap')) : []; const n = {}; B.forEach(b => { const g = b.closest(cfg.grupo); if (!g) return; n[g.id] = (n[g.id] || 0) + 1; b._k = g.id + ':' + n[g.id]; }); cfg.lista().forEach(h => { const b = B.find(x => x._k === h.k); if (b) envuelve(b, h.s, h.e, h.id, h.c); }); }
+  const mira = () => { const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !s.toString().trim()) { if (!activa) oculta(); return; } const r = s.getRangeAt(0), R = cfg.raiz(); if (!R || !R.contains(r.commonAncestorContainer)) return; const P = []; B.forEach(b => { if (!b._k || !r.intersectsNode(b)) return; const a = b.contains(r.startContainer) ? pos(b, r.startContainer, r.startOffset) : 0, z = b.contains(r.endContainer) ? pos(b, r.endContainer, r.endOffset) : largo(b); if (z > a && b.textContent.slice(a, z).trim()) P.push({ b, s: a, e: z }); }); if (P.length) { activa = null; rango = P; muestra(r.getBoundingClientRect(), false); } };
+  document.addEventListener('mouseup', e => { if (!tb.contains(e.target)) setTimeout(mira, 10); });
+  document.addEventListener('keyup', e => { if (e.shiftKey && /Arrow|Home|End/.test(e.key)) mira(); });
+  let st; document.addEventListener('selectionchange', () => { if (!matchMedia('(pointer:coarse)').matches) return; clearTimeout(st); st = setTimeout(mira, 350); });
+  document.addEventListener('mousedown', e => { if (!tb.contains(e.target) && !e.target.closest('mark.ap-hl')) oculta(); });
+  const abre = m => { activa = m.dataset.id; rango = null; muestra(m.getBoundingClientRect(), true); };
+  document.addEventListener('click', e => { const m = e.target.closest('mark.ap-hl'); if (m && getSelection().isCollapsed) abre(m); });
+  document.addEventListener('keydown', e => { const m = e.target.closest && e.target.closest('mark.ap-hl'); if (m && e.key === 'Enter') { e.preventDefault(); abre(m); $('button', tb).focus(); } else if (e.key === 'Escape' && !tb.hidden) oculta(); });
+  tb.addEventListener('mousedown', e => e.preventDefault());
+  tb.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c, L = cfg.lista(); if (activa) { const h = L.find(x => x.id === activa); if (c === 'x') { quita(activa); L.splice(L.indexOf(h), 1); cfg.toast('Subrayado quitado'); } else if (h) { h.c = c; $$(`mark.ap-hl[data-id="${h.id}"]`).forEach(m => m.className = 'ap-hl ap-hl-' + c); } } else if (rango && c !== 'x') { const id = 'h' + Date.now().toString(36); rango.forEach((p, i) => { const h = { id: id + '-' + i, k: p.b._k, s: p.s, e: p.e, c, x: p.b.textContent.slice(p.s, p.e).trim(), g: p.b.closest(cfg.grupo).id }; L.push(h); }); rango.forEach((p, i) => envuelve(p.b, p.s, p.e, id + '-' + i, c)); getSelection().removeAllRanges(); cfg.toast('Guardado en tu cuaderno'); } cfg.guarda(); oculta(); });
+  return { aplica, quita };
+}
+
+/* ===========================================================
+   RESPALDO: pasar el progreso a otro navegador
+   =========================================================== */
+const cta = o => Object.keys(o || {}).length;
+const pl = (n, u, p) => n + ' ' + (n === 1 ? u : p);
+const MAT = {
+  'pias-final-v1': ['PIAS', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
+  'ncd-resumen-v1': ['NCD · Resumen', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
+  'ncd-eval-n1n7-v1': ['NCD · Autoevaluación', () => ['avance de ejercicios y tarjetas']],
+  'ncd-vac-2026': ['NCD · Vacunas', d => [pl(cta(d.ages), 'edad practicada', 'edades practicadas')]],
+  'dye-v1': ['Desgaste', d => [pl(cta(d.st), 'sección marcada', 'secciones marcadas'), pl(cta(d.hl) + (d.sub || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]]
+};
+const objeto = x => x && typeof x === 'object' && !Array.isArray(x);
+function junta() { const d = {}; Object.keys(MAT).forEach(k => { try { const v = JSON.parse(localStorage.getItem(k)); if (objeto(v)) d[k] = v; } catch (e) {} }); return { app: 'apuntes', v: 1, fecha: new Date().toISOString(), datos: d }; }
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const de64 = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const pasa = async (u, T) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+async function codifica(o) { const u = new TextEncoder().encode(JSON.stringify(o)); if (window.CompressionStream) { try { return 'APUNTES1.' + b64(await pasa(u, new CompressionStream('deflate-raw'))) + '.FIN'; } catch (e) {} } return 'APUNTES0.' + b64(u) + '.FIN'; }
+async function lee(t) {
+  t = t.trim(); let o; const m = t.replace(/\s+/g, '').match(/APUNTES([01])\.([\w-]+)(\.FIN)?/);
+  if (m) { if (!m[3]) throw Error('El código está cortado: copialo completo.'); let u = de64(m[2]); if (m[1] === '1') { if (!window.DecompressionStream) throw Error('Este navegador es muy viejo para leer el código. Usá el archivo.'); u = await pasa(u, new DecompressionStream('deflate-raw')); } o = JSON.parse(new TextDecoder().decode(u)); }
+  else { o = JSON.parse(t); if (objeto(o) && o.st && o.srs && !o.datos) o = { app: 'apuntes', datos: { 'dye-v1': o } }; }
+  if (!objeto(o) || o.app !== 'apuntes' || !objeto(o.datos)) throw 0;
+  const d = {}; Object.keys(MAT).forEach(k => { if (objeto(o.datos[k])) d[k] = o.datos[k]; }); if (!cta(d)) throw Error('El respaldo está vacío.'); return { fecha: o.fecha, datos: d };
+}
+const LOCAL = ['settings', 'set', 'theme', 'fs', 'last', '__proto__', 'constructor', 'prototype'];
+function suma(a, b, nota) {
+  if (Array.isArray(a) && Array.isArray(b)) { const v = new Set(a.map(x => x && x.id ? x.id : JSON.stringify(x))); return a.concat(b.filter(x => !v.has(x && x.id ? x.id : JSON.stringify(x)))); }
+  if (objeto(a) && objeto(b)) { if ('ok' in a && 'tot' in a && b.tot) return b.ok / b.tot >= a.ok / a.tot ? b : a; const o = Object.assign({}, a); Object.keys(b).forEach(k => { if (LOCAL.includes(k)) { if (!(k in a) && k.slice(0, 2) !== '__') o[k] = b[k]; return; } o[k] = k in a ? suma(a[k], b[k], nota || /^not/.test(k) || k === 'general') : b[k]; }); return o; }
+  if (typeof a === 'string' && typeof b === 'string' && nota) return !a.trim() || b.includes(a) ? b : !b.trim() || a.includes(b) ? a : a + '\n' + b;
+  if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b);
+  return a == null || typeof a === typeof b ? b : a;
+}
+let dlg;
+function respaldo() {
+  if (!dlg) { dlg = el('dialog', 'ap ap-dlg'); dlg.setAttribute('aria-labelledby', 'ap-dt'); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); document.body.append(dlg); }
+  dispatchEvent(new Event('pagehide')); // que cada resumen guarde lo pendiente
+  setTimeout(() => {
+    const J = junta(), res = d => Object.keys(d).map(k => `<li><b>${MAT[k][0]}</b><span>${MAT[k][1](d[k]).join(', ')}</span></li>`).join('');
+    dlg.innerHTML = `<div class="ap-dh"><h2 id="ap-dt">Pasar tu progreso</h2><button type="button" class="ap-x" aria-label="Cerrar">×</button></div><div class="ap-dc">
+<section><h3>Llevarlo a otro navegador</h3>${cta(J.datos) ? `<ul class="ap-res">${res(J.datos)}</ul><p class="ap-ay">Incluye todas las materias juntas. Copiá el código y mandátelo por WhatsApp, o guardá el archivo.</p><div class="ap-rw" id="ap-sale"></div>` : '<p class="ap-ay">Todavía no hay nada guardado en este navegador.</p>'}<p role="status" id="ap-s1"></p></section>
+<section><h3>Traerlo a este navegador</h3><label class="ap-ay" for="ap-pega">Pegá el código acá, o elegí el archivo.</label><textarea id="ap-pega" rows="3" spellcheck="false" autocomplete="off" placeholder="APUNTES1.…"></textarea><div class="ap-rw" id="ap-entra"></div><input type="file" id="ap-arch" accept=".txt,.json,text/plain,application/json" hidden><div role="status" id="ap-s2"></div></section></div>`;
+    $('.ap-x', dlg).onclick = () => dlg.close();
+    const s1 = $('#ap-s1', dlg), s2 = $('#ap-s2', dlg), ta = $('#ap-pega', dlg), arch = $('#ap-arch', dlg);
+    if (cta(J.datos)) {
+      let cod = ''; const listo = codifica(J).then(c => { cod = c; });
+      const copia = boton('Copiar el código', false, async () => { await listo; try { await navigator.clipboard.writeText(cod); s1.textContent = 'Copiado. Pegalo en el otro navegador, en este mismo lugar.'; } catch (e) { ta.value = cod; ta.focus(); ta.select(); s1.textContent = 'No se pudo copiar solo. El código está seleccionado abajo: copialo a mano.'; } });
+      const guarda = boton('Guardar archivo', true, async () => { await listo; const n = 'progreso-apuntes-' + dia() + '.txt', f = window.File && new File([cod], n, { type: 'text/plain' }); if (f && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); s1.textContent = 'Listo.'; } catch (e) {} return; } const a = el('a'); a.href = URL.createObjectURL(new Blob([cod], { type: 'text/plain' })); a.download = n; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); s1.textContent = 'Archivo guardado en tus descargas: ' + n; });
+      $('#ap-sale', dlg).append(copia, guarda);
+    }
+    const prueba = async t => {
+      if (!t.trim()) { s2.innerHTML = '<p>Primero pegá el código o elegí un archivo.</p>'; return; }
+      try {
+        const o = await lee(t); s2.innerHTML = `<div class="ap-fb"><strong>Encontré esto${o.fecha ? ' (' + esc(new Date(o.fecha).toLocaleDateString('es-AR')) + ')' : ''}:</strong><ul class="ap-res">${res(o.datos)}</ul></div><div class="ap-rw"></div>`;
+        const pone = modo => { try { Object.keys(o.datos).forEach(k => { let v = o.datos[k]; if (modo === 'suma') { let a = null; try { a = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (objeto(a)) v = suma(a, v); } localStorage.setItem(k, JSON.stringify(v)); }); } catch (e) { s2.innerHTML = '<div class="ap-fb">Este navegador no deja guardar datos. Probá fuera del modo privado.</div>'; return; } try { sessionStorage.setItem('ap-ok', '1'); } catch (e) {} Storage.prototype.setItem = function () {}; location.reload(); };
+        $('.ap-rw', s2).append(boton('Sumar a lo que tengo', false, () => pone('suma')), boton('Reemplazar lo de acá', true, () => pone('pisa')));
+        $('.ap-rw', s2).scrollIntoView({ block: 'nearest' });
+      } catch (e) { s2.innerHTML = `<div class="ap-fb"><strong>No se pudo leer.</strong> ${esc(e && e.message && !(e instanceof SyntaxError) && e.name === 'Error' ? e.message : 'Revisá que el código esté completo o que sea el archivo correcto.')}</div>`; }
+    };
+    $('#ap-entra', dlg).append(boton('Traer progreso', false, () => prueba(ta.value)), boton('Elegir archivo', true, () => arch.click()));
+    arch.onchange = () => { const f = arch.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => prueba(String(r.result)); r.readAsText(f); arch.value = ''; };
+    if (!dlg.open) dlg.showModal();
+  }, 220);
+}
+/* aviso después de traer el progreso */
+addEventListener('load', () => { try { if (sessionStorage.getItem('ap-ok')) { sessionStorage.removeItem('ap-ok'); const t = el('div', 'ap ap-aviso', 'Progreso cargado'); t.setAttribute('role', 'status'); document.body.append(t); setTimeout(() => t.remove(), 3200); } } catch (e) {} });
+document.addEventListener('click', e => { const b = e.target.closest('[data-respaldo]'); if (b) { e.preventDefault(); respaldo(); } });
+
+/* enlace a la portada: solo cuando está publicado */
+const enSitio = () => /^https?:$/.test(location.protocol) && /\/(pias|desgaste|ncd\/[a-z]+)\/(index\.html)?$/.test(location.pathname);
+const portada = () => /\/ncd\//.test(location.pathname) ? '../../' : '../';
+document.addEventListener('DOMContentLoaded', () => $$('[data-portada]').forEach(a => { if (enSitio()) { a.href = portada(); a.hidden = false; } else a.remove(); }));
+
+return { Z, X, VF, motor, taller, rapido, puntaje, calculo, ritmo, tapar, subrayador, respaldo, icono, mez, uno, ent, esc, plano, enSitio, portada, NOMBRE };
+})();
+
 /* ===========================================================
    PIAS · Final — datos: temas, artículos, tarjetas, preguntas
    =========================================================== */
@@ -2118,6 +2716,337 @@ PIAS.questions = [
 {t:'etica',q:'¿Qué documento de 2005 incorpora la bioética al marco de los derechos humanos?',o:['Declaración Universal sobre Bioética y Derechos Humanos (UNESCO)','Código de Núremberg','Pautas CIOMS 1991','Ley 26.529'],a:0,e:'Incluye principios como dignidad, autonomía, consentimiento, vulnerabilidad, privacidad, justicia y responsabilidad social.'}
 ];
 
+/* PIAS: actividades por tema. Se escriben con los atajos de comun.js
+   VF(texto, verdadero, explicación) · Z(título, 'texto {respuesta|alternativa}') · X('texto [mal=>bien]') */
+(function () {
+const { Z, X, VF } = AP, V = VF;
+PIAS.act = {
+epi: {
+  vf: [
+    V('El conocimiento científico es definitivo una vez que fue publicado.', 0, 'Es provisorio: queda sujeto a revisión crítica y a análisis internos y externos.'),
+    V('El contexto de justificación es el de la puesta a prueba de las hipótesis.', 1, 'Ahí se contrastan y validan con evidencia y razonamiento lógico.'),
+    V('Para Popper, miles de confirmaciones prueban que una teoría es verdadera.', 0, 'Hay asimetría: ninguna cantidad de confirmaciones la prueba, y una refutación bien hecha alcanza para descartarla.'),
+    V('Según la crítica al inductivismo, la observación está cargada de teoría.', 1, 'Lo que vemos depende de lo que sabemos y esperamos (Chalmers).'),
+    V('En el método hipotético-deductivo, si las consecuencias observadas se cumplen, la hipótesis queda corroborada.', 1, 'Corroborada, nunca probada de forma definitiva.')
+  ],
+  pares: [
+    { t: 'Contextos de la ciencia', p: [['Descubrimiento', 'Producción de una hipótesis o teoría'], ['Justificación', 'Puesta a prueba y validación'], ['Aplicación', 'Usos, beneficios y perjuicios para la comunidad']] },
+    { t: 'Quién dice qué', p: [['Popper', 'Las teorías deben poder refutarse'], ['Kuhn', 'La ciencia avanza por paradigmas y revoluciones'], ['Inductivismo ingenuo', 'La ciencia parte de la observación neutral'], ['Esther Díaz', 'La ciencia es conocimiento, actividad e institución social']] }
+  ],
+  clasif: [
+    { t: '¿Sentido común o conocimiento científico?', c: ['Sentido común', 'Científico'], i: [['Es sistemático y usa un método', 1], ['Se acepta como verdad, a veces dogmática', 0], ['Lenguaje preciso, técnico y comunicable', 1], ['Se somete a prueba', 1], ['Se basa en creencias y tradición', 0], ['Es provisorio y revisable', 1], ['Es espontáneo y asistemático', 0]] },
+    { t: 'El caso de la penicilina: ¿qué contexto es?', c: ['Descubrimiento', 'Justificación', 'Aplicación'], i: [['Se observa que un hongo frena a las bacterias y se formula la idea', 0], ['Se diseñan ensayos para probar el efecto', 1], ['Se produce en masa para tratar infecciones', 2], ['Se define una política sanitaria con ese resultado', 2]] }
+  ],
+  orden: [{ t: 'Cómo avanza la ciencia según Kuhn', i: ['Ciencia normal', 'Anomalías', 'Crisis', 'Revolución científica', 'Nuevo paradigma'] },
+    { t: 'Método hipotético-deductivo', i: ['Se propone una hipótesis', 'Se deducen consecuencias observables', 'Se contrastan con la realidad', 'La hipótesis queda refutada o corroborada'] }],
+  cloze: [Z('Formas de razonar', 'La inducción va de lo {particular} a lo {general}. La deducción va de lo {general} a lo {particular}. Para Popper, una teoría científica tiene que ser {falsable|refutable}.'),
+    Z('Tipos de investigación', 'La investigación {básica|basica} amplía el conocimiento sin un fin práctico inmediato. La {aplicada} busca resolver problemas concretos.')],
+  error: [X('El conocimiento científico es sistemático, usa un lenguaje preciso y es [definitivo=>provisorio].', 'Siempre queda abierto a revisión.'),
+    X('En el contexto de [descubrimiento=>justificación] se ponen a prueba las hipótesis, y en el de aplicación se analizan los usos del conocimiento.')],
+  oral: [{ q: '¿Qué distingue al conocimiento científico del sentido común?', c: ['Usa un método sistemático y riguroso', 'Se somete a prueba: es verificable', 'Lenguaje preciso y comunicable', 'Busca objetividad', 'Es provisorio y revisable'], e: '¿Por qué decimos que igual es una producción social?' },
+    { q: 'Explicá los tres contextos con un ejemplo.', c: ['Descubrimiento: surge la idea', 'Justificación: se la pone a prueba', 'Aplicación: usos e impacto', 'Un ejemplo que recorra los tres (penicilina)'] }]
+},
+abord: {
+  vf: [
+    V('Un estudio sobre empatía es siempre cualitativo, porque estudia percepciones.', 0, 'Si la mide con una escala y busca asociaciones, es cuantitativo. Lo definen el propósito y el método, no el tema.'),
+    V('En el abordaje cualitativo la muestra, la recolección y el análisis ocurren casi en simultáneo.', 1, 'Es flexible, circular e iterativo.'),
+    V('El abordaje cuantitativo sigue una lógica inductiva.', 0, 'Sigue una lógica hipotético-deductiva, secuencial y probatoria.'),
+    V('En los estudios cualitativos las hipótesis se generan durante el proceso.', 1, 'No se plantean antes para ponerlas a prueba.'),
+    V('Los abordajes cuantitativo y cualitativo son complementarios.', 1, 'Pueden combinarse en un estudio mixto.')
+  ],
+  pares: [{ t: 'Abordaje y paradigma', p: [['Cuantitativo', 'Positivista o postpositivista'], ['Cualitativo', 'Interpretativo, fenomenológico'], ['IAP', 'Crítico y participativo'], ['Mixto', 'Combina técnicas de más de un abordaje']] }],
+  clasif: [{ t: '¿Qué abordaje es?', c: ['Cuantitativo', 'Cualitativo', 'IAP'], i: [['Mide la empatía con la escala de Jefferson y la asocia con la satisfacción', 0], ['Entrevistas en profundidad para entender cómo se vive el duelo', 1], ['Los vecinos definen el problema e investigan junto al equipo', 2], ['Estima la prevalencia de hipertensión en un barrio', 0], ['Muestra intencional hasta la saturación', 1], ['Binomio sujeto/sujeto y espiral de reflexión y acción', 2], ['Categorías que emergen del análisis', 1]] }],
+  cloze: [Z('Lógica de cada abordaje', 'El abordaje cuantitativo es hipotético-{deductivo} y busca {generalizar} los resultados. El cualitativo es {inductivo} y la muestra se cierra por {saturación|saturacion}.')],
+  error: [X('El estudio aplicó una encuesta con escala validada a 300 pacientes y calculó la asociación entre edad y satisfacción. Por eso su abordaje es [cualitativo=>cuantitativo].', 'Mide variables y busca una asociación.'),
+    X('En la investigación cualitativa la muestra es [representativa y probabilística=>intencional y pequeña], y se trabaja con entrevistas, grupos focales y observación participante.')],
+  oral: [{ q: 'Te dan un resumen: ¿cómo decidís si es cuantitativo o cualitativo?', c: ['Miro el propósito: medir o comprender', 'Instrumentos: escalas y registros, o entrevistas y observación', 'Muestra: representativa o intencional por saturación', 'Resultados: números o categorías y relatos', 'El tema no define el abordaje'], e: 'Dá un ejemplo de un tema subjetivo estudiado de forma cuantitativa.' }]
+},
+proy: {
+  vf: [
+    V('PubMed usa términos MeSH.', 1, 'DeCS se usa en BVS y LILACS.'),
+    V('El operador OR restringe la búsqueda.', 0, 'OR la amplía (sinónimos). El que restringe es AND.'),
+    V('El cuartil Q1 indica que el diseño del estudio es de mayor evidencia.', 0, 'El cuartil califica a la revista, no al diseño.'),
+    V('Vancouver y APA son buscadores bibliográficos.', 0, 'Son estilos de citación: Vancouver es numérico y APA es autor-año.'),
+    V('La introducción va de lo general a lo particular y termina en el vacío de conocimiento y el objetivo.', 1, 'Es la pirámide invertida.')
+  ],
+  pares: [
+    { t: 'Dónde buscar y cómo citar', p: [['PubMed', 'Términos MeSH, en inglés'], ['LILACS / BVS', 'Términos DeCS, América Latina y el Caribe'], ['SciELO', 'Revistas latinoamericanas de acceso abierto'], ['Vancouver', 'Citas numeradas por orden de aparición'], ['APA', 'Citas por autor y año']] },
+    { t: 'Operadores booleanos', p: [['AND', 'Los dos términos: restringe'], ['OR', 'Cualquiera de los dos: amplía'], ['NOT', 'Excluye un término']] }
+  ],
+  clasif: [{ t: '¿En qué parte del artículo va?', c: ['Introducción', 'Métodos', 'Resultados', 'Discusión'], i: [['El vacío de conocimiento y el objetivo', 0], ['Criterios de inclusión y exclusión', 1], ['Diagrama de flujo y tabla 1', 2], ['Comparación con otros estudios y limitaciones', 3], ['Definición operacional de las variables', 1], ['Número final de participantes', 2]] }],
+  orden: [{ t: 'Etapas del proyecto (primera mitad)', i: ['Idea o tema', 'Revisión de la literatura', 'Problema y pregunta', 'Marco teórico', 'Hipótesis', 'Objetivos'] },
+    { t: 'Etapas del proyecto (segunda mitad)', i: ['Diseño', 'Población y muestra', 'Variables', 'Recolección de datos', 'Análisis', 'Conclusiones y comunicación'] }],
+  cloze: [Z('Búsqueda', 'PubMed usa términos {MeSH} y BVS usa {DeCS}. Para buscar obesidad infantil exigiendo los dos conceptos uso el operador {AND}; para sumar sinónimos uso {OR}.')],
+  error: [X('Para armar el marco teórico busqué en PubMed, SciELO y LILACS, y cité [una respuesta de un chat de IA sin verificar=>los artículos originales verificados].', 'La IA y los buscadores generales sirven para explorar, no como fuente.'),
+    X('Una revisión [narrativa=>sistemática] hace una búsqueda exhaustiva y reproducible con criterios explícitos.')],
+  oral: [{ q: '¿Cómo armarías una búsqueda bibliográfica para tu pregunta?', c: ['Paso la pregunta a conceptos clave (PICO)', 'Busco los términos MeSH o DeCS', 'Combino con AND, OR y NOT', 'Uso PubMed, BVS/LILACS o SciELO', 'Verifico y cito cada fuente'], e: '¿Qué te dice el cuartil de una revista?' }]
+},
+preg: {
+  vf: [
+    V('En PICOT, la I corresponde a la variable independiente.', 1, 'Es la intervención o la exposición.'),
+    V('En un estudio de casos y controles la I es la enfermedad, porque los grupos se arman por ella.', 0, 'La I sigue siendo la exposición, y la O es el evento.'),
+    V('Una pregunta descriptiva de prevalencia tiene comparación (C).', 0, 'No tiene I ni C: solo población, resultado y tiempo.'),
+    V('La pregunta de investigación apunta a un vacío de conocimiento.', 1, 'La pregunta clínica, en cambio, surge de un paciente concreto.')
+  ],
+  pares: [{ t: 'PICOT: paracetamol en el embarazo', p: [['P', 'Niños nacidos vivos en el hospital X'], ['I', 'Uso materno de paracetamol en el embarazo'], ['C', 'No uso de paracetamol'], ['O', 'Trastornos cognitivos'], ['T', 'Durante la infancia']] }],
+  clasif: [{ t: '¿Qué tipo de pregunta es?', c: ['Descriptiva', 'Analítica', 'Cualitativa'], i: [['¿Cuál es la prevalencia de asma en escolares de Tandil?', 0], ['¿El tabaquismo se asocia a parto prematuro?', 1], ['¿Cómo viven la internación las familias?', 2], ['¿Qué porcentaje de niños tiene el calendario completo?', 0], ['¿La vacuna reduce las internaciones por VSR?', 1], ['¿Qué significado le dan a donar plasma?', 2]] }],
+  cloze: [Z('PICOT', 'La P es la {población|poblacion}, la I la {intervención|intervencion|exposición|exposicion}, la C la {comparación|comparacion}, la O el {resultado|outcome|desenlace} y la T el {tiempo}.')],
+  error: [X('En la pregunta «¿el patrón alimentario no saludable se asocia a colelitiasis en adultos de Rosario?», la P son los adultos de Rosario, la I es [la colelitiasis=>el patrón alimentario no saludable] y la O es [el patrón alimentario=>la colelitiasis].', 'Los roles invertidos son la trampa más común en las opciones.')],
+  oral: [{ q: 'Armá una pregunta PICOT sobre un tema que te interese y defendela.', c: ['Población con lugar y características', 'Intervención o exposición', 'Comparación', 'Resultado medible', 'Tiempo', 'Aclaro si es descriptiva o analítica'], e: '¿Qué diseño le corresponde y por qué?' }]
+},
+hip: {
+  vf: [
+    V('La hipótesis se formula antes de conducir la investigación.', 1, 'Es una respuesta tentativa a la pregunta.'),
+    V('Un estudio de prevalencia necesita una hipótesis para ser válido.', 0, 'Los descriptivos no tienen hipótesis en sentido estadístico.'),
+    V('Si el estudio es observacional y dice «se asocia», la hipótesis es correlacional.', 1, 'La causal usa «produce», «reduce» o «es eficaz para».'),
+    V('La hipótesis nula afirma que hay diferencia entre los grupos.', 0, 'Afirma que no hay relación ni diferencia.')
+  ],
+  pares: [{ t: 'Tipo de hipótesis y ejemplo', p: [['Descriptiva', 'La prevalencia de HTA rural será mayor al 30 %'], ['Correlacional', 'La bronquiolitis severa se asocia a comorbilidades'], ['De diferencia de grupos', 'Las nulíparas de 40 o más tienen resultados distintos a las menores de 40'], ['Causal', 'La vacuna materna reduce la enfermedad grave por VSR'], ['Nula', 'El paracetamol en el embarazo no se asocia a trastornos cognitivos']] }],
+  clasif: [{ t: '¿Qué hipótesis delata cada frase?', c: ['Correlacional', 'Causal', 'Nula', 'Diferencia de grupos'], i: [['«A mayor tiempo de pantalla, mayor IMC»', 0], ['«Es eficaz para reducir»', 1], ['«No hay diferencia entre…»', 2], ['«Es mayor en el grupo X que en el Y»', 3], ['«Se relaciona con»', 0], ['«Provoca»', 1]] }],
+  cloze: [Z('Hipótesis', 'La H₀ es la hipótesis {nula} y la H₁ la {alternativa}. Una hipótesis con una exposición y un resultado es {simple}; con más de uno, {compleja}.')],
+  error: [X('La hipótesis «el consumo de bebidas azucaradas se asocia a diabetes tipo 2» es de tipo [causal=>correlacional], porque afirma una asociación sin decir que una variable provoca la otra.')],
+  oral: [{ q: '¿Qué es una hipótesis y cuándo no hay?', c: ['Respuesta tentativa a la pregunta, antes de investigar', 'Se formula como afirmación', 'Relaciona variables medibles y es contrastable', 'No hay en los descriptivos', 'En los cualitativos se genera durante el proceso'], e: 'Dá la hipótesis nula de un ejemplo tuyo.' }]
+},
+obj: {
+  vf: [
+    V('«Implementar un programa de prevención» es un buen objetivo de investigación.', 0, 'Es una intervención, no dice qué se quiere conocer.'),
+    V('Los objetivos se redactan con un verbo en infinitivo.', 1, 'Estimar, determinar, comparar, analizar…'),
+    V('Los objetivos específicos agregan temas que no están en el general.', 0, 'Son partes del general: al cumplirlos se cumple el general.'),
+    V('Un objetivo cualitativo puede empezar con «comprender» o «explorar».', 1, 'Esos verbos apuntan a significados y experiencias.')
+  ],
+  pares: [{ t: 'Pregunta y verbo del objetivo', p: [['¿Cuál es la prevalencia de…?', 'Estimar'], ['¿X se asocia a Y?', 'Analizar la asociación'], ['¿Qué grupo tiene más…?', 'Comparar'], ['¿Qué significa para las personas…?', 'Comprender']] }],
+  clasif: [{ t: '¿Es un objetivo de investigación?', c: ['Sí', 'No'], i: [['Estimar la prevalencia de DM en la población rural de un departamento de San Luis', 0], ['Realizar una búsqueda bibliográfica sobre EPOC', 1], ['Implementar un taller de lactancia', 1], ['Analizar la asociación entre tabaquismo y EPOC en mayores de 65 años de Mar del Plata, 2010–2020', 0], ['Realizar una investigación sobre EPOC', 1], ['Describir los significados de la maternidad en adolescentes del barrio', 0]] }],
+  cloze: [Z('Redacción', 'El objetivo empieza con un verbo en {infinitivo} y delimita {población|poblacion|persona}, {lugar} y {tiempo}.')],
+  error: [X('Objetivo general: [realizar un estudio sobre=>analizar la asociación entre] tabaquismo y EPOC en mayores de 65 años de Mar del Plata, 2010–2020.', '«Realizar un estudio» es la actividad, no lo que se quiere conocer.')],
+  oral: [{ q: 'Escribí en voz alta un objetivo general y dos específicos para un estudio de obesidad infantil.', c: ['Verbo en infinitivo', 'Población, lugar y tiempo', 'Específicos incluidos en el general', 'Un solo aspecto por específico', 'Medibles y alcanzables'] }]
+},
+var: {
+  vf: [
+    V('La misma variable puede ser de distinto tipo según cómo se operacionalice.', 1, 'La edad puede ser discreta (años), ordinal (grupos) o dicotómica.'),
+    V('Si todos los participantes tienen el mismo valor, sigue siendo una variable.', 0, 'Pasa a ser una constante en ese estudio.'),
+    V('La variable dependiente es la causa supuesta.', 0, 'Es el efecto o resultado. La causa supuesta es la independiente.'),
+    V('Los dardos agrupados pero lejos del centro muestran una medición precisa pero no exacta.', 1, 'Precisión es poco error aleatorio; exactitud, poco error sistemático.'),
+    V('Una variable dicotómica contiene más información que una continua.', 0, 'Al revés: la continua es la más granular.')
+  ],
+  pares: [
+    { t: 'Tipo de variable y ejemplo', p: [['Continua', 'Hemoglobina en g/dl'], ['Discreta', 'Días de internación'], ['Nominal', 'Grupo sanguíneo'], ['Ordinal', 'Asintomático, leve, moderado, grave'], ['Dicotómica', 'Compromiso renal: sí o no']] },
+    { t: 'Conceptos', p: [['Definición conceptual', 'Qué significa la variable'], ['Definición operacional', 'Cómo se la va a medir'], ['Exactitud (validez)', 'Sin error sistemático'], ['Precisión (confiabilidad)', 'Sin error aleatorio']] }
+  ],
+  clasif: [{ t: 'Edad: ¿qué tipo es si se mide así?', c: ['Discreta', 'Ordinal', 'Dicotómica'], i: [['En años cumplidos', 0], ['Menor de 1, 1 a 3, 4 a 12 y 13 a 18 años', 1], ['Mayor de 65: sí o no', 2], ['Grupo etario 0–4, 5–9 y 10–14', 1]] },
+    { t: '¿Definición conceptual u operacional?', c: ['Conceptual', 'Operacional'], i: [['Peso en gramos con balanza digital', 1], ['Enfermedad crónica con presión arterial elevada', 0], ['PAS ≥ 140 en dos tomas separadas', 1], ['Capacidad de ponerse en el lugar del otro', 0], ['Puntaje de la escala de Jefferson', 1]] }],
+  orden: [{ t: 'Operacionalizar una variable', i: ['Variable', 'Dimensiones', 'Indicadores', 'Categorías o valores'] },
+    { t: 'De más a menos información', i: ['Continua', 'Discreta', 'Ordinal', 'Dicotómica'], e: 'Conviene recolectar lo más granular posible y categorizar después.' }],
+  cloze: [Z('Roles', 'La variable {independiente} es la causa supuesta y corresponde a la {I} de PICO. La {dependiente} es el efecto y corresponde a la {O}.')],
+  error: [X('En «terapia con estatinas para la prevención secundaria del ACV», la variable independiente es la terapia con estatinas y la dependiente es [pacientes con ACV=>un nuevo ACV].', 'La población no es una variable dependiente.'),
+    X('El número de hijos es una variable cuantitativa [continua=>discreta], porque solo admite valores enteros.')],
+  oral: [{ q: 'Operacionalizá «estado nutricional» en escolares.', c: ['Definición conceptual', 'Definición operacional: instrumento y criterio', 'Indicador (por ejemplo IMC por edad)', 'Categorías o unidad', 'Digo qué tipo de variable queda'], e: '¿Qué perdés si la dejás dicotómica?' }]
+},
+pob: {
+  vf: [
+    V('Los criterios de exclusión son la negación de los de inclusión.', 0, 'Son excepciones dentro de los que ya cumplen la inclusión.'),
+    V('La muestra se describe con el número final de incluidos.', 1, 'La población se describe sin número.'),
+    V('El muestreo por bola de nieve es probabilístico.', 0, 'Es no probabilístico: los participantes refieren a otros.'),
+    V('En un estudio ecológico la unidad de análisis es la población.', 1, 'Se trabaja con datos agregados.')
+  ],
+  pares: [{ t: 'Muestreo y cómo funciona', p: [['Aleatorio simple', 'Sorteo desde una lista completa'], ['Sistemático', 'Uno de cada k'], ['Estratificado', 'Se divide por sexo o edad y se muestrea en cada grupo'], ['Por conglomerados', 'Se sortean escuelas o barrios'], ['Bola de nieve', 'Un participante refiere a otro'], ['Intencional', 'El investigador elige los casos que mejor muestran el fenómeno']] }],
+  clasif: [{ t: '¿Probabilístico o no?', c: ['Probabilístico', 'No probabilístico'], i: [['Sorteo de 200 historias clínicas de la lista completa', 0], ['Alumnos que estaban en el buffet', 1], ['Sorteo de 10 escuelas y todos sus alumnos', 0], ['Referidos por otros participantes', 1], ['Uno de cada 10 pacientes, con inicio al azar', 0], ['Informantes elegidos por su experiencia', 1]] }],
+  orden: [{ t: 'De lo más amplio a lo más chico', i: ['Población blanco', 'Población accesible', 'Elegibles (cumplen criterios)', 'Muestra incluida'] }],
+  cloze: [Z('Población y muestra', 'La población {blanco|diana|objetivo} es a la que quiero generalizar. La {accesible} es a la que puedo llegar. Los incluidos forman la {muestra}.')],
+  error: [X('Se revisaron 528 historias clínicas elegibles y se incluyeron 423 pacientes. La muestra es de [528=>423] pacientes.', 'Los elegibles no son la muestra.')],
+  oral: [{ q: 'Diferenciá población blanco, accesible y muestra con un ejemplo.', c: ['Blanco: a quién generalizo', 'Accesible: a quién puedo llegar', 'Muestra: los incluidos, con n', 'Inclusión y exclusión', 'Qué muestreo usaría'], e: '¿Qué pasa con la validez externa si los criterios son muy estrictos?' }]
+},
+dis: {
+  vf: [
+    V('Lo que define a un estudio experimental es que el investigador asigna la intervención.', 1, 'Si solo observa, es observacional.'),
+    V('El estudio de casos y controles forma los grupos según la exposición.', 0, 'Los forma según el evento. Por la exposición los forma la cohorte.'),
+    V('Una cohorte puede ser retrospectiva.', 1, 'Se reconstruye con registros, pero la lógica sigue siendo de la exposición al evento.'),
+    V('Un IC 95 % del OR de 0,8 a 2,4 muestra una asociación significativa.', 0, 'Incluye el 1, así que no es significativa.'),
+    V('El corte transversal permite calcular la prevalencia.', 1, 'Por eso sirve para planificación sanitaria.'),
+    V('La cohorte es el mejor diseño para enfermedades raras.', 0, 'Es ineficiente para eso. Conviene casos y controles.')
+  ],
+  pares: [
+    { t: 'Diseño y medida', p: [['Transversal', 'Prevalencia'], ['Cohorte', 'Riesgo relativo (RR)'], ['Casos y controles', 'Odds ratio (OR)'], ['Ecológico', 'Correlación entre tasas']] },
+    { t: 'Diseño y punto débil', p: [['Ensayo clínico', 'Menor validez externa y límites éticos'], ['Cohorte prospectiva', 'Pérdidas en el seguimiento'], ['Casos y controles', 'Sesgo de recuerdo y de selección'], ['Transversal', 'No establece temporalidad'], ['Ecológico', 'No se puede extrapolar al individuo']] },
+    { t: 'Fases del ensayo clínico', p: [['Fase I', 'Seguridad y dosis en pocos voluntarios'], ['Fase II', 'Actividad y dosis en menos de 100'], ['Fase III', 'Eficacia y seguridad comparada'], ['Fase IV', 'Farmacovigilancia']] }
+  ],
+  clasif: [{ t: '¿Qué diseño es?', c: ['Ensayo clínico', 'Cohorte', 'Casos y controles', 'Transversal', 'Ecológico'], i: [['Sortean vacuna o placebo', 0], ['Siguen 5 años a fumadores y no fumadores', 1], ['Comparan enfermos y sanos y preguntan por el pasado', 2], ['Encuesta en un único momento', 3], ['Relacionan cobertura y tasas por provincia', 4], ['Con historias clínicas de 2014 a 2017, van de la exposición al evento', 1]] },
+    { t: '¿Experimental u observacional?', c: ['Experimental', 'Observacional'], i: [['Asignación al azar con placebo', 0], ['Registro de lo que ya comen', 1], ['Antes y después de un programa asignado por el equipo', 0], ['Prevalencia en una encuesta nacional', 1]] }],
+  orden: [{ t: 'Las preguntas para reconocer el diseño', i: ['¿El investigador asignó la intervención?', '¿La unidad son poblaciones?', '¿Se midió todo a la vez?', '¿Los grupos se armaron por exposición o por evento?'] },
+    { t: 'Fases de un fármaco', i: ['Preclínica', 'Fase I', 'Fase II', 'Fase III', 'Fase IV'] }],
+  cloze: [Z('Leer resultados', 'Si el RR es igual a {1|uno}, no hay asociación. Mayor a 1 es factor de {riesgo} y menor a 1, factor {protector}. Si el IC 95 % incluye el {1|uno}, no es significativo.'),
+    Z('Formar grupos', 'En la cohorte los grupos se arman por la {exposición|exposicion}. En casos y controles, por el {evento|resultado}.')],
+  error: [X('Se compararon 80 pacientes con fractura de cadera y 160 sin fractura, y se les preguntó por el uso previo de omeprazol. Es un estudio de [cohorte=>casos y controles] y su medida es el [riesgo relativo=>odds ratio].', 'Los grupos se armaron por el evento.'),
+    X('El estudio relacionó la cobertura de vacunación y la tasa de sarampión de 24 provincias. Es un diseño ecológico y [permite=>no permite] sacar conclusiones sobre cada individuo.', 'Hacerlo sería una falacia ecológica.')],
+  caso: [
+    { q: 'Un equipo toma las historias clínicas de 2015 a 2018 de una maternidad. Compara a embarazadas de 40 años o más con menores de 40 y mira quiénes tuvieron parto prematuro. RR = 1,8 (IC 95 % 1,2 a 2,6).', p: [
+      { q: '¿Qué diseño es?', o: ['Cohorte retrospectiva', 'Casos y controles', 'Corte transversal'], c: 0, e: 'Los grupos se arman por la exposición (edad materna) y el evento ya había ocurrido al empezar.' },
+      { q: '¿Cuál es la variable independiente?', o: ['El parto prematuro', 'La edad materna', 'La maternidad donde se atendieron'], c: 1, e: 'El parto prematuro es la dependiente.' },
+      { q: '¿Cómo leés el resultado?', o: ['No significativo, porque el RR es menor a 2', 'Riesgo 1,8 veces mayor y significativo', 'Factor protector'], c: 1, e: 'El RR es mayor a 1 y el intervalo no incluye el 1.' },
+      { q: '¿Cuál es su limitación típica?', o: ['Depende de la calidad de los registros', 'Falacia ecológica', 'No se puede calcular incidencia'], c: 0, e: 'Datos faltantes o mal cargados en las historias clínicas.' }] },
+    { q: 'Se sortean 200 adultos con dolor lumbar: la mitad recibe un programa de ejercicios y la otra mitad, el tratamiento habitual. Quien evalúa el dolor no sabe a qué grupo pertenece cada uno.', p: [
+      { q: '¿Qué diseño es?', o: ['Cohorte prospectiva', 'Cuasiexperimental', 'Ensayo clínico aleatorizado'], c: 2, e: 'Hubo asignación al azar y grupo control.' },
+      { q: '¿Para qué sirvió que el evaluador no supiera el grupo?', o: ['Para evitar sesgos de información', 'Para eliminar la confusión', 'Para aumentar la validez externa'], c: 0, e: 'Eso es el ciego. La confusión la controla la aleatorización.' },
+      { q: '¿Qué exige éticamente la aleatorización?', o: ['Que no se sepa de antemano qué rama es mejor', 'Que todos reciban placebo', 'Que participen solo sanos'], c: 0, e: 'Se llama equipoise.' }] }
+  ],
+  oral: [{ q: 'Compará cohorte con casos y controles.', c: ['Cómo se arman los grupos: exposición o evento', 'Medida: RR o OR', 'Cohorte: exposiciones raras, temporalidad e incidencia', 'Casos y controles: enfermedades raras, rápido y barato', 'Desventajas de cada uno'], e: '¿Cuándo una cohorte es retrospectiva?' },
+    { q: '¿Por qué el ensayo clínico es el más fuerte para probar causalidad, y qué límites tiene?', c: ['El investigador asigna la intervención', 'La aleatorización hace grupos comparables', 'El ciego evita sesgos de información', 'Límite: validez externa', 'Límites éticos y de costo'] }]
+},
+ses: {
+  vf: [
+    V('Un sesgo se corrige aumentando el tamaño de la muestra.', 0, 'Eso reduce el error aleatorio. El sesgo es sistemático.'),
+    V('La aleatorización sirve para controlar la confusión.', 1, 'Hace que los grupos sean comparables salvo en la intervención.'),
+    V('El sesgo de recuerdo es típico de los casos y controles.', 1, 'Los casos recuerdan más sus exposiciones.'),
+    V('Criterios de inclusión muy estrictos aumentan la validez externa.', 0, 'La reducen: cuesta más generalizar.')
+  ],
+  pares: [{ t: 'Problema y ejemplo', p: [['Sesgo de recuerdo', 'Los enfermos recuerdan más lo que tomaron'], ['Sesgo de selección', 'Se pierden justo los pacientes más graves'], ['Confusión', 'El café parece dañar, pero los que toman café fuman más'], ['Causalidad reversa', 'La enfermedad cambió la exposición, y no al revés'], ['Falacia ecológica', 'Atribuir a cada persona lo que se vio en su provincia']] }],
+  clasif: [{ t: '¿Qué tipo de problema es?', c: ['Selección', 'Información', 'Confusión'], i: [['Controles elegidos de otra población', 0], ['El entrevistador insiste más con los casos', 1], ['La edad explica parte de la asociación', 2], ['Pérdidas de seguimiento distintas en cada grupo', 0], ['Historias clínicas con datos faltantes', 1], ['Se trata a los más graves con el fármaco nuevo', 2]] },
+    { t: 'Controlar la confusión: ¿en el diseño o en el análisis?', c: ['Diseño', 'Análisis'], i: [['Aleatorización', 0], ['Apareamiento', 0], ['Estratificación', 1], ['Ajuste multivariado', 1], ['Restricción', 0]] }],
+  cloze: [Z('Validez', 'La validez {interna} dice si los resultados son verdaderos para la muestra. La {externa} dice si se pueden generalizar. El sesgo es un error {sistemático|sistematico}.')],
+  error: [X('En los ensayos clínicos la validez interna es máxima, y la validez externa es [también máxima=>limitada], porque los criterios y las condiciones son muy controlados.')],
+  oral: [{ q: '¿Qué diferencia hay entre sesgo, confusión y azar?', c: ['Sesgo: error sistemático', 'Selección e información, con un ejemplo', 'Confusión: una tercera variable', 'Azar: error aleatorio, baja con más muestra', 'Cómo se previene cada uno'] }]
+},
+evid: {
+  vf: [
+    V('El ensayo clínico es siempre el mejor diseño.', 0, 'Depende de la pregunta. Para una prevalencia, conviene el transversal.'),
+    V('La opinión de expertos está en la base de la pirámide.', 1, 'Junto con los estudios en animales e in vitro.'),
+    V('Una cohorte tiene mayor nivel de evidencia que un estudio de casos y controles.', 1, 'Asegura mejor la secuencia temporal.')
+  ],
+  pares: [{ t: 'Pregunta y diseño más apropiado', p: [['¿Cuál es la prevalencia de X?', 'Corte transversal'], ['¿Qué se asocia a una enfermedad rara?', 'Casos y controles'], ['¿Qué efectos tiene una exposición en el tiempo?', 'Cohorte'], ['¿Es eficaz una vacuna?', 'Ensayo clínico aleatorizado'], ['¿Qué impacto tuvo una campaña en las tasas?', 'Ecológico'], ['¿Qué significa para las personas?', 'Cualitativo']] }],
+  clasif: [{ t: '¿Qué te dice el cuartil y qué el nivel de evidencia?', c: ['Cuartil', 'Nivel de evidencia'], i: [['Califica a la revista', 0], ['Depende del diseño del estudio', 1], ['Q1 es el de mayor impacto', 0], ['Mejora con mayor control y menos riesgo de sesgo', 1]] }],
+  orden: [{ t: 'La pirámide, de mayor a menor evidencia', i: ['Revisiones sistemáticas y metaanálisis', 'Ensayos clínicos aleatorizados', 'Cohortes', 'Casos y controles', 'Transversales y ecológicos', 'Series y reportes de casos', 'Opinión de expertos'] }],
+  cloze: [Z('Pirámide', 'En la punta están las revisiones {sistemáticas|sistematicas} y los {metaanálisis|metaanalisis|meta-análisis}. En la base, la opinión de {expertos}.')],
+  error: [X('Para estudiar los factores asociados a una enfermedad rara conviene [una cohorte=>un estudio de casos y controles], porque es rápido, barato y parte de los enfermos.')],
+  oral: [{ q: 'Ordená los niveles de evidencia y explicá por qué no hay un diseño mejor para todo.', c: ['Orden de la pirámide', 'Criterio: control y riesgo de sesgo', 'La pregunta define el diseño', 'Ejemplo: prevalencia con transversal', 'Ejemplo: enfermedad rara con casos y controles'] }]
+},
+cuali: {
+  vf: [
+    V('La saturación se alcanza cuando los datos ya no aportan información nueva.', 1, 'Es el criterio para cerrar la muestra.'),
+    V('Una encuesta con preguntas cerradas es una técnica cualitativa.', 0, 'Es cuantitativa.'),
+    V('La transferibilidad equivale a una muestra probabilística grande.', 0, 'Es poder aplicar los hallazgos a contextos similares, con una descripción detallada del contexto.'),
+    V('La reflexividad es analizar cómo influyen la presencia y los supuestos del investigador.', 1, 'Es central en la etnografía.'),
+    V('Existe un trabajo de campo totalmente neutro.', 0, 'No existe trabajo de campo neutro.')
+  ],
+  pares: [
+    { t: 'Diseños cualitativos', p: [['Fenomenológico', 'Experiencia vivida de un fenómeno'], ['Teoría fundamentada', 'Construir teoría desde los datos'], ['Etnográfico', 'Un grupo que comparte una cultura'], ['Narrativo o biográfico', 'Historias de vida']] },
+    { t: 'Criterios de rigor', p: [['Credibilidad', 'Interpretaciones que los participantes reconocen'], ['Dependencia', 'Se pueden reproducir los procesos'], ['Confirmabilidad', 'Limitar la subjetividad del investigador'], ['Transferibilidad', 'Aplicar a contextos similares']] }
+  ],
+  clasif: [{ t: '¿Técnica cualitativa o cuantitativa?', c: ['Cualitativa', 'Cuantitativa'], i: [['Entrevista en profundidad', 0], ['Encuesta cerrada', 1], ['Observación participante', 0], ['Grupo focal', 0], ['Entrevista estructurada', 1], ['Historia de vida', 0]] },
+    { t: '¿Qué muestreo intencional es?', c: ['Extremo', 'Homogéneo', 'Heterogéneo', 'Bola de nieve'], i: [['Centros con muy alta y muy baja satisfacción', 0], ['Solo camioneros en riesgo de VIH', 1], ['Personas de distintos grupos socioeconómicos', 2], ['Una persona recomienda a otra de un grupo oculto', 3]] }],
+  orden: [{ t: 'Etapas de la investigación cualitativa', i: ['Fase exploratoria', 'Trabajo de campo', 'Análisis e interpretación'], e: 'Es flexible: se puede volver atrás.' }],
+  cloze: [Z('Cualitativa', 'El diseño {fenomenológico|fenomenologico} estudia la experiencia vivida. El {etnográfico|etnografico} estudia una cultura. La muestra se cierra por {saturación|saturacion}.')],
+  error: [X('Se hicieron 18 entrevistas en profundidad a cuidadoras, hasta alcanzar [el tamaño muestral calculado=>la saturación de los datos], y se usaron seudónimos para proteger la identidad.')],
+  oral: [{ q: '¿Cómo se asegura el rigor en una investigación cualitativa?', c: ['Credibilidad: casos negativos y triangulación', 'Dependencia: documentar y varios codificadores', 'Confirmabilidad: vía de verificación', 'Transferibilidad: describir el contexto', 'Reflexividad'], e: '¿Qué diferencia hay entre transferir y generalizar?' }]
+},
+iap: {
+  vf: [
+    V('La IAP prescinde de las técnicas cuantitativas.', 0, 'Combina técnicas participativas, cualitativas y también cuantitativas.'),
+    V('En la IAP la pregunta surge de una preocupación de la comunidad.', 1, 'En la investigación convencional surge de un vacío académico.'),
+    V('El fin principal de la IAP es publicar resultados.', 0, 'Busca conocimiento crítico, participación y transformación.'),
+    V('Fals Borda propone la idea de «sentipensar».', 1, 'Es parte de la escuela latinoamericana, con dimensión política y emancipadora.')
+  ],
+  pares: [{ t: 'Referentes', p: [['Kurt Lewin', 'Década de 1940: planificar, actuar, observar y reflexionar'], ['Paulo Freire', 'Educación y conciencia crítica, Brasil'], ['Orlando Fals Borda', 'Sociología comprometida, Colombia'], ['Stenhouse y Elliot', 'Década de 1970, Inglaterra']] }],
+  clasif: [{ t: '¿Investigación convencional o IAP?', c: ['Convencional', 'IAP'], i: [['Sujeto y objeto separados', 0], ['La comunidad co-investiga', 1], ['Neutralidad valorativa', 0], ['Devolución en formas comprensibles para la comunidad', 1], ['Expertos externos definen el problema', 0], ['Diálogo de saberes', 1], ['El producto es solo la publicación', 0]] }],
+  orden: [{ t: 'Ciclo de la IAP', i: ['Identificar y priorizar problemas con la comunidad', 'Planificar', 'Actuar', 'Observar y sistematizar', 'Reflexionar', 'Nuevo ciclo'] }],
+  cloze: [Z('IAP', 'La relación sujeto/objeto se reemplaza por {sujeto/sujeto|sujeto sujeto|sujeto-sujeto}. Sus tres objetivos son producir {conocimiento} crítico, fortalecer la {participación|participacion} y {transformar|modificar} la realidad.')],
+  error: [X('En la IAP el investigador actúa como [experto que dirige=>facilitador] y los resultados vuelven a la comunidad de forma sistemática.')],
+  caso: [{ q: 'Un centro de salud nota muchas diarreas en un barrio sin cloacas. El equipo quiere trabajar con IAP.', p: [
+    { q: '¿Cuál es el primer paso?', o: ['Diseñar una campaña desde el centro de salud', 'Identificar y priorizar el problema con los vecinos', 'Tomar muestras de agua al azar y publicar'], c: 1, e: 'La pregunta tiene que surgir de la comunidad.' },
+    { q: '¿Qué técnica participativa sirve para ubicar los puntos de riesgo?', o: ['Mapeo comunitario', 'Ensayo doble ciego', 'Metaanálisis'], c: 0, e: 'También sirven el árbol de problemas o la fotovoz.' },
+    { q: 'La asamblea decide no participar de una etapa. ¿Qué corresponde?', o: ['Seguir igual, porque el proyecto ya fue aprobado', 'Aceptar la negativa', 'Reemplazar a los vecinos por estudiantes'], c: 1, e: 'Respetar la decisión de la comunidad es parte del enfoque.' }] }],
+  oral: [{ q: '¿Qué es la IAP y en qué se diferencia de la investigación convencional?', c: ['La comunidad investiga: sujeto/sujeto', 'Triple objetivo', 'Compromiso explícito, no neutralidad', 'Ciclo de reflexión y acción', 'Devolución y diálogo de saberes'], e: 'Nombrá dos referentes y qué aportó cada uno.' }]
+},
+etica: {
+  vf: [
+    V('El consentimiento informado es solo una firma.', 0, 'Es un proceso, con información clara y derecho a retirarse.'),
+    V('Un estudio observacional con historias clínicas puede quedar exceptuado del consentimiento si el CEI lo aprueba.', 1, 'Cuando pedirlo es impracticable y el riesgo es mínimo, con confidencialidad garantizada.'),
+    V('Un ensayo clínico puede hacerse sin consentimiento escrito si el riesgo es bajo.', 0, 'En los ensayos clínicos el consentimiento escrito es obligatorio.'),
+    V('En la investigación con menores también se busca su asentimiento.', 1, 'Según su madurez, además del consentimiento de los representantes.'),
+    V('El informe Belmont surge después del caso Tuskegee.', 1, 'Plantea respeto por las personas, beneficencia y justicia.')
+  ],
+  pares: [
+    { t: 'Documento y aporte', p: [['Código de Núremberg', 'El consentimiento voluntario es esencial'], ['Declaración de Helsinki', 'Asociación Médica Mundial, 1964'], ['Informe Belmont', 'Tres principios, después de Tuskegee'], ['UNESCO 2005', 'Bioética y derechos humanos']] },
+    { t: 'Normas argentinas', p: [['Res. 1480/2011', 'Guía para investigaciones con seres humanos'], ['Ley 26.529', 'Derechos del paciente e historia clínica'], ['Ley 25.326', 'Protección de datos personales'], ['Ley 15.462', 'Ética en investigación, provincia de Buenos Aires']] }
+  ],
+  clasif: [{ t: '¿Qué principio está en juego?', c: ['Autonomía', 'Beneficencia', 'No maleficencia', 'Justicia'], i: [['Poder retirarse sin consecuencias', 0], ['Maximizar los beneficios', 1], ['Evitar daños innecesarios', 2], ['No elegir siempre a los más pobres para los riesgos', 3], ['Consentimiento libre e informado', 0]] },
+    { t: '¿Requiere consentimiento informado?', c: ['Sí', 'Puede no requerirlo'], i: [['Extracción de sangre en una encuesta', 0], ['Datos públicos agregados por provincia', 1], ['Entrevista grabada', 0], ['Historias clínicas anonimizadas, con aval del CEI', 1], ['Ensayo de una vacuna', 0]] }],
+  orden: [{ t: 'Línea de tiempo', i: ['Código de Núremberg', 'Declaración de Helsinki', 'Informe Belmont', 'Declaración de la UNESCO', 'Resolución 1480'] }],
+  cloze: [Z('Siempre', 'Todo protocolo pasa por un {comité|comite|CEI} de ética antes de empezar. Los datos de salud son datos {sensibles}. El consentimiento es {voluntario|libre} y se puede retirar en cualquier momento.')],
+  error: [X('El protocolo se presentó al comité de ética [al terminar la recolección=>antes de empezar] y los datos se anonimizaron.'),
+    X('Usar placebo es ético [aunque exista=>solo si no existe] un tratamiento eficaz conocido.')],
+  oral: [{ q: '¿Qué consideraciones éticas pide un ensayo clínico y cuáles una cohorte con historias clínicas?', c: ['Ambos: aprobación del CEI', 'Ensayo: CI escrito siempre', 'Ensayo: equipoise y eventos adversos', 'Cohorte: posible excepción del CI', 'Confidencialidad y anonimización'], e: '¿Qué norma nacional lo regula?' },
+    { q: 'Explicá los cuatro principios con un ejemplo de cada uno.', c: ['Autonomía', 'Beneficencia', 'No maleficencia', 'Justicia'] }]
+},
+art: {
+  vf: [
+    V('La muestra final se busca en los métodos.', 0, 'Está en los resultados, con el diagrama de flujo y la tabla 1.'),
+    V('El objetivo suele estar al final de la introducción.', 1, 'Después del vacío de conocimiento.'),
+    V('Las limitaciones del estudio se presentan en la introducción.', 0, 'Van en la discusión, junto con la comparación con otros estudios.')
+  ],
+  pares: [{ t: 'Pista del resumen y qué te dice', p: [['«Asignados aleatoriamente»', 'Ensayo clínico'], ['«Tasas por provincia»', 'Ecológico'], ['«En un único encuentro»', 'Transversal'], ['«Expuestos y no expuestos, seguidos»', 'Cohorte'], ['«Se compararon enfermos con sanos»', 'Casos y controles'], ['«Entrevistas en profundidad»', 'Cualitativo']] }],
+  orden: [{ t: 'El método en 7 pasos', i: ['Abordaje', 'Pregunta y objetivo', 'Hipótesis', 'Variables', 'Población y muestra', 'Diseño', 'Ética'] }, { t: 'Estructura del artículo', i: ['Introducción', 'Métodos', 'Resultados', 'Discusión'] }],
+  cloze: [Z('Examen', 'La VI es la {exposición|exposicion|intervención|intervencion} y la VD el {resultado|evento}. La población va sin {número|numero|n} y la muestra con el {n|número|numero} final.')],
+  oral: [{ q: 'Elegí un artículo de clase y contalo siguiendo los 7 pasos.', c: ['Abordaje', 'Pregunta y objetivo', 'Hipótesis', 'Variables', 'Población y muestra', 'Diseño con una ventaja y una desventaja', 'Ética'] }]
+}
+};
+
+/* preguntas de opción múltiple y tarjetas ya existentes, en el formato común (la correcta va primero) */
+const mcDe = (q, i) => ({ id: i, q: q.q, o: [q.o[q.a], ...q.o.filter((_, j) => j !== q.a)], e: q.e || q.why || '' });
+Object.keys(PIAS.act).forEach(k => {
+  const a = PIAS.act[k];
+  a.mc = PIAS.questions.map((q, i) => q.t === k ? mcDe(q, 'q' + i) : 0).filter(Boolean);
+  a.cards = PIAS.flash.filter(f => f[0] === k).map(f => [f[1], f[2]]);
+});
+
+/* ---------- talleres prácticos ---------- */
+const num = n => String(n).replace('.', ',');
+const DIS = ['Ensayo clínico', 'Cohorte', 'Casos y controles', 'Transversal', 'Ecológico', 'Cualitativo', 'IAP'];
+PIAS.talleres = [
+  { id: 'diseno', g: '?', t: '¿Qué diseño es?', d: 'Asistente paso a paso para reconocer el diseño de un resumen.', href: '#repaso/wizard' },
+  { id: 'variables', g: 'x,y', t: 'Clasificar variables', d: 'Continua, discreta, nominal, dicotómica u ordinal.', href: '#repaso/drill' },
+  { id: 'relampago', g: 'ECA', t: 'Diseño relámpago', d: 'Una frase, un diseño. Para reconocerlos de un vistazo.', f: c => AP.rapido(c, { et: DIS, L: [
+    { q: 'Se asignó al azar a 300 niños a recibir hierro o placebo.', k: 0, e: 'Asignación al azar: experimental.' },
+    { q: 'Se siguió durante 8 años a trabajadores expuestos y no expuestos a plaguicidas.', k: 1, e: 'Grupos por exposición, seguidos en el tiempo.' },
+    { q: 'Se compararon 90 pacientes con cáncer de páncreas y 180 sin él, y se indagó el consumo previo de tabaco.', k: 2, e: 'Grupos por evento y búsqueda hacia atrás.' },
+    { q: 'En una única visita se midió la presión y se preguntó por el consumo de sal a 1.200 personas.', k: 3, e: 'Todo en un solo momento.' },
+    { q: 'Se correlacionó la cobertura de vacuna antigripal con la mortalidad por neumonía en 24 jurisdicciones.', k: 4, e: 'La unidad es la jurisdicción, no la persona.' },
+    { q: 'Se entrevistó en profundidad a 15 personas trasplantadas sobre su experiencia de espera.', k: 5, e: 'Busca comprender una experiencia vivida.' },
+    { q: 'Vecinos y equipo de salud definieron el problema, hicieron un mapeo y decidieron acciones.', k: 6, e: 'La comunidad participa en todo el proceso.' },
+    { q: 'Con historias clínicas de 2010 a 2015 se comparó la infección en operados con técnica abierta o laparoscópica.', k: 1, e: 'Es una cohorte retrospectiva: va de la exposición al evento.' },
+    { q: 'Se estimó la prevalencia de anemia en embarazadas de un hospital durante marzo.', k: 3, e: 'Prevalencia en un período corto y definido.' },
+    { q: 'Se sorteó qué pacientes recibirían rehabilitación virtual o presencial, y el evaluador no sabía el grupo.', k: 0, e: 'Aleatorizado y con ciego del evaluador.' },
+    { q: 'Grupos focales con adolescentes sobre lo que sienten al consultar por anticoncepción.', k: 5, e: 'Indaga percepciones y significados.' },
+    { q: 'Madres de bebés con una malformación rara y madres de bebés sanos contestaron qué medicamentos tomaron.', k: 2, e: 'Enfermedad rara: se parte de los casos.' },
+    { q: 'Se comparó el consumo promedio de azúcar por país con la tasa de diabetes de cada uno.', k: 4, e: 'Datos agregados por país.' }] }) },
+  { id: 'resultado', g: 'IC', t: 'Leé el resultado', d: 'Te damos una medida con su intervalo: decí qué significa.', i: 'Mirá primero si el intervalo incluye el 1 y después de qué lado queda. Los números cambian cada vez.', f: c => AP.rapido(c, { et: ['Factor de riesgo', 'Factor protector', 'No significativo'], gen: () => {
+    const k = AP.ent(0, 2), m = AP.uno(['RR', 'OR']), r = (a, b) => Math.round((a + Math.random() * (b - a)) * 100) / 100;
+    let lo, hi; if (k === 0) { lo = r(1.08, 2); hi = lo + r(.6, 2.5); } else if (k === 1) { hi = r(.5, .93); lo = hi * r(.35, .75); } else { lo = r(.45, .95); hi = r(1.08, 2.6); }
+    const est = Math.sqrt(lo * hi), f = x => num(x.toFixed(2)), RI = [['tabaquismo', 'parto prematuro'], ['bebidas azucaradas', 'diabetes tipo 2'], ['bajo peso al nacer', 'reinternación']], PR = [['actividad física', 'caídas'], ['lactancia exclusiva', 'internación por bronquiolitis'], ['uso de casco', 'traumatismo grave']], par = AP.uno(k === 0 ? RI : k === 1 ? PR : RI.concat(PR));
+    const X0 = 46, W = 248, x = v => X0 + (Math.log(v) - Math.log(.15)) / (Math.log(6) - Math.log(.15)) * W;
+    return { k, q: `${par[0][0].toUpperCase() + par[0].slice(1)} y ${par[1]}: ${m} = ${f(est)} (IC 95 % ${f(lo)} a ${f(hi)})<svg viewBox="0 0 340 74" class="ap-forest" role="img" aria-label="Intervalo de ${f(lo)} a ${f(hi)}, con el 1 como referencia"><path class="eje" d="M${X0} 52H${X0 + W}"/><path class="nulo" d="M${x(1)} 8V58"/><path class="ic" d="M${x(lo)} 28H${x(hi)}M${x(lo)} 21v14M${x(hi)} 21v14"/><rect x="${x(est) - 7}" y="21" width="14" height="14"/><text x="${x(1)}" y="70">1</text><text x="${x(.25)}" y="70">0,25</text><text x="${x(4)}" y="70">4</text></svg>`,
+      e: k === 2 ? 'El intervalo incluye el 1: no hay asociación estadísticamente significativa.' : k === 0 ? `Todo el intervalo está por encima de 1: la exposición se asocia a más ${m === 'RR' ? 'riesgo' : 'odds'} del evento.` : 'Todo el intervalo está por debajo de 1: la exposición se asocia a menos eventos.' }; } }) },
+  { id: 'pico', g: 'PICO', t: 'Desarmá la pregunta', d: 'Ubicá cada parte en población, intervención, comparación, resultado o tiempo.', f: c => { const Q = [
+    ['En adultos mayores de residencias, ¿la vitamina D, comparada con placebo, reduce las infecciones respiratorias en 12 meses?', ['adultos mayores de residencias', 'vitamina D', 'placebo', 'infecciones respiratorias', '12 meses']],
+    ['En embarazadas de bajo riesgo, ¿el parto domiciliario, comparado con el institucional, cambia la tasa de complicaciones neonatales en los primeros 28 días?', ['embarazadas de bajo riesgo', 'parto domiciliario', 'parto institucional', 'complicaciones neonatales', 'primeros 28 días']],
+    ['En adultos de Rosario, ¿el patrón alimentario no saludable, frente al saludable, se asocia a colelitiasis durante 2019?', ['adultos de Rosario', 'patrón alimentario no saludable', 'patrón saludable', 'colelitiasis', '2019']],
+    ['En escolares con asma, ¿un taller de inhaladores, frente al control habitual, disminuye las consultas a guardia en 6 meses?', ['escolares con asma', 'taller de inhaladores', 'control habitual', 'consultas a guardia', '6 meses']]];
+    const N = ['Es la población.', 'Es la intervención o exposición: la variable independiente.', 'Es la comparación.', 'Es el resultado: la variable dependiente.', 'Es el tiempo.'];
+    AP.rapido(c, { et: ['P', 'I', 'C', 'O', 'T'], L: Q.flatMap(([q, p]) => p.map((x, k) => ({ q: `<span class="ap-ay">${q}</span><br>¿Qué parte es «${x}»?`, k, e: N[k] }))) }); } },
+  { id: 'sesgo', g: '≠', t: '¿Qué está fallando?', d: 'Situaciones con un sesgo o una confusión para detectar.', f: c => AP.rapido(c, { et: ['Selección', 'Información', 'Confusión', 'Causalidad reversa', 'Falacia ecológica'], L: [
+    { q: 'Las madres de niños enfermos recuerdan mejor los medicamentos que tomaron.', k: 1, e: 'Es el sesgo de recuerdo.' },
+    { q: 'En la cohorte abandonaron sobre todo los participantes más enfermos del grupo expuesto.', k: 0, e: 'Son pérdidas diferenciales.' },
+    { q: 'El café parece asociado a cáncer de pulmón, pero quienes toman más café también fuman más.', k: 2, e: 'El tabaco es la tercera variable.' },
+    { q: 'En una encuesta, las personas con obesidad consumen más bebidas dietéticas.', k: 3, e: 'La obesidad pudo llevar al cambio de bebida. El transversal no define qué fue primero.' },
+    { q: 'La provincia con más cobertura tiene menos casos, entonces cada vacunado de ahí está protegido.', k: 4, e: 'No se puede pasar de la población al individuo.' },
+    { q: 'Los controles se eligieron en un gimnasio y los casos en un hospital.', k: 0, e: 'No provienen de la misma población.' },
+    { q: 'El médico sabe quién recibió el fármaco nuevo y pregunta más por mejoría.', k: 1, e: 'Se evita con el ciego.' },
+    { q: 'El fármaco nuevo se indica a los más graves y después parece aumentar la mortalidad.', k: 2, e: 'Es confusión por indicación.' }] }) },
+  { id: 'muestreo', g: 'n', t: '¿Qué muestreo es?', d: 'Reconocé la técnica por cómo se eligió a la gente.', f: c => AP.rapido(c, { et: ['Aleatorio simple', 'Sistemático', 'Estratificado', 'Conglomerados', 'Conveniencia', 'Bola de nieve', 'Intencional'], L: [
+    { q: 'Se numeraron las 2.000 historias clínicas y se sortearon 200.', k: 0 }, { q: 'Se invitó a uno de cada 10 pacientes que llegaban.', k: 1 }, { q: 'Se separó por sexo y edad, y se sorteó dentro de cada grupo.', k: 2 }, { q: 'Se sortearon 12 escuelas y se incluyó a todos sus alumnos.', k: 3 }, { q: 'Participaron los estudiantes que estaban en el aula ese día.', k: 4 }, { q: 'Cada persona usuaria contactó a otras dos.', k: 5 }, { q: 'Se eligió a referentes barriales por su experiencia en el tema.', k: 6 }, { q: 'Se sortearon manzanas y, dentro de ellas, se encuestó a todos los hogares.', k: 3 }] }) },
+  { id: 'etica', g: 'CI', t: '¿Qué pide la ética?', d: 'Decidí si hace falta consentimiento y por qué.', f: c => AP.rapido(c, { et: ['CI obligatorio', 'Puede exceptuarse, con aval del CEI', 'No aplica: datos públicos agregados'], L: [
+    { q: 'Ensayo de una vacuna nueva en embarazadas.', k: 0, e: 'En los ensayos el CI escrito es obligatorio siempre.' }, { q: 'Cohorte con historias clínicas anonimizadas de hace 8 años.', k: 1, e: 'Riesgo mínimo y pedirlo es impracticable.' }, { q: 'Tasas de mortalidad infantil por provincia publicadas por el Ministerio.', k: 2, e: 'No hay datos identificables.' }, { q: 'Encuesta domiciliaria con extracción de sangre.', k: 0, e: 'Hay contacto directo y un procedimiento.' }, { q: 'Entrevistas grabadas a cuidadoras.', k: 0, e: 'El CI incluye el permiso para grabar.' }, { q: 'Casos y controles con ecografía y cuestionario.', k: 0, e: 'Aunque el riesgo sea bajo, se recolectan datos nuevos.' }] }) }
+];
+})();
+
 </script>
 <script>
 /* ===========================================================
@@ -2135,9 +3064,10 @@ const LET = ['a', 'b', 'c', 'd', 'e'];
 
 /* ---------------- estado ---------------- */
 const KEY = 'pias-final-v1';
-const DEF = { settings:{}, studied:{}, stars:{}, hl:[], notes:{}, general:'', stats:{}, errors:{}, fcHard:{}, fcKnow:{}, ready:{}, drill:{r:0,w:0}, answered:0 };
+const DEF = { settings:{}, studied:{}, stars:{}, hl:[], notes:{}, general:'', stats:{}, errors:{}, fcHard:{}, fcKnow:{}, ready:{}, drill:{r:0,w:0}, answered:0, act:{}, srs:{} };
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+S = JSON.parse(JSON.stringify(S));
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 150); }
 
@@ -2221,7 +3151,8 @@ function route() {
   if (!h || VIEWS.includes(v)) {
     const prev = currentView;
     showView(v || 'inicio');
-    if (v === 'repaso' && sub) setRepTab(sub);
+    if (v === 'repaso') setRepTab(sub || 'talleres');
+    if (v === 'practicar' && sub) hub.modo(sub);
     if (v === 'estudiar' && sub) { const el = document.getElementById(sub); if (el) requestAnimationFrame(() => scrollToEl(el)); }
     else if (prev !== currentView) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     return;
@@ -2240,22 +3171,21 @@ window.addEventListener('hashchange', route);
 /* ===========================================================
    INICIO
    =========================================================== */
-const EXAM = new Date(2026, 11, 21, 13, 30, 0);
-function tick() {
-  let d = Math.max(0, EXAM - new Date());
-  const days = Math.floor(d / 864e5); d -= days * 864e5;
-  const h = Math.floor(d / 36e5); d -= h * 36e5;
-  const m = Math.floor(d / 6e4); d -= m * 6e4;
-  const s = Math.floor(d / 1e3);
-  $('#cdD').textContent = days; $('#cdH').textContent = String(h).padStart(2, '0');
-  $('#cdM').textContent = String(m).padStart(2, '0'); $('#cdS').textContent = String(s).padStart(2, '0');
+function avance(t) { const k = TOPIC_KEYS[t.id], T = Object.keys(D.act[k]).filter(x => x !== 'cards' && D.act[k][x].length); return (S.studied[t.id] ? .5 : 0) + .5 * T.reduce((a, x) => { const r = S.act[k + '-' + x]; return a + (r ? .4 + .6 * r.ok / r.tot : 0); }, 0) / T.length; }
+function bosque() {
+  const W = 440, x0 = 176, H = 21, ini = 14, n = topics.length, X = v => x0 + 36 + v * 200, P = topics.map(avance), tot = P.reduce((a, b) => a + b, 0) / n;
+  const fila = (p, i) => { const jit = ((i * 37) % 11 - 5) / 100, c = .04 + p * .78 + jit * (1 - p), h = .34 - .28 * p - (i % 3) * .02 * (1 - p); return [Math.max(-.16, c - h), c, Math.min(1.08, c + h)]; };
+  $('#bosque').innerHTML = `<svg viewBox="0 0 ${W} ${ini + n * H + 46}" role="group" aria-label="Avance por tema"><path class="nulo" d="M${X(0)} 4V${ini + n * H + 26}"/>` + topics.map((t, i) => { const [a, c, b] = fila(P[i], i), y = ini + i * H; return `<a href="#estudiar/${t.id}" aria-label="${esc(t.dataset.title)}: ${Math.round(P[i] * 100)} %" class="p${t.dataset.part}${a > 0 ? ' sig' : ''}"><rect class="toca" x="0" y="${y - H / 2}" width="${W}" height="${H}"/><text x="0" y="${y + 4}">${i + 1}. ${esc(D.topics[TOPIC_KEYS[t.id]].replace(' bibliográfica', '').replace(' de investigación', '').replace('Investigación cualitativa', 'Cualitativa'))}</text><path d="M${X(a)} ${y}H${X(b)}"/><rect x="${X(c) - 4.500}" y="${y - 4.500}" width="9" height="9"/></a>`; }).join('') + (() => { const [a, c, b] = fila(tot, 0), y = ini + n * H + 12; return `<text class="tot" x="0" y="${y + 4}">Total ${Math.round(tot * 100)} %</text><path class="rombo" d="M${X(a)} ${y}L${X(c)} ${y - 8}L${X(b)} ${y}L${X(c)} ${y + 8}Z"/><text class="eje" x="${X(0)}" y="${y + 30}">0</text><text class="eje" x="${X(.85)}" y="${y + 30}">lo sabés</text>`; })() + '</svg>';
+  const sig = topics.find(t => !S.studied[t.id]), b = $('#seguir');
+  const v = M.vencidas(UNI); $('#hoyTarj').textContent = v ? (v === 1 ? 'Hoy te toca repasar 1.' : `Hoy te toca repasar ${v}.`) : 'Vuelven solas cuando te toca repasarlas.';
+  b.href = '#estudiar/' + (sig || topics[0]).id; b.textContent = !Object.keys(S.studied).length ? 'Empezar a estudiar' : sig ? 'Seguir con el tema ' + (topics.indexOf(sig) + 1) : 'Repasar desde el tema 1';
 }
-tick(); setInterval(tick, 1000);
 
 function setRing(id, v, txt) { const r = $('#' + id); r.style.setProperty('--v', Math.round(v)); $('#' + id + 'Txt').textContent = txt; }
 function totals() { let r = 0, w = 0; Object.values(S.stats).forEach(x => { r += x.r; w += x.w; }); return { r, w }; }
 function nbCount() { return S.hl.length + Object.keys(S.stars).length + Object.values(S.notes).filter(n => n && n.trim()).length + (S.general.trim() ? 1 : 0); }
 function updateHome() {
+  bosque();
   const done = topics.filter(t => S.studied[t.id]).length;
   setRing('ringStudy', done / topics.length * 100, Math.round(done / topics.length * 100) + '%');
   $('#statStudy').textContent = done + ' de ' + topics.length + ' temas';
@@ -2369,7 +3299,7 @@ document.addEventListener('click', e => {
    SUBRAYADOR
    =========================================================== */
 const BLOCK_SEL = '.topic p, .topic li, .topic td, .topic th, .topic h4, .topic dd, .topic summary';
-const EXCL = '.mini-quiz, .topic-foot, .notes, #artPanel, #artTabs, .star, svg, .diagram';
+const EXCL = '.practica, .mini-quiz, .topic-foot, .notes, #artPanel, #artTabs, .star, svg, .diagram';
 const blocks = $$(BLOCK_SEL, $('#studyContent')).filter(b => !b.closest(EXCL) && !b.querySelector(BLOCK_SEL));
 const counters = {};
 blocks.forEach(b => { const t = b.closest('.topic').id; counters[t] = (counters[t] || 0) + 1; b.dataset.k = t + '-' + counters[t]; });
@@ -2522,7 +3452,7 @@ sr.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return; e.preventDefault();
   const h = sr._hits[+a.dataset.i];
   sp.classList.remove('open');
-  if (h.flash) { location.hash = 'repaso/flash'; setTimeout(() => { $('#fcTopic').value = 'all'; buildDeck(); fcI = deck.indexOf(D.flash.indexOf(h.flash)); if (fcI < 0) fcI = 0; renderCard(); }, 40); return; }
+  if (h.flash) { const t = KEY_TOPIC[h.flash[0]]; goTo(t); setTimeout(() => { const c = CAJA[t]; if (c) { c.abre('cards'); scrollToEl(document.getElementById('act-' + t), true); } }, 500); return; }
   const det = h.el.closest('details'); if (det) det.open = true;
   if (h.t.hidden) { $('[data-filter="all"]').click(); }
   if (currentView !== 'estudiar') { history.pushState(null, '', '#estudiar'); showView('estudiar'); }
@@ -2585,26 +3515,20 @@ function record(q, ok) {
   save();
 }
 
-/* ---------- mini-quizzes dentro de los temas ---------- */
-$$('.mini-quiz').forEach(box => {
-  const topic = box.dataset.topic, n = +box.dataset.n || 3;
-  const pool = Object.values(QMAP).filter(q => q.t === topic && q.part === 2);
-  function render() {
-    const items = shuffle(pool).slice(0, n).map(prepare);
-    box.innerHTML = `<h4><svg width="20" height="20" aria-hidden="true"><use href="#i-target"/></svg>Autoevaluación rápida</h4><p class="muted" style="margin:0 0 4px;font-size:.9rem">${n} preguntas tipo examen. Elegí una opción para ver la explicación.</p>` +
-      items.map((it, i) => `<div class="q-card" data-i="${i}">${qCardHTML(it, i + 1, 0, {})}</div>`).join('') +
-      (pool.length > n ? `<button type="button" class="btn small ghost mq-more">Otras preguntas ↻</button>` : '');
-    box._items = items;
-  }
-  render();
-  box.addEventListener('change', e => {
-    const card = e.target.closest('.q-card'); if (!card) return;
-    const it = box._items[+card.dataset.i]; if (it.ans !== null) return;
-    it.ans = +e.target.value; record(it.q, it.ans === it.q.a);
-    card.innerHTML = qCardHTML(it, +card.dataset.i + 1, 0, { reveal: true });
-  });
-  box.addEventListener('click', e => { if (e.target.closest('.mq-more')) render(); });
+/* ---------- actividades al final de cada tema ---------- */
+const M = AP.motor({ S: () => S, save, link: t => D.topics[t] ? { href: '#estudiar/' + KEY_TOPIC[t], t: D.topics[t] } : null, resp: (x, ok) => { if (x.id && QMAP[x.id]) record(QMAP[x.id], ok); } });
+// las tarjetas que ya estaban marcadas pasan al repaso espaciado
+D.flash.forEach((f, i) => { const k = M.clave(f[0], [f[1]]); if (!S.srs[k] && (S.fcKnow[i] || S.fcHard[i])) S.srs[k] = { b: S.fcKnow[i] ? 2 : 0, d: '2026-01-01' }; });
+S.fcKnow = {}; S.fcHard = {};
+const CAJA = {};
+topics.forEach(t => {
+  const k = TOPIC_KEYS[t.id], viejo = $('.mini-quiz', t), sec = document.createElement('section');
+  sec.className = 'practica'; sec.id = 'act-' + t.id; sec.setAttribute('aria-label', 'Practicá: ' + t.dataset.title);
+  sec.innerHTML = '<h3>Practicá este tema</h3><div></div>';
+  viejo ? viejo.replaceWith(sec) : t.insertBefore(sec, $('.notes', t));
+  CAJA[t.id] = M.montar(sec.lastChild, D.act[k], k, k);
 });
+$$('#studyContent .tbl-wrap').forEach(w => AP.tapar(w));
 
 /* ===========================================================
    DISECCIÓN DE ARTÍCULOS DE CLASE
@@ -2637,51 +3561,13 @@ renderArt();
    REPASO
    =========================================================== */
 function setRepTab(t) {
-  if (!['flash', 'wizard', 'drill', 'sheet'].includes(t)) t = 'flash';
+  const id = t; if (!['wizard', 'drill', 'sheet'].includes(t)) t = 'talleres';
+  if (t === 'talleres') AP.taller($('#talleres'), D.talleres, id);
   $$('#repTabs [data-rt]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.rt === t)); b.setAttribute('aria-selected', String(b.dataset.rt === t)); });
   $$('.rt').forEach(p => p.hidden = p.id !== 'rt-' + t);
   if (t === 'drill' && !drillItem) nextDrill();
 }
 $$('#repTabs [data-rt]').forEach(b => b.addEventListener('click', () => history.replaceState(null, '', '#repaso/' + b.dataset.rt) || setRepTab(b.dataset.rt)));
-
-/* ---------- tarjetas ---------- */
-const fcTopic = $('#fcTopic');
-[...new Set(D.flash.map(f => f[0]))].forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = D.topics[k] + ' (' + D.flash.filter(f => f[0] === k).length + ')'; fcTopic.appendChild(o); });
-let deck = [], fcI = 0, onlyHard = false;
-function buildDeck(shuf) {
-  const k = fcTopic.value;
-  deck = D.flash.map((f, i) => i).filter(i => (k === 'all' || D.flash[i][0] === k) && (!onlyHard || S.fcHard[i]));
-  if (shuf) deck = shuffle(deck);
-  fcI = 0; renderCard();
-}
-function renderCard() {
-  const fl = $('#flash');
-  const was = fl.classList.contains('flipped');
-  fl.classList.remove('flipped');
-  if (!deck.length) {
-    $('#fcTag').textContent = ''; $('#fcFront').textContent = onlyHard ? 'No tenés tarjetas marcadas para repasar' : 'No hay tarjetas';
-    $('#fcBack').textContent = ''; $('#fcCount').textContent = ''; return;
-  }
-  const i = deck[fcI], f = D.flash[i];
-  const fill = () => { $('#fcTag').textContent = D.topics[f[0]]; $('#fcFront').textContent = f[1]; $('#fcBack').textContent = f[2]; };
-  was ? setTimeout(fill, 280) : fill();
-  const known = deck.filter(x => S.fcKnow[x]).length, hard = deck.filter(x => S.fcHard[x]).length;
-  $('#fcCount').textContent = `Tarjeta ${fcI + 1} de ${deck.length} · ${known} sabidas · ${hard} para repasar` + (S.fcKnow[i] ? ' · ✓ esta ya la sabés' : S.fcHard[i] ? ' · ↻ marcada para repasar' : '');
-  fl.setAttribute('aria-label', 'Tarjeta: ' + f[1] + '. Presioná Enter o espacio para dar vuelta');
-}
-function flip() { const fl = $('#flash'); fl.classList.toggle('flipped'); fl.setAttribute('aria-label', fl.classList.contains('flipped') ? 'Respuesta: ' + $('#fcBack').textContent : 'Tarjeta: ' + $('#fcFront').textContent); }
-function fcMove(d) { if (!deck.length) return; fcI = (fcI + d + deck.length) % deck.length; renderCard(); }
-$('#flash').addEventListener('click', flip);
-$('#flash').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-$('#fcPrev').addEventListener('click', () => fcMove(-1));
-$('#fcNext').addEventListener('click', () => fcMove(1));
-$('#fcKnow').addEventListener('click', () => { if (!deck.length) return; const i = deck[fcI]; S.fcKnow[i] = 1; delete S.fcHard[i]; save(); if (onlyHard) { deck.splice(fcI, 1); if (fcI >= deck.length) fcI = 0; renderCard(); } else fcMove(1); });
-$('#fcAgain').addEventListener('click', () => { if (!deck.length) return; const i = deck[fcI]; S.fcHard[i] = 1; delete S.fcKnow[i]; save(); fcMove(1); });
-$('#fcShuffle').addEventListener('click', () => { buildDeck(true); toast('Tarjetas mezcladas'); });
-$('#fcOnlyHard').addEventListener('click', e => { onlyHard = !onlyHard; e.currentTarget.setAttribute('aria-pressed', String(onlyHard)); e.currentTarget.classList.toggle('primary', onlyHard); buildDeck(); });
-$('#fcOnlyHard').setAttribute('aria-pressed', 'false');
-fcTopic.addEventListener('change', () => buildDeck());
-buildDeck();
 
 /* ---------- asistente de diseño ---------- */
 const WZ = {
@@ -2751,6 +3637,11 @@ $('#drill').addEventListener('click', e => {
 /* ===========================================================
    PRACTICAR
    =========================================================== */
+const UNI = Object.keys(D.act).map(k => ({ n: k, act: D.act[k] }));
+const parte = p => UNI.filter(u => document.getElementById(KEY_TOPIC[u.n]).dataset.part === p);
+const hub = M.hub($('#hub'), { U: UNI, amb: [['todo', 'Toda la materia'], ['p1', 'Parte 1'], ['p2', 'Parte 2'], ['est', 'Los que ya estudié'], ...topics.map((t, i) => [TOPIC_KEYS[t.id], (i + 1) + '. ' + t.dataset.title])],
+  filtra: v => v === 'todo' ? UNI : v === 'p1' ? parte('1') : v === 'p2' ? parte('2') : v === 'est' ? UNI.filter(u => S.studied[KEY_TOPIC[u.n]]) : UNI.filter(u => u.n === v), nada: 'Todavía no marcaste ningún tema como estudiado.' });
+
 let quiz = null, timerI = null;
 const P2_TOPICS = { epi: 3, proy: 3, iap: 3, ses: 3, evid: 2, dis: 4 };
 const P1_TOPICS = ['abord', 'preg', 'hip', 'obj', 'var', 'pob', 'cuali', 'etica'];
@@ -3002,10 +3893,6 @@ document.addEventListener('keydown', e => {
     if (k in map) { const it = quiz.items[quiz.idx]; if (map[k] < it.order.length) { e.preventDefault(); answer(it.order[map[k]]); } }
     if (e.key === 'ArrowRight') { e.preventDefault(); goQ(quiz.idx + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); goQ(quiz.idx - 1); }
-  }
-  if (currentView === 'repaso' && !$('#rt-flash').hidden && document.activeElement.tagName !== 'SELECT') {
-    if (e.key === 'ArrowRight') fcMove(1);
-    if (e.key === 'ArrowLeft') fcMove(-1);
   }
 });
 
