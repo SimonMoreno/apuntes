@@ -408,6 +408,36 @@ button.ncard{text-align:left;width:100%;font:inherit}
 .pie a{min-height:40px;display:inline-flex;align-items:center;color:var(--muted)}
 .notas+.card{margin-top:10px}
 .prose .tbl th em,.prose .tbl th strong{color:inherit}
+/* ---------- recorridos, fórmulas, datos y conceptos ---------- */
+.prose .k{color:var(--pri2);font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}.prose .k:hover{background:var(--pri-soft)}.prose .k:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:4px}
+.prose .ruta ol{list-style:none;margin:12px 0;padding:0}.prose .ruta li{position:relative;margin:0;padding:0 0 12px 26px}
+.prose .ruta li::before{content:"";position:absolute;left:4px;top:.45em;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--co)}
+.prose .ruta li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:calc(.45em + 18px);bottom:-.1em;width:2px;background:var(--co);opacity:.35}
+.prose .ruta li>small{display:block;color:var(--muted);font-size:.88em;line-height:1.4}.prose .ruta li>i{color:var(--muted);font-size:.9em}
+.prose .form{margin:12px 0;border:1px solid var(--line2);border-radius:12px;overflow:hidden}.prose .form>div{padding:9px 14px;font-weight:650;font-variant-numeric:tabular-nums}.prose .form>div+div{border-top:1px solid var(--line)}.prose .form span:not(.k){color:var(--muted);font-weight:500;font-size:.9em}
+.prose .ejem{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--good-soft);font-size:.96em}
+.prose .datos{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:12px 0}.prose .datos>div{background:var(--pri-soft);border-radius:10px;padding:9px 12px}.prose .datos b{display:block;color:var(--pri2);font-size:1.05em;line-height:1.25}.prose .datos span:not(.k){font-size:.84em;color:var(--ink2);line-height:1.35;display:block}
+.prose .dos{display:grid;gap:0 22px}.prose .dos>*{min-width:0}@media(min-width:860px){.prose .dos{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.prose .compl{font-size:.74em;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:0 5px;white-space:nowrap}
+.prose td.si{color:var(--good);font-weight:650}.prose td.no{color:var(--muted)}.prose td.me{color:var(--amber)}
+.prose details.toma,.prose details.mas{margin:12px 0;border:1px solid var(--line2);border-radius:12px;padding:0 14px}.prose details.toma[open],.prose details.mas[open]{padding-bottom:8px}
+.prose details.toma>summary,.prose details.mas>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--pri2);list-style:none}.prose details.toma>summary{color:var(--co)}
+.prose details.toma>summary::-webkit-details-marker,.prose details.mas>summary::-webkit-details-marker{display:none}
+.prose details.toma>summary::after,.prose details.mas>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg);transition:transform .2s}.prose details.toma[open]>summary::after,.prose details.mas[open]>summary::after{transform:rotate(-135deg)}
+.prose figure.esq,.ap figure.esq{margin:16px auto;max-width:520px}.esq svg,.lab{stroke:none;stroke-width:1}.esq svg{display:block;width:100%;height:auto;font-family:var(--font)}.esq.ancho{max-width:620px}.esq figcaption{font-size:.88em;color:var(--muted);margin-top:6px}.esq figcaption b{color:var(--ink2)}
+.chips-d{display:flex;flex-wrap:wrap;gap:8px}.chips-d .btn{min-height:40px;font-size:14px;text-align:left}.hoja{font-size:1em}#sheetTitle:focus{outline:none}
+/* datos de un taller, dibujos de laboratorio, ranking y glosario con fichas */
+.dato{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dato>span{flex:1 1 84px;background:var(--pri-soft);border-radius:10px;padding:8px 12px}.dato small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}.dato b{font-size:1.05em;font-variant-numeric:tabular-nums;color:var(--pri2)}
+.lab{display:block;width:100%;max-width:440px;height:auto;margin:12px auto 0}.lab text{font:500 11px var(--font);fill:var(--muted)}.lab .eje{fill:none;stroke:var(--muted);stroke-width:1.4}.lab .nor{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:3 4}.lab .alt{fill:var(--co);fill-opacity:.12;stroke:var(--co);stroke-width:2.6;stroke-linejoin:round}.lab .ch{stroke:var(--co);stroke-width:.3;opacity:.3}.lab .gr{stroke:var(--co);stroke-width:.6;opacity:.55}.lab .ecg{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.mini-caso{margin:0 0 10px;font-size:15px;font-weight:400}.mini-caso summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--pri2);font-weight:700}.mini-caso p{margin:0 0 8px;color:var(--ink2);line-height:1.55}
+.limpia{list-style:none;margin:0;padding:0}.limpia li{margin:0;padding:10px 0;border-top:1px solid var(--line)}.limpia li:first-child{border-top:0;padding-top:0}
+.rank a{display:block;padding:10px 0 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.rank a:first-child{border-top:0}.rank a:hover b{color:var(--pri2);text-decoration:underline}.rank b{display:block;font-size:15.5px;line-height:1.35}.rank small{color:var(--muted);font-size:13.5px}.rank i{display:block;height:6px;border-radius:3px;background:var(--co);margin-top:6px}
+.glos-l{columns:240px;column-gap:24px}.glos-l button{display:block;width:100%;min-height:42px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;break-inside:avoid}.glos-l button:hover{color:var(--pri2);text-decoration:underline}.glos-l [hidden],.siglas [hidden]{display:none}
+.siglas dl{columns:300px;column-gap:28px}.siglas dl>div{display:grid;grid-template-columns:92px 1fr;gap:10px;break-inside:avoid}.siglas dt{overflow-wrap:anywhere}.siglas dd{margin:0}
+.pag.junta{padding:0 16px}.pag.junta>details.mas{border:0;margin:0;padding:0}.pag.junta summary span small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}.pag.junta summary::before{content:none!important}
+.prose .dos>:only-child{grid-column:1/-1}
+.esq svg text{fill:var(--ink2)}
+.pag.junta>details.mas>summary{padding:10px 0}
 /* ===== Módulo común. Cada materia define las variables --ap-* ===== */
 .ap,.ap-hlt,.ap-aviso,.ap-tp,.ap-firma{--_a:var(--ap-acc,#2f3c8f);--_ai:var(--ap-acc-ink,#fff);--_p:var(--ap-pan,#f2f2f2);--_c:var(--ap-card,#fff);--_i:var(--ap-ink,#222);--_m:var(--ap-mut,#666);--_l:var(--ap-line,#ddd);--_ok:var(--ap-ok,#1f7a4c);--_okb:var(--ap-okb,#e2f5ea);--_no:var(--ap-no,#b3303a);--_nob:var(--ap-nob,#fbe6e6);--_r:var(--ap-r,14px);--_h:var(--ap-head,inherit)}
 .ap{color:var(--_i);min-width:0}
@@ -498,7 +528,7 @@ dialog.ap-dlg{display:none;border:0;padding:0;border-radius:calc(var(--_r) + 8px
 .pp .lead{font-size:18px;color:var(--ink2);max-width:56ch;margin:0}
 .aviso{display:flex;gap:10px;margin:16px 0 0;max-width:74ch;font-size:14px;color:var(--ink2);line-height:1.5}.aviso svg{width:19px;height:19px;color:var(--amber);margin-top:1px}
 .busca{display:flex;align-items:center;gap:14px;margin:26px 0 16px}.busca .sfield{flex:1;max-width:460px}.busca span{color:var(--muted);font-size:14px}
-.mats{display:grid;gap:18px}@media(min-width:720px){.mats{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}}
+.mats{display:grid;gap:18px}@media(min-width:720px){.mats{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}}@media(min-width:720px){.mats:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
 .mat{display:grid}.mat>.card{display:flex;flex-direction:column;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}.mat>.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(16,32,40,.35)}
 .mat .escena{background:color-mix(in srgb,var(--c) 90%,#000);padding-top:10px;align-self:stretch}
 .mat .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.mat h2{font-size:22px;margin:8px 0 6px;text-wrap:balance}.mat p{margin:0 0 16px;color:var(--ink2);font-size:15px}
@@ -533,6 +563,11 @@ dialog.ap-dlg{display:none;border:0;padding:0;border-radius:calc(var(--_r) + 8px
       <a class="card" href="desgaste/"><div class="escena" data-arte="desgaste"></div>
       <div class="cuerpo"><div class="chs"><span>2.º año</span><span>19 núcleos</span></div><h2>Desgaste y Envejecimiento</h2><p>Personas mayores: envejecimiento, derechos, síndromes geriátricos y cuidados. Con talleres para usar las escalas de valoración.</p>
       <div class="av" data-av="desgaste" hidden><span class="bar"><i></i></span><small></small></div><span class="btn pri">Entrar</span></div></a>
+    </article>
+    <article class="mat" data-k="arti sangre hemo respiratorio cardiovascular cardio renal riñon corazon pulmon ecg gasometria espirometria nefrona fisiologia anatomia" style="--c:#17507F">
+      <a class="card" href="arti3/"><div class="escena" data-arte="arti3"></div>
+      <div class="cuerpo"><div class="chs"><span>2.º año</span><span>20 núcleos</span></div><h2>ARTI III</h2><p>Sangre, pulmón, corazón y riñón. Con esquemas, talleres de cálculo y los casos que se toman en los parciales.</p>
+      <div class="av" data-av="arti3" hidden><span class="bar"><i></i></span><small></small></div><span class="btn pri">Entrar</span></div></a>
     </article>
     </div>
     <p class="card vacio" id="empty" hidden>No hay apuntes que coincidan con la búsqueda.</p>
@@ -1004,6 +1039,7 @@ const MAT = {
   'ncd-resumen-v1': ['NCD', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
   'ncd-eval-n1n7-v1': ['NCD · Autoevaluación anterior', () => ['avance de ejercicios y tarjetas']],
   'ncd-vac-2026': ['NCD · Vacunas', d => [pl(cta(d.ages), 'edad practicada', 'edades practicadas')]],
+  'arti3-v1': ['ARTI III', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
   'dye-v1': ['Desgaste', d => [pl(cta(d.studied) || Object.values(d.st || {}).filter(v => v === 'si').length, 'tema estudiado', 'temas estudiados'), pl((Array.isArray(d.hl) ? d.hl.length : 0) + (d.sub || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]]
 };
 const objeto = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -1268,6 +1304,64 @@ ${per(434, 276, { k: 1.820, f: -1, inc: -15, ropa: '#C9A7D8', pant: '#3D3A50', p
 return { hero, n: n => S[N[+n.id.slice(1) - 1]](), mini: k => S[k](), S };
 })();
 
+/* ARTI III: sangre, pulmones, corazón y riñón. Un dibujo por núcleo; rojo arterial y azul venoso en todos. */
+window.ARTE = window.ARTE || {};
+ARTE.arti3 = (() => {
+const { c, e, r, p, l, en, tx, per, O, vin, piso, PIEL } = FIG;
+const A = '#D43A43', A2 = '#A8262F', V = '#3F74B5', V2 = '#2B5588', PU = '#F2A7A2', PU2 = '#D97F7C', RI = '#B4534E', RI2 = '#8E3A38', AM = '#F2CF7C', HU = '#FBEBD8', T = '#24425C', G = '#8FA3AE', B = '#FFFFFF';
+/* glóbulo rojo, plaqueta, leucocito y anticuerpo */
+const gr = (x, y, k = 1, rot = 0, f = A) => en(x, y, k, e(0, 0, 9, 7.6, f) + e(0, .4, 4.6, 3.4, '#0002') + l('M-6 -3.500C-4 -6 0 -6.600 3 -6', '#FFFFFF66', 1.400), rot);
+const pla = (x, y, k = 1, rot = 0) => en(x, y, k, p('M-4 -1L-6 -4L-2 -3L1 -6L2 -3L6 -3L4 0L6 4L2 3L-1 6L-2 3L-6 3Z', '#8E6BB0', { stroke: '#8E6BB0', 'stroke-width': 1.500, 'stroke-linejoin': 'round' }), rot);
+const leu = (x, y, k = 1) => en(x, y, k, c(0, 0, 15, '#EFE3F6', { stroke: '#C9B2DC', 'stroke-width': 1.500 }) + c(-5, -3, 5.500, '#7B55A3') + c(4, -4, 5, '#7B55A3') + c(2, 5, 5.500, '#7B55A3') + l('M-5 -3L4 -4L2 5', '#7B55A3', 4) + [[-9, 5], [-4, 9], [10, 3], [9, -8], [-1, -10]].map(q => c(q[0], q[1], 1.200, '#C79AD6')).join(''));
+const ac = (x, y, k, rot = 0, col = '#2E8C86') => en(x, y, k, l('M0 10V0L-6 -8M0 0L6 -8', col, 3) + l('M-9 -5L-3.500 -.500M9 -5L3.500 -.500', col, 2), rot);
+/* corazón visto de frente; ápex abajo a la derecha */
+const cora = (x, y, k, o = {}) => en(x, y, k, l('M-19 -44V-12', V, 9) + l('M-17 14V37', V, 9) + l('M24 -14H35M24 -7H34', A, 5) + l('M1 -14C-1 -38 3 -48 13 -46C22 -44 22 -34 21 -24', A, 10) + l('M3 -47V-56M11 -50V-58M18 -46L21 -54', A, 4)
+  + p('M-6 -19C-24 -24 -32 -10 -28 6C-25 22 -8 34 9 39C22 31 31 13 28 -5C26 -20 8 -26 -6 -19Z', o.vi || '#CF4149') + p('M-6 -19C-24 -24 -33 -10 -28 6C-24 9 -18 6 -14 0C-10 -7 -6 -12 -6 -19Z', '#6C93C6') + p('M-6 -18C-7 -10 -12 -4 -16 3C-20 9 -24 8 -26 11C-20 24 -6 33 6 37C6 20 10 0 12 -20C6 -22 -1 -21 -6 -18Z', '#B9414F') + l('M9 -14C9 -28 2 -33 -9 -33', V, 9) + l('M22 -8C25 2 22 16 14 27', '#FFFFFF55', 3) + (o.s || ''));
+/* pulmones con tráquea */
+const pulm = (x, y, k, o = {}) => en(x, y, k, p('M-7 -30C-22 -36 -40 -4 -40 24C-40 37 -32 38 -22 33C-13 29 -6 28 -6 16Z', o.d || PU) + p('M7 -30C22 -36 40 -4 40 24C40 37 32 38 22 33C17 30 17 22 12 18C8 14 6 12 6 4Z', o.i || PU) + l('M-38 10C-28 8 -18 12 -7 -4M-37 -2C-28 -5 -18 -4 -8 -8M12 16C20 6 28 8 38 22', PU2, 1.400) + l('M0 -52V-24', HU, 8) + l('M-4 -47H4M-4 -41H4M-4 -35H4M-4 -29H4', '#D9B48F', 1.600)
+  + l('M0 -24L-14 -10M0 -24L14 -8', HU, 5) + l('M-14 -10L-22 2M-14 -10L-14 6M-22 2L-30 14M-22 2L-20 16M-14 6L-12 18M14 -8L23 3M14 -8L15 8M23 3L31 16M23 3L23 18', HU, 2.600) + (o.s || ''));
+/* riñón cortado, hilio a la derecha */
+const rin = (x, y, k, o = {}) => en(x, y, k, (o.sin ? '' : l('M8 -4H30', A, 4.500) + l('M8 2H30', V, 5.500)) + l('M6 8C16 14 15 26 15 44', AM, 5) + p('M6 -31C-18 -35 -29 -14 -27 4C-25 27 -8 35 6 30C17 26 15 13 8 7C4 3 4 -5 8 -9C15 -15 17 -28 6 -31Z', RI) + (o.ent ? l('M-17 -12C-13 -22 -5 -25 1 -24', '#FFFFFF44', 3) : p('M5 -25C-13 -28 -22 -12 -21 4C-19 21 -7 28 5 24C11 21 9 13 3 8C-2 3 -2 -5 3 -10C10 -16 12 -23 5 -25Z', '#E2948A') + [[-4, -18, 150], [-13, -8, 110], [-14, 5, 80], [-6, 17, 40]].map(q => en(q[0], q[1], 1, p('M-5 5L0 -6L5 5Z', RI2, { stroke: RI2, 'stroke-width': 1.500, 'stroke-linejoin': 'round' }), q[2] + 0)).join('') + p('M6 -8C0 -8 -6 -4 -6 1C-6 6 2 9 8 8C5 3 5 -3 8 -8Z', AM)));
+const gota = (x, y, k, col = '#5DB3DE') => en(x, y, k, p('M0 -10C5 -3 8 1 8 5A8 8 0 0 1 -8 5C-8 1 -5 -3 0 -10Z', col) + l('M-4 5A4 4 0 0 0 -1 9', '#FFFFFFAA', 1.600));
+const ficha = (x, y, t, f, w = 22) => r(x - w / 2, y - 8, w, 16, 8, f) + tx(x, y + 3.700, t, B, 10);
+const fl = (d, col, w = 3) => l(d, col, w);
+const ecg = (x, y, k, col, w = 3) => en(x, y, k, l('M0 0H12Q15 -6 18 0H22L24 3L28 -24L32 9L34 0H40Q45 -9 50 0H62', col, w));
+const S = {
+hemograma: () => vin(piso(26, 106) + r(36, 22, 24, 82, 12, B, { opacity: .9 }) + p('M39 42H57V64H39Z', AM) + r(39, 62, 18, 4, 0, '#EFE3F6') + p('M39 66H57V92A9 9 0 0 1 39 92Z', A2) + r(33, 17, 30, 10, 4, '#8E6BB0') + l('M42 32V86', '#FFFFFF88', 2.500) + gr(94, 38, 1.700, -14) + gr(122, 62, 1.400, 18) + gr(88, 80, 1.500, 8, A2) + gr(118, 92, 1, -20) + pla(108, 22, .9) + pla(104, 62, .8, 30), 'Tubo de sangre separado en plasma, capa blanca y glóbulos rojos', 0),
+hierro: () => vin(gr(38, 40, 1, 0, '#EFA3A3') + gr(56, 58, .9, 14, '#EFA3A3') + gr(34, 66, 1, -10, '#EFA3A3') + e(112, 46, 27, 22, A2, { transform: 'rotate(-12 112 46)' }) + e(112, 46, 11, 7, '#0002', { transform: 'rotate(-12 112 46)' }) + ficha(48, 88, 'Fe', '#B06A2C', 28) + ficha(112, 88, 'B12', A, 34) + gr(78, 24, 1.100, 6) + l('M80 40V96', G, 2, { 'stroke-dasharray': '1 6' }), 'Glóbulos rojos chicos y pálidos por falta de hierro, y uno grande por falta de B12', 1),
+bazo: () => vin(l('M80 78C92 74 98 66 108 64', A, 5) + l('M80 84C94 82 100 74 110 71', V, 5) + p('M38 40C52 20 82 26 90 48C96 66 88 92 68 98C54 101 52 88 56 78C60 68 50 66 40 62C32 58 32 48 38 40Z', '#8C3A5B') + l('M44 44C54 32 72 34 80 48', '#FFFFFF44', 4) + leu(122, 40, 1.050) + ac(104, 94, 1.200, -18) + ac(128, 88, 1.200, 22) + gr(40, 88, .9, 12), 'Bazo con sus vasos, un leucocito y anticuerpos', 2),
+hemostasia: () => vin(p('M16 34C50 28 110 28 146 34V86C110 92 50 92 16 86Z', '#F7B9B4') + p('M16 42C50 37 110 37 146 42V78C110 83 50 83 16 78Z', '#B8323B') + p('M70 78L64 98C76 104 90 104 100 98L94 78Z', '#E6808A') + gr(34, 56, .95, 10) + gr(54, 66, .85, -16) + gr(122, 54, .95, -10) + gr(138, 68, .8, 14) + gr(96, 50, .8, 20) + pla(74, 80, 1.050) + pla(86, 84, 1.150, 24) + pla(80, 92, 1, 60) + pla(94, 78, .9, 10) + pla(66, 88, .8, 40) + l('M60 76L104 92M62 90L102 74M72 98L92 70M66 72L98 98', '#FFF1C9', 1.700), 'Vaso lastimado: plaquetas y una red de fibrina tapan la herida', 0),
+via: () => vin(pulm(80, 70, 1.150), 'Tráquea y árbol bronquial dentro de los pulmones', 1),
+espiro: () => vin(piso(14, 60) + per(42, 105, { k: .92, f: 1, inc: 2, ropa: '#3E8FB0', pant: T, pelo: 'c', est: 'cola', ah: 1, md: [21, -76], mi: [16, -70] }) + r(60, 26, 18, 9, 4, B, { stroke: G, 'stroke-width': 1.500 }) + l('M78 31C88 34 84 58 92 62', G, 4) + r(88, 50, 56, 46, 6, T) + l('M95 57V88H138', '#FFFFFF66', 1.600) + l('M97 86C102 66 108 60 136 59', '#7FE0D2', 2.800), 'Una persona sopla en el espirómetro y se dibuja la curva', 0),
+alveolo: () => vin(c(62, 42, 21, HU) + c(90, 36, 22, HU) + c(104, 60, 20, HU) + c(76, 62, 22, HU) + l('M76 4V24', HU, 11) + p('M42 38A21 21 0 0 1 74 25A22 22 0 0 1 111 41A20 20 0 0 1 108 79', 'none', { stroke: PU, 'stroke-width': 3.500 }) + l('M14 92C40 74 62 96 84 92C108 88 124 66 146 70', V, 15) + l('M80 92.500C108 88 124 66 146 70', A, 15) + gr(40, 87, .75, 0, '#6C93C6') + gr(62, 90, .75, 0, '#6C93C6') + gr(104, 86, .75) + gr(126, 74, .75, -20) + tx(94, 54, 'O₂', A2, 13) + tx(62, 54, 'CO₂', V2, 12) + fl('M94 59V74M90 70L94 75L98 70', A2, 2.600) + fl('M58 78V62M54 66L58 61L62 66', V2, 2.600), 'Alvéolo y capilar: entra oxígeno a la sangre y sale dióxido de carbono', 1),
+gases: () => vin(c(46, 44, 23, HU, { stroke: PU, 'stroke-width': 4 }) + c(46, 44, 14, '#8FB58A') + l('M14 82C34 72 58 72 74 82', V, 13) + gr(30, 77, .65, -10, '#6C93C6') + gr(52, 75, .65, 8, '#6C93C6') + c(116, 44, 23, HU, { stroke: PU, 'stroke-width': 4 }) + fl('M116 34V52M110 46L116 53L122 46', V2, 3) + l('M88 82C104 72 130 72 146 82', A, 13) + p('M106 68C112 64 124 65 127 71C126 79 111 81 106 76Z', '#5E1D24') + tx(46, 106, 'V/Q 0', T, 12, { style: 'fill:var(--ink2)' }) + tx(116, 106, 'V/Q ∞', T, 12, { style: 'fill:var(--ink2)' }), 'Dos alvéolos: uno sin aire y otro con su capilar tapado', 2),
+auscultar: () => vin(piso(20, 118) + O.silla(92, 105, 26, 28) + per(104, 105, { k: .98, f: 1, ca: [0, -29], pi: [15, 0], pd: [20, 0], ropa: '#F2B66B', pant: T, pelo: 'c', est: 'corto', md: [21, -34], mi: [16, -32] }) + per(56, 105, { k: .98, f: 1, inc: 6, ropa: '#3E8FB0', pant: T, bata: 1, pelo: 'n', est: 'rodete', piel: 'c', md: [36, -56], mi: [13, -42], sobre: l('M5 -72C10 -56 22 -50 33 -56', '#2C3140', 2.200) + c(37, -56, 3.600, G) }), 'Una médica escucha la espalda de un paciente con el estetoscopio', 0),
+corazon: () => vin(cora(78, 66, 1), 'Corazón con la aorta en rojo y las cavas y la pulmonar en azul', 1),
+ecg: () => vin(r(18, 24, 124, 74, 10, T) + l('M18 48H142M18 74H142M50 24V98M80 24V98M110 24V98', '#FFFFFF16', 1) + ecg(20, 74, .97, '#7FE0D2', 3) + ecg(80, 74, .97, '#7FE0D2', 3) + O.corazon(126, 40, 1.050, '#FF7D79') + r(66, 98, 28, 7, 2, G), 'Monitor con el trazado de un electrocardiograma', 2),
+bomba: () => vin(cora(54, 63, .94) + r(94, 40, 52, 58, 7, B, { stroke: '#C6D3DE', 'stroke-width': 1.500 }) + l('M102 47V90H140', G, 2) + l('M109 84L130 82V64C127 52 114 51 109 60Z', A, 3) + fl('M84 24C94 14 106 16 112 26M106 23L112 27L115 20', A, 3), 'Corazón que late y su asa presión-volumen', 0),
+coronarias: () => vin(cora(66, 65, 1, { s: l('M12 -20C15 -8 12 8 10 30M13 -8C20 -4 24 4 23 12M12 6C5 10 2 16 1 22', '#FFD9A0', 2.600) + l('M-8 -17C-18 -10 -22 2 -20 12C-12 22 -4 27 4 31M-19 8C-12 8 -8 12 -6 18', '#FFD9A0', 2.600) }) + O.lupa(118, 72, 1, -40) + l('M108 60C116 68 120 76 126 86', A, 9) + p('M112 60C119 64 120 70 121 74C116 73 111 67 112 60Z', AM), 'Arterias coronarias sobre el corazón y una placa vista con lupa', 1),
+presion: () => vin(piso(20, 80) + O.silla(36, 105, 28, 29) + per(50, 105, { k: 1, f: 1, ca: [0, -30], pi: [16, 0], pd: [21, 0], ropa: '#E58A6B', pant: T, pelo: 'g', est: 'calvo', md: [31, -47], mi: [15, -34], corta: 1, sobre: en(12, -58, 1, r(-5, -7, 11, 13, 3, V2), -30) }) + r(68, 60, 34, 5, 2, '#C98B5A') + l('M96 65V105', '#8A5A34', 3.400) + l('M66 46C80 30 92 62 108 50', '#2C3140', 2) + c(122, 48, 20, B, { stroke: V2, 'stroke-width': 4 }) + l('M110 54A14 14 0 1 1 134 54', '#C6D3DE', 3, { 'stroke-dasharray': '1 5' }) + l('M122 48L131 38', A, 3) + c(122, 48, 3, A), 'Toma de presión arterial en el brazo', 2),
+rinon: () => vin(rin(56, 58, 1.250) + l('M112 26C98 24 98 42 112 42C120 42 122 34 118 30', RI, 4) + c(110, 34, 6, A) + l('M118 40C132 40 134 50 124 52C116 54 118 62 124 62V96C124 104 134 104 134 96V60C134 52 144 54 144 62V104', AM, 4.500), 'Riñón cortado y una nefrona', 0),
+glomerulo: () => vin(p('M44 60C40 30 66 14 88 20C114 26 122 52 112 72C106 84 104 90 104 104H88C88 94 84 90 76 88C58 86 46 78 44 60Z', HU, { stroke: AM, 'stroke-width': 4 }) + l('M16 40C34 38 44 44 56 48', A, 9) + l('M16 72C34 74 44 68 56 62', A2, 7) + [[66, 44, 11], [82, 38, 11], [96, 48, 11], [94, 62, 10], [78, 64, 11], [64, 58, 10], [80, 51, 10]].map(q => c(q[0], q[1], q[2], 'none', { stroke: A, 'stroke-width': 5.500 })).join('') + gota(92, 82, .5, '#E9B53C') + gota(97, 97, .55, '#E9B53C') + gota(82, 81, .4, '#E9B53C') + fl('M22 40H36M31 36L37 40.500L31 45', B, 2), 'Glomérulo: la sangre entra, se filtra y cae orina primitiva a la cápsula', 1),
+tubulo: () => vin(r(58, 18, 40, 86, 8, '#F0B8A8') + r(58, 58, 40, 3, 0, '#D98E80') + c(80, 40, 9, RI) + c(80, 82, 9, RI) + p('M20 14H56V108H20Z', '#FFF1CF') + l('M57 18V104', '#D98E80', 5, { 'stroke-dasharray': '3 4' }) + l('M112 12V110', A, 14) + gr(112, 30, .6) + gr(112, 88, .6) + fl('M32 40H70M64 35L70 40L64 45', V2, 3) + ficha(34, 40, 'Na⁺', V2, 28) + fl('M80 78H40M46 73L40 78L46 83', '#7B55A3', 3) + ficha(90, 78, 'K⁺', '#7B55A3', 24) + c(98, 40, 6.500, '#2E8C86') + fl('M104 40H128M122 35L128 40L122 45', V2, 3), 'Célula del túbulo: el sodio vuelve a la sangre y el potasio sale a la orina', 2),
+agua: () => vin(piso(18, 122) + per(50, 105, { k: 1, f: 1, ropa: '#3E8FB0', falda: T, pelo: 'n', est: 'rulos', piel: 'b', md: [19, -77], mi: [-13, -44], cd: -1, sobre: en(20, -82, 1, p('M-5 -7H5L4 7H-4Z', '#DDF2FA', { stroke: '#8FC7E2', 'stroke-width': 1.200 }) + p('M-4.500 -2H4.500L4 7H-4Z', '#5DB3DE'), -40) }) + rin(106, 62, .82, { ent: 1, sin: 1 }) + gota(134, 34, .9) + gota(144, 58, .6) + gota(90, 26, .55), 'Una persona toma agua y su riñón regula cuánta se elimina', 0),
+acidobase: () => vin(piso(40, 80) + l('M80 34V100M62 103H98', T, 5) + l('M36 42L124 30', T, 4) + c(80, 34, 5, AM) + l('M36 42L24 70M36 42L48 70M124 30L112 58M124 30L136 58', G, 1.800) + p('M18 70H54C52 82 20 82 18 70Z', V) + p('M106 58H142C140 70 108 70 106 58Z', A) + ficha(36, 61, 'HCO₃⁻', V2, 42) + ficha(124, 49, 'H⁺', A2, 26) + tx(80, 22, 'pH', T, 13, { style: 'fill:var(--ink2)' }), 'Balanza entre bicarbonato e hidrógeno', 1),
+edema: () => vin(piso(18, 80) + p('M34 12H62C62 40 70 52 68 70C67 82 72 88 84 92C96 96 94 105 82 105H42C32 105 32 92 34 80C36 60 34 40 34 12Z', PIEL.a) + e(62, 60, 5, 6.500, '#D79B78') + l('M100 46L70 58', PIEL.b, 8) + l('M118 40L100 46', B, 13) + r(106, 62, 36, 42, 6, '#F4FAFD', { stroke: '#B9C8D0', 'stroke-width': 1.500 }) + p('M108.500 78H139.500V98A4 4 0 0 1 135.500 102H112.500A4 4 0 0 1 108.500 98Z', '#EDBE45') + r(103, 57, 42, 9, 3, V2) + [[116, 80, 3], [122, 77.500, 3.600], [129, 80, 3], [135, 78, 2.500]].map(q => c(q[0], q[1], q[2], '#FFF6DC')).join(''), 'Pierna hinchada que conserva la marca del dedo y frasco de orina con espuma', 2)
+};
+const N = ['hemograma', 'hierro', 'bazo', 'hemostasia', 'via', 'espiro', 'alveolo', 'gases', 'auscultar', 'corazon', 'ecg', 'bomba', 'coronarias', 'presion', 'rinon', 'glomerulo', 'tubulo', 'agua', 'acidobase', 'edema'];
+const hero = `<svg class="fig hero-f" viewBox="0 0 560 300" role="img" aria-label="Pulmones, corazón y riñones unidos por un circuito de sangre roja y azul, y una médica que los señala">
+${l('M0 196H70L84 180L98 196H116L128 214L146 96L164 236L176 196H200', '#FFFFFF24', 5)}${l('M430 196H452L464 182L478 196H492L502 212L518 108L536 232L546 196H560', '#FFFFFF24', 5)}<ellipse cx="280" cy="284" rx="270" ry="13" fill="#0003"/>
+${p('M196 292C190 224 176 176 192 116C200 88 236 84 262 74V44H322V74C348 84 384 88 392 116C408 176 394 224 388 292Z', '#1D5583')}
+${pulm(292, 142, 1.920)}
+${l('M282 176V262M282 236H262', V, 12)}${l('M304 176V262M304 228H324', A, 11)}${l('M282 230H256', V, 7)}${l('M282 222H256', A, 5)}${l('M304 236H330', V, 6)}
+${rin(236, 232, .98, { sin: 1 })}${en(350, 232, 1, `<g transform="scale(-1 1)">${rin(0, 0, .98, { sin: 1 })}</g>`)}
+${cora(296, 158, 1.180)}
+${gr(420, 66, 1.900, -18)}${gr(462, 104, 1.500, 16)}${gr(502, 62, 1.700, 8)}${gr(446, 34, 1.100, 30)}${gr(526, 28, 1, -10, A2)}${pla(488, 34, 1.100)}${pla(426, 112, 1, 30)}
+${per(116, 284, { k: 2.050, f: 1, ropa: '#5FB0CC', pant: '#0D2C48', bata: 1, pelo: 'c', est: 'cola', md: [35, -78], mi: [-12, -44], cd: 1, sobre: l('M-6 -74C-7 -60 6 -60 5 -74M0 -63V-54', '#0D2C48', 2) + c(0, -52, 2.800, G) })}
+${per(470, 284, { k: 1.980, f: -1, ropa: '#FF9A93', pant: '#0D2C48', pelo: 'n', est: 'corto', piel: 'b', mi: [-13, -52], md: [9, -54], sobre: en(-4, -56, 1, r(-9, -7, 18, 14, 2, B) + l('M-6 -3H4M-6 0H5M-6 3H2', '#B5C2CA', 1.300), -8) })}</svg>`;
+return { hero, n: n => S[N[+n.id.slice(1) - 1]](), mini: k => S[k](), S };
+})();
+
 </script>
 <script>
 (function(){
@@ -1275,8 +1369,8 @@ return { hero, n: n => S[N[+n.id.slice(1) - 1]](), mini: k => S[k](), S };
   function lee(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){return {};}}
   $$('[data-arte]').forEach(function(x){x.innerHTML=ARTE[x.dataset.arte].hero;});
   $('#theme').onclick=function(){html.dataset.theme=html.dataset.theme==='dark'?'light':'dark';try{var u=lee('apuntes-ui');u.theme=html.dataset.theme;localStorage.setItem('apuntes-ui',JSON.stringify(u));}catch(e){}};
-  var KEY={pias:'pias-final-v1',ncd:'ncd-resumen-v1',desgaste:'dye-v1'};
-  [{"k": "pias", "tot": 65, "viejo": {"t1": 6, "t2": 3, "t3": 5, "t4": 3, "t5": 2, "t6": 2, "t7": 4, "t8": 3, "t9": 8, "t10": 3, "t11": 2, "t12": 6, "t13": 5, "t14": 5, "t15": 8}}, {"k": "ncd", "tot": 124, "viejo": {}}, {"k": "desgaste", "tot": 145, "viejo": {}}].forEach(function(i){var s=lee(KEY[i.k]||i.k),n=0;Object.keys(s.studied||{}).forEach(function(k){n+=i.viejo[k]||(/^t\d+$/.test(k)?0:1);});if(!n&&s.st)n=Object.keys(s.st).filter(function(k){return s.st[k]==='si';}).length;
+  var KEY={pias:'pias-final-v1',ncd:'ncd-resumen-v1',desgaste:'dye-v1',arti3:'arti3-v1'};
+  [{"k": "pias", "tot": 65, "viejo": {"t1": 6, "t2": 3, "t3": 5, "t4": 3, "t5": 2, "t6": 2, "t7": 4, "t8": 3, "t9": 8, "t10": 3, "t11": 2, "t12": 6, "t13": 5, "t14": 5, "t15": 8}}, {"k": "ncd", "tot": 124, "viejo": {}}, {"k": "desgaste", "tot": 145, "viejo": {}}, {"k": "arti3", "tot": 71, "viejo": {}}].forEach(function(i){var s=lee(KEY[i.k]||i.k),n=0;Object.keys(s.studied||{}).forEach(function(k){n+=i.viejo[k]||(/^t\d+$/.test(k)?0:1);});if(!n&&s.st)n=Object.keys(s.st).filter(function(k){return s.st[k]==='si';}).length;
     if(!n)return;var a=$('[data-av="'+i.k+'"]'),p=Math.min(100,Math.round(n/i.tot*100));a.hidden=false;a.querySelector('i').style.width=p+'%';a.querySelector('small').textContent='Llevás estudiado el '+p+' %';});
   var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');},C=$$('.mat');
   function filtra(){var w=norm($('#q').value.trim()).split(/\s+/).filter(Boolean),n=0;C.forEach(function(c){var t=norm(c.dataset.k+' '+c.textContent),ok=w.every(function(x){return t.indexOf(x)>=0;});c.hidden=!ok;if(ok)n++;});$('#count').textContent=n+(n===1?' materia':' materias');$('#empty').hidden=n>0;}

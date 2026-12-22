@@ -408,6 +408,36 @@ button.ncard{text-align:left;width:100%;font:inherit}
 .pie a{min-height:40px;display:inline-flex;align-items:center;color:var(--muted)}
 .notas+.card{margin-top:10px}
 .prose .tbl th em,.prose .tbl th strong{color:inherit}
+/* ---------- recorridos, fórmulas, datos y conceptos ---------- */
+.prose .k{color:var(--pri2);font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}.prose .k:hover{background:var(--pri-soft)}.prose .k:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:4px}
+.prose .ruta ol{list-style:none;margin:12px 0;padding:0}.prose .ruta li{position:relative;margin:0;padding:0 0 12px 26px}
+.prose .ruta li::before{content:"";position:absolute;left:4px;top:.45em;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--co)}
+.prose .ruta li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:calc(.45em + 18px);bottom:-.1em;width:2px;background:var(--co);opacity:.35}
+.prose .ruta li>small{display:block;color:var(--muted);font-size:.88em;line-height:1.4}.prose .ruta li>i{color:var(--muted);font-size:.9em}
+.prose .form{margin:12px 0;border:1px solid var(--line2);border-radius:12px;overflow:hidden}.prose .form>div{padding:9px 14px;font-weight:650;font-variant-numeric:tabular-nums}.prose .form>div+div{border-top:1px solid var(--line)}.prose .form span:not(.k){color:var(--muted);font-weight:500;font-size:.9em}
+.prose .ejem{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--good-soft);font-size:.96em}
+.prose .datos{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:12px 0}.prose .datos>div{background:var(--pri-soft);border-radius:10px;padding:9px 12px}.prose .datos b{display:block;color:var(--pri2);font-size:1.05em;line-height:1.25}.prose .datos span:not(.k){font-size:.84em;color:var(--ink2);line-height:1.35;display:block}
+.prose .dos{display:grid;gap:0 22px}.prose .dos>*{min-width:0}@media(min-width:860px){.prose .dos{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.prose .compl{font-size:.74em;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:0 5px;white-space:nowrap}
+.prose td.si{color:var(--good);font-weight:650}.prose td.no{color:var(--muted)}.prose td.me{color:var(--amber)}
+.prose details.toma,.prose details.mas{margin:12px 0;border:1px solid var(--line2);border-radius:12px;padding:0 14px}.prose details.toma[open],.prose details.mas[open]{padding-bottom:8px}
+.prose details.toma>summary,.prose details.mas>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--pri2);list-style:none}.prose details.toma>summary{color:var(--co)}
+.prose details.toma>summary::-webkit-details-marker,.prose details.mas>summary::-webkit-details-marker{display:none}
+.prose details.toma>summary::after,.prose details.mas>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg);transition:transform .2s}.prose details.toma[open]>summary::after,.prose details.mas[open]>summary::after{transform:rotate(-135deg)}
+.prose figure.esq,.ap figure.esq{margin:16px auto;max-width:520px}.esq svg,.lab{stroke:none;stroke-width:1}.esq svg{display:block;width:100%;height:auto;font-family:var(--font)}.esq.ancho{max-width:620px}.esq figcaption{font-size:.88em;color:var(--muted);margin-top:6px}.esq figcaption b{color:var(--ink2)}
+.chips-d{display:flex;flex-wrap:wrap;gap:8px}.chips-d .btn{min-height:40px;font-size:14px;text-align:left}.hoja{font-size:1em}#sheetTitle:focus{outline:none}
+/* datos de un taller, dibujos de laboratorio, ranking y glosario con fichas */
+.dato{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dato>span{flex:1 1 84px;background:var(--pri-soft);border-radius:10px;padding:8px 12px}.dato small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}.dato b{font-size:1.05em;font-variant-numeric:tabular-nums;color:var(--pri2)}
+.lab{display:block;width:100%;max-width:440px;height:auto;margin:12px auto 0}.lab text{font:500 11px var(--font);fill:var(--muted)}.lab .eje{fill:none;stroke:var(--muted);stroke-width:1.4}.lab .nor{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:3 4}.lab .alt{fill:var(--co);fill-opacity:.12;stroke:var(--co);stroke-width:2.6;stroke-linejoin:round}.lab .ch{stroke:var(--co);stroke-width:.3;opacity:.3}.lab .gr{stroke:var(--co);stroke-width:.6;opacity:.55}.lab .ecg{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.mini-caso{margin:0 0 10px;font-size:15px;font-weight:400}.mini-caso summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--pri2);font-weight:700}.mini-caso p{margin:0 0 8px;color:var(--ink2);line-height:1.55}
+.limpia{list-style:none;margin:0;padding:0}.limpia li{margin:0;padding:10px 0;border-top:1px solid var(--line)}.limpia li:first-child{border-top:0;padding-top:0}
+.rank a{display:block;padding:10px 0 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.rank a:first-child{border-top:0}.rank a:hover b{color:var(--pri2);text-decoration:underline}.rank b{display:block;font-size:15.5px;line-height:1.35}.rank small{color:var(--muted);font-size:13.5px}.rank i{display:block;height:6px;border-radius:3px;background:var(--co);margin-top:6px}
+.glos-l{columns:240px;column-gap:24px}.glos-l button{display:block;width:100%;min-height:42px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;break-inside:avoid}.glos-l button:hover{color:var(--pri2);text-decoration:underline}.glos-l [hidden],.siglas [hidden]{display:none}
+.siglas dl{columns:300px;column-gap:28px}.siglas dl>div{display:grid;grid-template-columns:92px 1fr;gap:10px;break-inside:avoid}.siglas dt{overflow-wrap:anywhere}.siglas dd{margin:0}
+.pag.junta{padding:0 16px}.pag.junta>details.mas{border:0;margin:0;padding:0}.pag.junta summary span small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}.pag.junta summary::before{content:none!important}
+.prose .dos>:only-child{grid-column:1/-1}
+.esq svg text{fill:var(--ink2)}
+.pag.junta>details.mas>summary{padding:10px 0}
 :root{--bg:#F4F5FA;--pri:#4150B5;--pri2:#35429A;--pri-soft:#E7EAFB;--co:#A8421F;--co-soft:#FDEEE6;--hero:#38469E;--hero-ac:#FFC26B}
 :root[data-theme="dark"]{--bg:#0F111C;--card:#181B2A;--line:#282D42;--line2:#384060;--pri:#9DA9FF;--pri2:#B9C2FF;--pri-soft:#232A4D;--pri-ink:#11163A;--co:#FFA57F;--co-soft:#35221B;--hero:#273172}
 /* ===== Módulo común. Cada materia define las variables --ap-* ===== */
@@ -1002,6 +1032,7 @@ const MAT = {
   'ncd-resumen-v1': ['NCD', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
   'ncd-eval-n1n7-v1': ['NCD · Autoevaluación anterior', () => ['avance de ejercicios y tarjetas']],
   'ncd-vac-2026': ['NCD · Vacunas', d => [pl(cta(d.ages), 'edad practicada', 'edades practicadas')]],
+  'arti3-v1': ['ARTI III', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
   'dye-v1': ['Desgaste', d => [pl(cta(d.studied) || Object.values(d.st || {}).filter(v => v === 'si').length, 'tema estudiado', 'temas estudiados'), pl((Array.isArray(d.hl) ? d.hl.length : 0) + (d.sub || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]]
 };
 const objeto = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -2227,13 +2258,13 @@ function rinde(){ const L=D.map(n=>{ const r=n.quiz.filter(q=>q.id in S.quiz); r
 /* ---------- Páginas propias de cada materia ---------- */
 function viewPagina(p,sub,params){ setTitle(`<span>${esc(p.t)}</span>`,true); main.innerHTML=(p.solo||p.f&&sub.length?'':`<h1 class="h-v">${esc(p.t)}</h1><p class="muted h-s">${p.i||p.d}</p>`)+'<div id="pag"></div>'; const c=$('#pag'); if(p.html) c.innerHTML=p.html; if(p.f) p.f(c,{sub,params,S,save,toast,M,AP,go:h=>{ if(location.hash===h) route(); else location.hash=h; },cleanup}); etiqueta(c); $$('[data-ready]',c).forEach(x=>{ x.checked=!!S.ready[x.dataset.ready]; x.onchange=()=>{ if(x.checked) S.ready[x.dataset.ready]=1; else delete S.ready[x.dataset.ready]; save(); }; }); }
 /* en el celular los cuadros de tres o más columnas se leen como fichas: cada celda lleva el nombre de su columna */
-function etiqueta(r){ $$('.tbl',r).forEach(t=>{ const f=$('tr',t); if(!f) return; const h=[...f.children].map(x=>x.textContent.trim()); if(h.length<3) return; t.classList.add('apila'); $$('tr',t).forEach((tr,i)=>{ if(i) [...tr.children].forEach((c,j)=>{ if(j&&h[j]) c.dataset.l=h[j]; }); }); }); }
+function etiqueta(r){ $$('.tbl',r).forEach(t=>{ const f=$('tr',t); if(!f) return; const h=[...f.children].map(x=>x.textContent.trim()); if(h.length<3) return; t.classList.add('apila'); $$('tr',t).forEach((tr,i)=>{ if(i){ let j=0; [...tr.children].forEach(c=>{ const k=c.colSpan||1; if(j&&h[j]) c.dataset.l=k>1?h.slice(j,j+k).join(' y '):h[j]; j+=k; }); } }); }); }
 
 /* ---------- Núcleo ---------- */
 function secHTML(n,s){
   const st=!!S.studied[s.id], mk=!!S.marks[s.id], col=!!S.coll[s.id];
   return `<article class="card sec ${s.p<3?'pl':''} ${col?'col':''}" id="${s.id}" data-p="${s.p}">
-    <div class="sec-h"><button class="ttl" data-act="col" aria-expanded="${!col}"><span class="badge p${s.p}">${PL[s.p]}</span>${s.mesa?' <span class="badge mesa">Lo tomaron</span>':''}${st?' <span class="badge ok">✓ Estudiado</span>':''}<h2>${esc(s.t)}</h2></button>
+    <div class="sec-h"><button class="ttl" data-act="col" aria-expanded="${!col}"><span class="badge p${s.p}">${PL[s.p]}</span>${s.mesa?` <span class="badge mesa">${typeof s.mesa==='string'?s.mesa:'Lo tomaron'}</span>`:''}${st?' <span class="badge ok">✓ Estudiado</span>':''}<h2>${esc(s.t)}</h2></button>
     <button class="icon-btn" data-act="mark" aria-pressed="${mk}" aria-label="${mk?'Quitar de guardados':'Guardar tema'}">${I.star}</button>
     <button class="icon-btn" data-act="col" aria-label="Contraer o expandir">${I.chev}</button></div>
     <div class="sec-b prose">${s.h}</div>
@@ -2286,7 +2317,7 @@ function rememberLast(nid,sid){ S.last={n:nid,s:sid||(S.last&&S.last.n===nid?S.l
 function toggleCol(sec,force){ const c = force===undefined ? !sec.classList.contains('col') : force; sec.classList.toggle('col',c); if(c) S.coll[sec.id]=1; else delete S.coll[sec.id]; save(); $$('[data-act="col"]',sec)[0].setAttribute('aria-expanded',!c); if(!c) tblHints(); }
 function scrollToEl(el){ const top = el.getBoundingClientRect().top + window.scrollY - ($('#top').offsetHeight + ($('#toc')?$('#toc').offsetHeight:0) + 10); window.scrollTo({top,behavior:'smooth'}); }
 function goSection(id,q){ const el=document.getElementById(id); if(!el) return; if(el.classList.contains('col')) toggleCol(el,false); if(el.classList.contains('pl') && S.onlyKey){ $('#secs').classList.remove('hide-minor'); }
-  if(q) highlight(el,q);
+  if(q){ highlight(el,q); const m=$$('mark',el); if(m.length&&m.every(x=>x.closest('details'))) m[0].closest('details').open=true; }
   const top = el.getBoundingClientRect().top + window.scrollY - ($('#top').offsetHeight + ($('#toc')?$('#toc').offsetHeight:0) + 10); window.scrollTo(0,top); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function highlight(root,q){ const terms=norm(q).split(/\s+/).filter(t=>t.length>1); if(!terms.length) return; const w=document.createTreeWalker(root.querySelector('.sec-b')||root,NodeFilter.SHOW_TEXT); const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
   nodes.forEach(nd=>{ const t=nd.nodeValue, nt=norm(t); if(nt.length!==t.length) return; const ranges=[]; terms.forEach(term=>{ let i=0; while((i=nt.indexOf(term,i))>=0){ ranges.push([i,i+term.length]); i+=term.length; } }); if(!ranges.length) return; ranges.sort((a,b)=>a[0]-b[0]); const merged=[]; ranges.forEach(r=>{ const l=merged[merged.length-1]; if(l&&r[0]<=l[1]) l[1]=Math.max(l[1],r[1]); else merged.push(r.slice()); });
@@ -2473,6 +2504,26 @@ function openSettings(){
   bindToggle($('#sKey'),()=>S.onlyKey,v=>{ S.onlyKey=v; save(); if(location.hash.startsWith('#/n/')) route(); });
   $('#sExp').onclick=()=>{ S.coll={}; save(); $$('.sec.col').forEach(s=>s.classList.remove('col')); toast('Todo expandido'); };
   let armed=false; $('#sReset').onclick=e=>{ if(!armed){ armed=true; e.currentTarget.textContent='Tocá de nuevo para borrar todo el progreso'; return; } S.general=''; S.ready={}; S.act={}; S.srs={}; S.hl=[]; S.notes={}; S.studied={}; S.marks={}; S.quiz={}; S.known={}; S.last=null; S.recent=[]; S.coll={}; save(); close(); toast('Progreso reiniciado'); route(); };
+}
+
+/* ---------- Conceptos: se abren al tocar una palabra marcada ---------- */
+function abreConcepto(k,de){
+  const x=C.detalles&&C.detalles[k]; if(!x) return;
+  const sh=$('#sheet'), bg=$('#sheetBg'), n=x.n&&SEC[x.n], ya=!sh.hidden;
+  sh.innerHTML=`<h2 id="sheetTitle" tabindex="-1">${x.t}</h2><div class="prose hoja">${x.h}${x.s?`<p class="src">${x.s}</p>`:''}</div>
+  ${x.r&&x.r.length?`<div class="field"><span class="lbl">Relacionados</span><div class="chips-d">${x.r.map(r=>`<button type="button" class="btn" data-d="${r}">${C.detalles[r].t}</button>`).join('')}</div></div>`:''}
+  ${n?`<a class="btn soft block" href="#/n/${n.n.id}/${n.s.id}" style="margin-top:14px">${esc(n.n.num)} · ${esc(n.s.t)}</a>`:''}<button class="btn pri block" id="sClose" style="margin-top:10px">Cerrar</button>`;
+  sh.hidden=false; bg.hidden=false; sh.scrollTop=0; document.body.style.overflow='hidden';
+  if(!ya) sh._de=de||document.activeElement;
+  const close=()=>{ sh.hidden=true; bg.hidden=true; document.body.style.overflow=''; document.removeEventListener('keydown',kd); sh.onclick=null; window.removeEventListener('hashchange',close); if(sh._de&&sh._de.isConnected) sh._de.focus({preventScroll:true}); };
+  const kd=e=>{ if(e.key==='Escape') close(); };
+  if(sh._kd) document.removeEventListener('keydown',sh._kd); sh._kd=kd; document.addEventListener('keydown',kd); window.addEventListener('hashchange',close,{once:true});
+  sh.onclick=e=>{ const b=e.target.closest('[data-d]'); if(b){ abreConcepto(b.dataset.d); return; } if(e.target.closest('a[href^="#/"]')) close(); };
+  bg.onclick=close; $('#sClose').onclick=close; $('#sheetTitle').focus({preventScroll:true});
+}
+if(C.detalles){
+  main.addEventListener('click',e=>{ const b=e.target.closest('[data-d]'); if(!b||b.closest('.ap-tapada')||String(getSelection())) return; abreConcepto(b.dataset.d,b); });
+  main.addEventListener('keydown',e=>{ const b=e.target.closest('.k[data-d]'); if(b&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); abreConcepto(b.dataset.d,b); } });
 }
 
 /* ---------- Scroll ---------- */
