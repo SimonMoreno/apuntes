@@ -1038,6 +1038,7 @@ const MAT = {
   'ncd-eval-n1n7-v1': ['NCD · Autoevaluación anterior', () => ['avance de ejercicios y tarjetas']],
   'ncd-vac-2026': ['NCD · Vacunas', d => [pl(cta(d.ages), 'edad practicada', 'edades practicadas')]],
   'arti3-v1': ['ARTI III', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
+  'adn-v1': ['ADN', d => [pl(cta(d.studied), 'tema estudiado', 'temas estudiados'), pl((d.hl || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]],
   'dye-v1': ['Desgaste', d => [pl(cta(d.studied) || Object.values(d.st || {}).filter(v => v === 'si').length, 'tema estudiado', 'temas estudiados'), pl((Array.isArray(d.hl) ? d.hl.length : 0) + (d.sub || []).length, 'subrayado', 'subrayados'), pl(cta(d.act), 'actividad', 'actividades')]]
 };
 const objeto = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -1795,7 +1796,7 @@ window.MATERIA = {
    y su contenido (data.json); build.py escribe los temas como HTML legible en #fuente, que se ve aunque no haya JavaScript. */
 const C = window.MATERIA, [U1,U2] = C.unidad, [T1,T2] = C.sub, UC = U2[0].toUpperCase()+U2.slice(1);
 const D = JSON.parse(document.getElementById('data').textContent);
-const BY = {}, SEC = {}; D.forEach((n,i)=>{ n.i=i; BY[n.id]=n; n.secs.forEach(s=>{ const e=document.querySelector(`#fuente [data-s="${s.id}"]`); s.h=e.innerHTML; s.x=e.textContent.replace(/\s+/g,' ').trim(); SEC[s.id]={n,s}; }); });
+const BY = {}, SEC = {}; D.forEach((n,i)=>{ n.i=i; BY[n.id]=n; n.secs.forEach(s=>{ const e=document.querySelector(`#fuente [data-s="${s.id}"]`); s.h=e.innerHTML; const x=e.cloneNode(true); x.querySelectorAll('td,th,p,li,h3,h4,dt,dd,small,div,summary').forEach(y=>{ y.append(' '); if(y.tagName==='SMALL') y.prepend(' '); }); s.x=x.textContent.replace(/\s+/g,' ').trim(); SEC[s.id]={n,s}; }); });
 document.getElementById('fuente').remove();
 C.prepara(D,BY);
 const $ = (s,el=document)=>el.querySelector(s);
@@ -1998,7 +1999,7 @@ function viewNucleo(n, secId, q){
     <div class="prog"><span id="pTxt">${p.d}/${p.tot} estudiados</span><span class="bar"><i id="pBar" style="width:${p.pc}%"></i></span></div>
     <div class="acts"><button class="btn ${S.onlyKey?'pri':''}" id="bKey" aria-pressed="${S.onlyKey}">Solo clave</button><a class="btn soft" href="#/n/${n.id}/act-${n.id}" data-ir="act-${n.id}">${I.quiz}Actividades</a></div></section>
   <details class="esencial" open><summary>${I.bolt} Lo esencial</summary><ul>${n.es.map(e=>`<li>${e}</li>`).join('')}</ul></details>
-  ${n.foco?`<details class="esencial foco"><summary>${I.quiz} Qué trabajan los prácticos</summary><ul>${n.foco.map(e=>`<li>${e}</li>`).join('')}</ul></details>`:''}
+  ${n.foco?`<details class="esencial foco"><summary>${I.quiz} ${n.focoT||'Qué trabajan los prácticos'}</summary><ul>${n.foco.map(e=>`<li>${e}</li>`).join('')}</ul></details>`:''}
   <nav class="toc" id="toc" aria-label="Contenido del ${U1}">${n.secs.map(s=>`<a href="#/n/${n.id}/${s.id}" data-s="${s.id}" class="p${s.p} ${s.p<3?'pl':''} ${S.studied[s.id]?'ok':''}"><i class="dot"></i><span>${esc(s.t)}</span></a>`).join('')}${n.cifras.length||n.nums&&n.nums.length?`<a href="#/n/${n.id}/${n.id}-cifras" data-s="${n.id}-cifras"><span>Cifras</span></a>`:''}<a href="#/n/${n.id}/act-${n.id}" data-s="act-${n.id}"><span>Actividades</span></a></nav>
   <div id="secs" class="${S.onlyKey?'hide-minor':''}">${n.secs.map(s=>secHTML(n,s)).join('')}</div>
   ${n.cifras.length||n.nums&&n.nums.length?`<section id="${n.id}-cifras" class="sec" style="box-shadow:none;border:0;background:transparent"><h2 class="section-h" style="margin-top:20px">Cifras para memorizar</h2>${n.cifras.length?`<div class="cifras">${n.cifras.map(c=>`<div class="cifra"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div>`:`<ul class="card nums prose">${n.nums.map(c=>`<li>${c[1]} <a href="${c[0]}" aria-label="Ver en el resumen">${I.right}</a></li>`).join('')}</ul>`}</section>`:''}
@@ -2055,7 +2056,7 @@ function viewExpres(){
 
 /* ---------- Búsqueda ---------- */
 let IDX=null;
-function buildIdx(){ IDX=[]; (C.glosario||[]).forEach(g=>IDX.push({n:g.n&&BY[g.n]||{id:'',num:'Concepto',title:'Glosario'},href:g.n?'#/n/'+g.n:'#/p/conceptos',t:g.t,x:g.x,p:2,kind:'Concepto'})); D.forEach(n=>{ n.secs.forEach(s=>IDX.push({n,href:`#/n/${n.id}/${s.id}`,t:s.t,x:s.x,p:s.p,kind:'Tema'})); IDX.push({n,href:`#/n/${n.id}`,t:'Lo esencial',x:strip(n.hilo+' '+n.es.join(' ')),p:3,kind:'Esencial'}); IDX.push({n,href:`#/n/${n.id}/${n.id}-cifras`,t:'Cifras para memorizar',x:n.cifras.map(c=>strip(c[0])+': '+strip(c[1])).concat((n.nums||[]).map(c=>strip(c[1]))).join(' · '),p:3,kind:'Cifras'}); }); IDX.forEach(e=>{ e.nt=norm(e.t); e.nx=norm(e.x); }); }
+function buildIdx(){ IDX=[]; (C.glosario||[]).forEach(g=>IDX.push({n:g.n&&BY[g.n]||{id:'',num:'Concepto',title:'Glosario'},href:g.h||(g.n?'#/n/'+g.n:'#/p/conceptos'),t:g.t,x:g.x,p:2,kind:g.c||'Concepto'})); D.forEach(n=>{ n.secs.forEach(s=>IDX.push({n,href:`#/n/${n.id}/${s.id}`,t:s.t,x:s.x,p:s.p,kind:'Tema'})); IDX.push({n,href:`#/n/${n.id}`,t:'Lo esencial',x:strip(n.hilo+' '+n.es.join(' ')),p:3,kind:'Esencial'}); IDX.push({n,href:`#/n/${n.id}/${n.id}-cifras`,t:'Cifras para memorizar',x:n.cifras.map(c=>strip(c[0])+': '+strip(c[1])).concat((n.nums||[]).map(c=>strip(c[1]))).join(' · '),p:3,kind:'Cifras'}); }); IDX.forEach(e=>{ e.nt=norm(e.t); e.nx=norm(e.x); }); }
 function snippet(x,nx,terms){ let pos=-1; terms.forEach(t=>{ const i=nx.indexOf(t); if(i>=0&&(pos<0||i<pos)) pos=i; }); const a=Math.max(0,pos-60), b=Math.min(x.length,a+220); let s=x.slice(a,b), ns=nx.slice(a,b); const marks=[]; terms.forEach(t=>{ let i=0; while((i=ns.indexOf(t,i))>=0){ marks.push([i,i+t.length]); i+=t.length; } }); marks.sort((p,q)=>p[0]-q[0]); let out='',p=0; marks.forEach(([i,j])=>{ if(i<p) return; out+=esc(s.slice(p,i))+'<mark>'+esc(s.slice(i,j))+'</mark>'; p=j; }); out+=esc(s.slice(p)); return (a>0?'… ':'')+out+(b<x.length?' …':''); }
 const SUG=C.sug;
 function viewSearch(q){
